@@ -75,13 +75,13 @@
   /* ── Trâu Con nói ("mình" – "các bạn"); lời lưu dạng cặp [vi, en] để đổi ngôn ngữ giữa chừng vẫn đúng ── */
   const SAY_EN = {
     ok: ['Great job! Correct!', 'Wonderful! I knew you could do it!', 'Exactly right! You read so well!', 'Well done! I am so happy!'],
-    bad: ['Not quite. Read it again slowly and try once more!', 'Almost! Try again, I believe in you!', 'Oh, not that one. Think a little more!']
+    bad: ['Try again! Read it again slowly.', 'Try again! You are almost there, I believe in you!', 'Try again! Think a little more.']
   };
   const pickSay = (k) => { const i = Math.floor(Math.random() * SAY[k].length); return [SAY[k][i], SAY_EN[k][i]]; };
   const sayTxt = (x) => (Array.isArray(x) ? tr(x[0], x[1]) : x);
   const SAY = {
     ok: ['Giỏi quá! Các bạn đúng rồi!', 'Tuyệt vời! Mình biết các bạn làm được mà!', 'Chính xác! Các bạn đọc hiểu giỏi ghê!', 'Hay lắm! Mình vui quá đi!'],
-    bad: ['Chưa đúng rồi. Các bạn đọc lại thật chậm rồi thử lần nữa nhé!', 'Gần đúng rồi! Các bạn thử lại nhé, mình tin các bạn!', 'Ồ, chưa phải. Các bạn nghĩ thêm chút nữa nhé!']
+    bad: ['Thử lại nhé! Các bạn đọc lại thật chậm nhé.', 'Thử lại nhé! Gần đúng rồi, mình tin các bạn!', 'Thử lại nhé! Các bạn nghĩ thêm chút nữa nhé.']
   };
 
   /* ── âm thanh nhỏ ── */
@@ -604,7 +604,7 @@
       const x = P.xep, k = +el.dataset.k; if (x.ans.includes(k)) return; x.ans.push(k); sfx.pop();
       if (x.ans.length === x.target.length) {
         const ok = x.ans.every((kk, p) => x.tiles[kk].t === x.target[p]);
-        if (!ok) { pSolve(false, '#px-ansrow'); P.say = ['Thứ tự chưa đúng. Các bạn bấm vào tiếng ở hàng trên để gỡ ra rồi xếp lại nhé!', 'The order is not right yet. Tap a word in the top row to take it out, then try again!']; return drawPx('#px-ansrow'); }
+        if (!ok) { pSolve(false, '#px-ansrow'); P.say = ['Thử lại nhé! Các bạn bấm vào tiếng ở hàng trên để gỡ ra rồi xếp lại nhé.', 'Try again! Tap a word in the top row to take it out, then put the words back in order.']; return drawPx('#px-ansrow'); }
         return pSolve(true);
       }
       drawPx();

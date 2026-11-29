@@ -223,11 +223,13 @@ window.ART = (function () {
   };
 
   /* chữ chìm trên mọi tranh */
-  const WM = `<text x="314" y="194" text-anchor="end" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#FFFDF8" fill-opacity=".85" stroke="#3A3B3C" stroke-opacity=".35" stroke-width="1.6" paint-order="stroke" style="pointer-events:none">© CVCEC · Trường Tiếng Việt Của Em · Chỉ xem, không sao chép</text>`;
+  /* song ngữ (29-11-2026): ở chế độ English dòng chữ chìm là tiếng Anh, theo TTV.ngonNgu() (bộ mẫu nạp sau thì đọc tạm khoá "ttv-ngon-ngu", chỉ đọc) */
+  const laEN = () => { try { return window.TTV && TTV.ngonNgu ? TTV.ngonNgu() === 'en' : localStorage.getItem('ttv-ngon-ngu') === 'en'; } catch (e) { return false; } };
+  const WM = () => `<text x="314" y="194" text-anchor="end" font-family="Nunito, Arial, sans-serif" font-weight="800" font-size="7.5" fill="#FFFDF8" fill-opacity=".85" stroke="#3A3B3C" stroke-opacity=".35" stroke-width="1.6" paint-order="stroke" style="pointer-events:none">© CVCEC · Trường Tiếng Việt Của Em · ${laEN() ? 'View only, do not copy' : 'Chỉ xem, không sao chép'}</text>`;
   function scene(id) {
     const f = S[id];
     const body = f ? f() : BG.day();
-    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${body}${WM}</svg>`;
+    return `<svg viewBox="0 0 320 200" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true" preserveAspectRatio="xMidYMid slice">${body}${WM()}</svg>`;
   }
   return { scene, C, star, custom: {} };
 })();
