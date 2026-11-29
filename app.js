@@ -18,6 +18,20 @@
   const cvars = (t) => `--c:var(--${CV[t]});--cbg:var(--${CV[t]}-bg);--cmid:var(--${CV[t]}-mid)`;
   const app = document.getElementById('app');
 
+  /* ── song ngữ (29-11-2026): bộ mẫu báo ngôn ngữ qua TTV.ngonNgu() và sự kiện "ttv-ngon-ngu".
+        Chế độ English: toàn bộ hướng dẫn, giao diện là tiếng Anh; câu bài học (thành ngữ, tục ngữ, ca dao, ví dụ, chuyện nhỏ) giữ tiếng Việt.
+        Bộ mẫu nạp sau (defer) nên lúc đầu đọc tạm khoá "ttv-ngon-ngu" của bộ mẫu (chỉ đọc, không ghi). ── */
+  const EN = () => {
+    try { if (window.TTV && TTV.ngonNgu) return TTV.ngonNgu() === 'en'; return localStorage.getItem('ttv-ngon-ngu') === 'en'; } catch (e) { return false; }
+  };
+  const tr = (vi, en) => (EN() ? en : vi);
+  const VI = (html) => (EN() ? `<span lang="vi">${html}</span>` : html); // bọc câu tiếng Việt khi trang ở chế độ English
+  const tName = (t) => tr(TYPES[t].name, { 'thanh-ngu': 'Idioms (thành ngữ)', 'tuc-ngu': 'Proverbs (tục ngữ)', 'ca-dao': 'Folk poems (ca dao)' }[t]);
+  const tOne = (t) => tr(TYPES[t].name, { 'thanh-ngu': 'Idiom', 'tuc-ngu': 'Proverb', 'ca-dao': 'Folk poem' }[t]);
+  const tShort = (t) => tr(TYPES[t].short, { 'thanh-ngu': 'A short phrase that describes', 'tuc-ngu': 'One sentence, one piece of advice', 'ca-dao': 'Lục bát poem with rhyme' }[t]);
+  const tDef = (t) => tr(TYPES[t].def, TYPES[t].defEn);
+  const meaning = (it) => tr(esc(it.nghia), esc(it.en));
+
   /* ── lưu tiến độ trên máy (mỗi bạn một trình duyệt) ── */
   const store = {
     get(k, d) { try { const v = localStorage.getItem('khobau:' + k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } },
@@ -33,7 +47,7 @@
     sound: (on) => on ? `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>` : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`,
     speak: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg>`,
     search: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>`,
-    sticker: (t) => `<svg class="sticker" viewBox="0 0 40 40" aria-label="Đã sưu tầm"><circle cx="20" cy="20" r="18" fill="${{ 'thanh-ngu': '#3B7443', 'tuc-ngu': '#905826', 'ca-dao': '#A24939' }[t]}" stroke="#FFFDF8" stroke-width="3"/><path d="M20 9l3.2 6.6 7.2.9-5.3 4.9 1.4 7.1L20 25l-6.5 3.5 1.4-7.1-5.3-4.9 7.2-.9z" fill="#F6D36B"/></svg>`,
+    sticker: (t) => `<svg class="sticker" viewBox="0 0 40 40" aria-label="${tr('Đã sưu tầm', 'Collected')}"><circle cx="20" cy="20" r="18" fill="${{ 'thanh-ngu': '#3B7443', 'tuc-ngu': '#905826', 'ca-dao': '#A24939' }[t]}" stroke="#FFFDF8" stroke-width="3"/><path d="M20 9l3.2 6.6 7.2.9-5.3 4.9 1.4 7.1L20 25l-6.5 3.5 1.4-7.1-5.3-4.9 7.2-.9z" fill="#F6D36B"/></svg>`,
     basket: (c) => `<svg viewBox="0 0 44 34" aria-hidden="true"><path d="M4 12h36l-4 20H8z" fill="${c}"/><path d="M8 12q14 -18 28 0" stroke="${c}" stroke-width="3" fill="none"/><path d="M10 18h24M11 24h22" stroke="#FFFDF8" stroke-width="2" opacity=".6"/></svg>`
   };
   const G_ICON = {
@@ -46,16 +60,25 @@
     'lat-the': `<svg viewBox="0 0 28 28"><rect x="3" y="6" width="12" height="16" rx="3" fill="#DDAA55" transform="rotate(-10 9 14)"/><rect x="13" y="6" width="12" height="16" rx="3" fill="#FFFDF8" stroke="#6FA86A" stroke-width="2" transform="rotate(8 19 14)"/><circle cx="19" cy="14" r="3" fill="#EE9DA9"/></svg>`
   };
   const GAMES = [
-    { id: 'dien-tu', name: 'Điền từ', bg: 'var(--tn-bg)', desc: 'Chọn tiếng còn thiếu để câu đúng như lời ông bà.', en: 'Choose the missing word so the saying is complete.', kinds: true },
-    { id: 'xep-chu', name: 'Xếp chữ', bg: 'var(--tg-bg)', desc: 'Bấm các tiếng theo đúng thứ tự để xếp lại câu.', en: 'Tap the words in the right order to rebuild the saying.', kinds: true },
-    { id: 'noi-cau', name: 'Nối câu', bg: 'var(--straw-l)', desc: 'Bấm nửa đầu bên trái, rồi bấm nửa sau bên phải.', en: 'Tap a first half on the left, then its second half on the right.', kinds: true },
-    { id: 'tham-tu', name: 'Thám tử tình huống', bg: 'var(--sky)', desc: 'Đọc câu chuyện nhỏ rồi chọn câu hợp nhất.', en: 'Read a short story, then choose the saying that fits it best.', kinds: true },
-    { id: 'phan-loai', name: 'Phân loại', bg: 'var(--paper-2)', desc: 'Câu này là thành ngữ, tục ngữ hay ca dao?', en: 'Is it an idiom (thành ngữ), a proverb (tục ngữ) or a folk poem (ca dao)?', kinds: false },
-    { id: 'tim-van', name: 'Tìm vần', bg: 'var(--cd-bg)', desc: 'Tìm tiếng có vần giống tiếng được tô màu trong thơ lục bát.', en: 'Find the word that rhymes with the highlighted word in the lục bát poem.', kinds: false },
-    { id: 'lat-the', name: 'Lật thẻ', bg: 'var(--tn-bg)', desc: 'Lật hai thẻ một lượt, ghép tranh với câu.', en: 'Flip two cards at a time and match each picture with its saying.', kinds: true }
+    { id: 'dien-tu', name: 'Điền từ', nameEn: 'Fill the gap', bg: 'var(--tn-bg)', desc: 'Chọn tiếng còn thiếu để câu đúng như lời ông bà.', en: 'Choose the missing word so the saying is complete.', kinds: true },
+    { id: 'xep-chu', name: 'Xếp chữ', nameEn: 'Word order', bg: 'var(--tg-bg)', desc: 'Bấm các tiếng theo đúng thứ tự để xếp lại câu.', en: 'Tap the words in the right order to rebuild the saying.', kinds: true },
+    { id: 'noi-cau', name: 'Nối câu', nameEn: 'Match the halves', bg: 'var(--straw-l)', desc: 'Bấm nửa đầu bên trái, rồi bấm nửa sau bên phải.', en: 'Tap a first half on the left, then its second half on the right.', kinds: true },
+    { id: 'tham-tu', name: 'Thám tử tình huống', nameEn: 'Story detective', bg: 'var(--sky)', desc: 'Đọc câu chuyện nhỏ rồi chọn câu hợp nhất.', en: 'Read a short story, then choose the saying that fits it best.', kinds: true },
+    { id: 'phan-loai', name: 'Phân loại', nameEn: 'Sort it out', bg: 'var(--paper-2)', desc: 'Câu này là thành ngữ, tục ngữ hay ca dao?', en: 'Is it an idiom (thành ngữ), a proverb (tục ngữ) or a folk poem (ca dao)?', kinds: false },
+    { id: 'tim-van', name: 'Tìm vần', nameEn: 'Find the rhyme', bg: 'var(--cd-bg)', desc: 'Tìm tiếng có vần giống tiếng được tô màu trong thơ lục bát.', en: 'Find the word that rhymes with the highlighted word in the lục bát poem.', kinds: false },
+    { id: 'lat-the', name: 'Lật thẻ', nameEn: 'Memory cards', bg: 'var(--tn-bg)', desc: 'Lật hai thẻ một lượt, ghép tranh với câu.', en: 'Flip two cards at a time and match each picture with its saying.', kinds: true }
   ];
 
-  /* ── Trâu Con nói ("mình" – "các bạn") ── */
+  const gName = (g) => tr(g.name, g.nameEn);
+  const gDesc = (g) => tr(g.desc, g.en);
+
+  /* ── Trâu Con nói ("mình" – "các bạn"); lời lưu dạng cặp [vi, en] để đổi ngôn ngữ giữa chừng vẫn đúng ── */
+  const SAY_EN = {
+    ok: ['Great job! Correct!', 'Wonderful! I knew you could do it!', 'Exactly right! You read so well!', 'Well done! I am so happy!'],
+    bad: ['Not quite. Read it again slowly and try once more!', 'Almost! Try again, I believe in you!', 'Oh, not that one. Think a little more!']
+  };
+  const pickSay = (k) => { const i = Math.floor(Math.random() * SAY[k].length); return [SAY[k][i], SAY_EN[k][i]]; };
+  const sayTxt = (x) => (Array.isArray(x) ? tr(x[0], x[1]) : x);
   const SAY = {
     ok: ['Giỏi quá! Các bạn đúng rồi!', 'Tuyệt vời! Mình biết các bạn làm được mà!', 'Chính xác! Các bạn đọc hiểu giỏi ghê!', 'Hay lắm! Mình vui quá đi!'],
     bad: ['Chưa đúng rồi. Các bạn đọc lại thật chậm rồi thử lần nữa nhé!', 'Gần đúng rồi! Các bạn thử lại nhé, mình tin các bạn!', 'Ồ, chưa phải. Các bạn nghĩ thêm chút nữa nhé!']
@@ -118,7 +141,22 @@
   /* ── thanh trên ── */
   function updateTop() {
     const s = document.getElementById('star-count'); if (s) s.textContent = S.stars;
-    const b = document.getElementById('sound-btn'); if (b) { b.innerHTML = I.sound(S.sound); b.setAttribute('aria-label', S.sound ? 'Tắt tiếng' : 'Bật tiếng'); }
+    const b = document.getElementById('sound-btn'); if (b) { b.innerHTML = I.sound(S.sound); b.setAttribute('aria-label', S.sound ? tr('Tắt tiếng', 'Sound off') : tr('Bật tiếng', 'Sound on')); }
+  }
+  /* chữ cố định trong index.html (menu, nút sao, chân trang) và lang của trang */
+  const NAV_EN = { 'trang-dau': 'Home', 'thanh-ngu': 'Idioms', 'tuc-ngu': 'Proverbs', 'ca-dao': 'Folk poems', 'tro-choi': 'Games', 'so-suu-tam': 'Collection' };
+  function applyStatic() {
+    const en = EN();
+    document.documentElement.lang = en ? 'en' : 'vi';
+    const nav = document.querySelector('.nav');
+    if (nav) {
+      nav.setAttribute('aria-label', tr('Mục chính', 'Main menu'));
+      nav.querySelectorAll('a[data-r]').forEach((a) => { if (!a.dataset.vi) a.dataset.vi = a.textContent; a.textContent = en ? NAV_EN[a.dataset.r] : a.dataset.vi; });
+    }
+    const pill = document.querySelector('.tools .pill');
+    if (pill) { const t = tr('Ngôi sao các bạn đã có', 'Your stars'); pill.title = t; pill.setAttribute('aria-label', t); }
+    const back = document.getElementById('back-link');
+    if (back) back.textContent = tr('‹ Về Trường Tiếng Việt Của Em', '‹ Back to Trường Tiếng Việt Của Em');
   }
   function setNav(route) {
     const key = route.startsWith('cau-') ? (byId[route.slice(4)] || {}).type : route.startsWith('choi-') ? 'tro-choi' : route || 'trang-dau';
@@ -137,102 +175,110 @@
     if (r.startsWith('choi-') && gdef(r.slice(5))) return window.TTV.choPhepBai(r);
     return true;
   };
-  const nhanThu = (laBaiThu) => (laHocThu() ? (laBaiThu ? '<span class="tag-thu thu">Học thử</span>' : '<span class="tag-thu khoa">Đăng nhập để học</span>') : '');
+  const nhanThu = (laBaiThu) => (laHocThu() ? (laBaiThu ? `<span class="tag-thu thu">${tr('Học thử', 'Trial lesson')}</span>` : `<span class="tag-thu khoa">${tr('Đăng nhập để học', 'Sign in to learn')}</span>`) : '');
 
   /* ── phần dùng chung ── */
-  const enBtn = (id, label = 'EN') => `<button class="en-btn" data-act="en" data-target="${id}" aria-expanded="false" aria-controls="${id}" title="Giải thích bằng tiếng Anh">${label}</button>`;
+  // Nút EN giải thích riêng: chế độ English thì phần giải thích hiện sẵn, không cần nút
+  const enHid = () => (EN() ? '' : 'hidden');
+  const enBtn = (id, label = 'EN') => EN() ? '' : `<button class="en-btn" data-act="en" data-target="${id}" aria-expanded="false" aria-controls="${id}" title="Giải thích bằng tiếng Anh">${label}</button>`;
   const meter = (got, total) => `<div class="meter"><div class="bar"><i style="width:${Math.round(got / total * 100)}%"></i></div><span>${got}/${total}</span></div>`;
   const cardHTML = (it) => `<a class="card" href="#cau-${it.id}" style="${cvars(it.type)}" data-text="${esc((it.text || it.lines.join(' ')).toLowerCase())}">
       <div class="pic">${ART.scene(it.id)}</div><span class="num">${numIn(it)}</span>${S.stickers[it.id] ? I.sticker(it.type) : ''}
-      <div class="t">${esc(firstLine(it))}${it.lines ? `<small>${esc(it.lines[1])}${it.lines.length > 2 ? ' …' : ''}</small>` : ''}${nhanThu(it.id === BAI_THU)}</div></a>`;
+      <div class="t"><span lang="vi">${esc(firstLine(it))}</span>${it.lines ? `<small lang="vi">${esc(it.lines[1])}${it.lines.length > 2 ? ' …' : ''}</small>` : ''}${nhanThu(it.id === BAI_THU)}</div></a>`;
 
   /* ── TRANG ĐẦU ── */
   function viewHome() {
     const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
     const today = (laHocThu() && byId[BAI_THU]) || ITEMS[(day * 7) % ITEMS.length];
-    const chest = (t, art) => { const T = TYPES[t]; return `<a class="chest" href="#${t}" style="${cvars(t)}"><div class="pic">${ART.scene(art)}</div><div class="body"><h3>${T.name}</h3><p class="tag">${T.short}</p><p class="def">${T.def}</p>${meter(nStick(t), ofType(t).length)}</div></a>`; };
+    const chest = (t, art) => `<a class="chest" href="#${t}" style="${cvars(t)}"><div class="pic">${ART.scene(art)}</div><div class="body"><h3>${tName(t)}</h3><p class="tag">${tShort(t)}</p><p class="def">${tDef(t)}</p>${meter(nStick(t), ofType(t).length)}</div></a>`;
     return `<section class="hero ttv-canh">
-        <div><p class="eyebrow">Góc đọc hiểu · Trường Tiếng Việt Của Em</p>
-          <h1>Kho Báu <span>Lời Ông Bà</span></h1>
-          <p class="lead">Thành ngữ, tục ngữ, ca dao là những lời hay ý đẹp ông bà để lại. Các bạn cùng Trâu Con đọc, hiểu nghĩa và chơi để sưu tầm đủ 60 viên ngọc nhé!</p>
-          <div class="row"><a class="btn primary" href="#thanh-ngu">Mở kho báu</a><a class="btn" href="#tro-choi">Vào chơi ngay</a></div></div>
-        <figure class="hero-trau"><div class="say-bubble">Chào các bạn! Mình là Trâu Con. Mình cùng khám phá lời ông bà nhé!</div><img src="${IMG('wave')}" alt="Trâu Con vẫy tay chào"></figure>
+        <div><p class="eyebrow">${tr('Góc đọc hiểu', 'Reading corner')} · Trường Tiếng Việt Của Em</p>
+          <h1 lang="vi">Kho Báu <span>Lời Ông Bà</span></h1>
+          ${EN() ? '<p class="eyebrow" style="margin-top:4px">The Treasure of Grandparents’ Sayings</p>' : ''}
+          <p class="lead">${tr('Thành ngữ, tục ngữ, ca dao là những lời hay ý đẹp ông bà để lại. Các bạn cùng Trâu Con đọc, hiểu nghĩa và chơi để sưu tầm đủ 60 viên ngọc nhé!', 'Vietnamese idioms (thành ngữ), proverbs (tục ngữ) and folk poems (ca dao) are wise and beautiful words passed down by our grandparents. Read them with Trâu Con, learn what they mean and play games to collect all 60 gems!')}</p>
+          <div class="row"><a class="btn primary" href="#thanh-ngu">${tr('Mở kho báu', 'Open the treasure')}</a><a class="btn" href="#tro-choi">${tr('Vào chơi ngay', 'Play now')}</a></div></div>
+        <figure class="hero-trau"><div class="say-bubble">${tr('Chào các bạn! Mình là Trâu Con. Mình cùng khám phá lời ông bà nhé!', 'Hello everyone! I am Trâu Con. Let’s explore our grandparents’ sayings together!')}</div><img src="${IMG('wave')}" alt="${tr('Trâu Con vẫy tay chào', 'Trâu Con waving hello')}"></figure>
       </section>
-      <section class="section"><div class="section-head"><h2>Ba kho báu</h2><p>Mỗi kho 20 câu. Đọc xong một câu, làm 4 bài luyện tập nhỏ để cất câu vào Sổ sưu tầm.</p></div>
+      <section class="section"><div class="section-head"><h2>${tr('Ba kho báu', 'Three treasure chests')}</h2><p>${tr('Mỗi kho 20 câu. Đọc xong một câu, làm 4 bài luyện tập nhỏ để cất câu vào Sổ sưu tầm.', 'Each chest holds 20 sayings. After reading a saying, do 4 short exercises to keep it in your Collection book.')}</p></div>
         <div class="chests">${chest('thanh-ngu', 'tn01')}${chest('tuc-ngu', 'tg04')}${chest('ca-dao', 'cd15')}</div></section>
-      <section class="section"><div class="section-head"><h2>Ba anh em khác nhau thế nào?</h2>${enBtn('cmp-en')}</div>
+      <section class="section"><div class="section-head"><h2>${tr('Ba anh em khác nhau thế nào?', 'How are the three different?')}</h2>${enBtn('cmp-en')}</div>
         <div class="compare">
-          <div class="cmp" style="${cvars('thanh-ngu')}"><h3>Thành ngữ</h3><div class="diagram"><p class="sent">Em chạy <span class="chip">nhanh như sóc</span>.</p><p class="note">Một cụm từ, ghép vào câu của mình</p></div><p class="rule">Ngắn, chưa thành câu. Dùng để <b>tả</b> người, tả việc cho sinh động.</p></div>
-          <div class="cmp" style="${cvars('tuc-ngu')}"><h3>Tục ngữ</h3><div class="diagram"><p class="sent"><span class="chip">Có chí thì nên.</span></p><p class="note">Một câu trọn ý, đứng một mình được</p></div><p class="rule">Là <b>kinh nghiệm</b> hoặc <b>lời khuyên</b> ông bà dạy lại.</p></div>
-          <div class="cmp" style="${cvars('ca-dao')}"><h3>Ca dao</h3><div class="diagram"><div class="dots">${[1, 2, 3, 4, 5, 6].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>6 tiếng</b></div><div class="dots">${[1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>8 tiếng</b></div><p class="note">Hai tiếng tô màu có vần với nhau</p></div><p class="rule">Là <b>thơ lục bát</b>, có vần, có thể hát ru. Nói về gia đình, quê hương.</p></div>
+          <div class="cmp" style="${cvars('thanh-ngu')}"><h3>${tName('thanh-ngu')}</h3><div class="diagram"><p class="sent" lang="vi">Em chạy <span class="chip">nhanh như sóc</span>.</p><p class="note">${tr('Một cụm từ, ghép vào câu của mình', 'A phrase you put inside your own sentence')}</p></div><p class="rule">${tr('Ngắn, chưa thành câu. Dùng để <b>tả</b> người, tả việc cho sinh động.', 'Short, not a full sentence. Used to <b>describe</b> people and actions vividly.')}</p></div>
+          <div class="cmp" style="${cvars('tuc-ngu')}"><h3>${tName('tuc-ngu')}</h3><div class="diagram"><p class="sent" lang="vi"><span class="chip">Có chí thì nên.</span></p><p class="note">${tr('Một câu trọn ý, đứng một mình được', 'A complete sentence that stands on its own')}</p></div><p class="rule">${tr('Là <b>kinh nghiệm</b> hoặc <b>lời khuyên</b> ông bà dạy lại.', 'A piece of <b>life experience</b> or <b>advice</b> passed down by grandparents.')}</p></div>
+          <div class="cmp" style="${cvars('ca-dao')}"><h3>${tName('ca-dao')}</h3><div class="diagram"><div class="dots">${[1, 2, 3, 4, 5, 6].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>${tr('6 tiếng', '6 syllables')}</b></div><div class="dots">${[1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>${tr('8 tiếng', '8 syllables')}</b></div><p class="note">${tr('Hai tiếng tô màu có vần với nhau', 'The two coloured syllables rhyme')}</p></div><p class="rule">${tr('Là <b>thơ lục bát</b>, có vần, có thể hát ru. Nói về gia đình, quê hương.', 'They are <b>lục bát poems</b> with rhyme, often sung as lullabies, about family and homeland.')}</p></div>
         </div>
-        <div class="en-text" id="cmp-en" hidden><p><b>Thành ngữ (idiom):</b> ${TYPES['thanh-ngu'].defEn}</p><p><b>Tục ngữ (proverb):</b> ${TYPES['tuc-ngu'].defEn}</p><p><b>Ca dao (folk poem):</b> ${TYPES['ca-dao'].defEn}</p></div>
+        <div class="en-text" id="cmp-en" ${enHid()}><p><b>Thành ngữ (idiom):</b> ${TYPES['thanh-ngu'].defEn}</p><p><b>Tục ngữ (proverb):</b> ${TYPES['tuc-ngu'].defEn}</p><p><b>Ca dao (folk poem):</b> ${TYPES['ca-dao'].defEn}</p></div>
       </section>
-      <section class="section"><div class="section-head"><h2>Câu hay hôm nay</h2></div>
-        <a class="today" href="#cau-${today.id}" style="${cvars(today.type)}"><div class="pic">${ART.scene(today.id)}</div><div class="body"><span class="kind">${TYPES[today.type].name}</span><p class="say-text">${(today.text ? esc(today.text) : today.lines.map(esc).join('<br>'))}</p><p>${esc(today.nghia)}</p><span class="btn small" style="align-self:flex-start">Đọc tiếp</span></div></a></section>
-      <section class="section"><div class="section-head"><h2>Bảy trò chơi</h2><p>Mỗi lượt chơi được tới 3 ngôi sao.</p></div><div class="games">${GAMES.map(gameCard).join('')}<a class="game-card" href="#so-suu-tam"><span class="gi" style="--gbg:var(--straw-l)">${I.star()}</span><span><h3>Sổ sưu tầm</h3><p>Xem các viên ngọc, ngôi sao và huy hiệu các bạn đã có.</p></span></a></div></section>`;
+      <section class="section"><div class="section-head"><h2>${tr('Câu hay hôm nay', 'Saying of the day')}</h2></div>
+        <a class="today" href="#cau-${today.id}" style="${cvars(today.type)}"><div class="pic">${ART.scene(today.id)}</div><div class="body"><span class="kind">${tOne(today.type)}</span><p class="say-text" lang="vi">${(today.text ? esc(today.text) : today.lines.map(esc).join('<br>'))}</p><p>${meaning(today)}</p><span class="btn small" style="align-self:flex-start">${tr('Đọc tiếp', 'Read more')}</span></div></a></section>
+      <section class="section"><div class="section-head"><h2>${tr('Bảy trò chơi', 'Seven games')}</h2><p>${tr('Mỗi lượt chơi được tới 3 ngôi sao.', 'Each round earns up to 3 stars.')}</p></div><div class="games">${GAMES.map(gameCard).join('')}${bookCard()}</div></section>`;
   }
-  const gameCard = (g) => `<a class="game-card" href="#choi-${g.id}"><span class="gi" style="--gbg:${g.bg}">${G_ICON[g.id]}</span><span><h3>${g.name}</h3><p>${g.desc}</p>${nhanThu(false)}${S.best[g.id] ? `<span class="best">${[1, 2, 3].map((k) => I.star(k <= S.best[g.id])).join('')}</span>` : ''}</span></a>`;
+  const bookCard = () => `<a class="game-card" href="#so-suu-tam"><span class="gi" style="--gbg:var(--straw-l)">${I.star()}</span><span><h3>${tr('Sổ sưu tầm', 'Collection book')}</h3><p>${tr('Xem các viên ngọc, ngôi sao và huy hiệu các bạn đã có.', 'See the gems, stars and badges you have collected.')}</p></span></a>`;
+  const gameCard = (g) => `<a class="game-card" href="#choi-${g.id}"><span class="gi" style="--gbg:${g.bg}">${G_ICON[g.id]}</span><span><h3>${gName(g)}</h3><p>${gDesc(g)}</p>${nhanThu(false)}${S.best[g.id] ? `<span class="best">${[1, 2, 3].map((k) => I.star(k <= S.best[g.id])).join('')}</span>` : ''}</span></a>`;
 
   /* ── KHO ── */
   function viewLib(t) {
-    const T = TYPES[t], list = ofType(t);
-    return `<section class="lib-head" style="${cvars(t)}"><div><p class="crumbs"><a href="#">Trang đầu</a> › Kho báu</p><h1>${T.name}</h1><p class="def">${T.def}</p>
-        <div class="row" style="margin-top:12px">${enBtn('lib-en')}<div style="flex:1;min-width:160px;max-width:300px">${meter(nStick(t), list.length)}</div></div><p class="en-text" id="lib-en" hidden>${T.defEn}</p></div>
+    const list = ofType(t);
+    return `<section class="lib-head" style="${cvars(t)}"><div><p class="crumbs"><a href="#">${tr('Trang đầu', 'Home')}</a> › ${tr('Kho báu', 'Treasure')}</p><h1>${tName(t)}</h1><p class="def">${tDef(t)}</p>
+        <div class="row" style="margin-top:12px">${enBtn('lib-en')}<div style="flex:1;min-width:160px;max-width:300px">${meter(nStick(t), list.length)}</div></div>${EN() ? '' : `<p class="en-text" id="lib-en" hidden>${TYPES[t].defEn}</p>`}</div>
         <img src="${IMG(t === 'ca-dao' ? 'listening' : t === 'tuc-ngu' ? 'thinking' : 'reading')}" alt=""></section>
-      <div class="lib-tools"><label class="search">${I.search}<input id="q" type="search" placeholder="Tìm câu… (ví dụ: nước, trâu)" aria-label="Tìm câu"></label>
-        <a class="btn small" href="#choi-dien-tu" data-act="play-kho" data-kho="${t}">Chơi với kho này</a></div>
-      <div class="cards" id="cards">${list.map(cardHTML).join('')}</div><p class="empty" id="none" hidden>Chưa tìm thấy câu nào. Các bạn thử từ khác nhé!</p>`;
+      <div class="lib-tools"><label class="search">${I.search}<input id="q" type="search" placeholder="${tr('Tìm câu… (ví dụ: nước, trâu)', 'Search… (e.g. nước, trâu)')}" aria-label="${tr('Tìm câu', 'Search sayings')}"></label>
+        <a class="btn small" href="#choi-dien-tu" data-act="play-kho" data-kho="${t}">${tr('Chơi với kho này', 'Play with this chest')}</a></div>
+      <div class="cards" id="cards">${list.map(cardHTML).join('')}</div><p class="empty" id="none" hidden>${tr('Chưa tìm thấy câu nào. Các bạn thử từ khác nhé!', 'No sayings found. Try another word!')}</p>`;
   }
 
   /* ── MỘT CÂU ── */
   function viewItem(id) {
     const it = byId[id]; if (!it) return viewHome();
-    const T = TYPES[it.type], list = ofType(it.type), k = list.indexOf(it), prev = list[k - 1], next = list[k + 1];
+    const list = ofType(it.type), k = list.indexOf(it), prev = list[k - 1], next = list[k + 1], en = EN();
     let say;
     if (it.lines) {
       const rh = rhymePairs(it);
-      say = `<div class="poem" id="poem">${it.lines.map((l, li) => `<div class="ln ${l.split(' ').length === 6 ? 'l6' : 'l8'}">${l.split(' ').map((w, wi) => { const r = rh[li + ':' + wi]; return `<span class="syl${r ? ' rh' : ''}" ${r ? `style="--rh:${r}"` : ''}>${esc(w)}<span class="no">${wi + 1}</span></span>`; }).join('')}</div>`).join('')}</div>
-        <p class="rh-legend counting-only">Thơ lục bát: dòng 6 tiếng, dòng 8 tiếng. Tiếng thứ 6 của dòng 6 vần với tiếng thứ 6 của dòng 8; tiếng thứ 8 lại vần với tiếng thứ 6 của dòng sau. Những tiếng cùng màu là vần với nhau.</p>`;
+      say = `<div class="poem" id="poem" lang="vi">${it.lines.map((l, li) => `<div class="ln ${l.split(' ').length === 6 ? 'l6' : 'l8'}">${l.split(' ').map((w, wi) => { const r = rh[li + ':' + wi]; return `<span class="syl${r ? ' rh' : ''}" ${r ? `style="--rh:${r}"` : ''}>${esc(w)}<span class="no">${wi + 1}</span></span>`; }).join('')}</div>`).join('')}</div>
+        <p class="rh-legend counting-only">${tr('Thơ lục bát: dòng 6 tiếng, dòng 8 tiếng. Tiếng thứ 6 của dòng 6 vần với tiếng thứ 6 của dòng 8; tiếng thứ 8 lại vần với tiếng thứ 6 của dòng sau. Những tiếng cùng màu là vần với nhau.', 'Lục bát poetry: a 6-syllable line, then an 8-syllable line. Syllable 6 of the 6-syllable line rhymes with syllable 6 of the 8-syllable line; syllable 8 then rhymes with syllable 6 of the next line. Syllables of the same colour rhyme.')}</p>`;
     } else {
-      say = `<p class="big-say">${esc(it.text)}</p><div class="chips" id="chips">${it.words.map(([vi, en]) => `<button class="chip-w" data-act="chip" aria-pressed="false">${esc(vi)}<small>${esc(en)}</small></button>`).join('')}</div>`;
+      // chế độ English: nghĩa tiếng Anh từng tiếng hiện sẵn
+      say = `<p class="big-say" lang="vi">${esc(it.text)}</p><div class="chips${en ? ' show-en' : ''}" id="chips">${it.words.map(([vi, e]) => `<button class="chip-w" data-act="chip" aria-pressed="false"><span lang="vi">${esc(vi)}</span><small lang="en">${esc(e)}</small></button>`).join('')}</div>`;
     }
     const blocks = [];
-    if (it.den) blocks.push(`<div class="blk"><h3>Nghĩa đen</h3><p>${esc(it.den)}</p></div>`);
-    blocks.push(`<div class="blk main"><h3>${it.den ? 'Nghĩa bóng' : 'Ý nghĩa'}</h3><p>${esc(it.nghia)}</p></div>`);
-    if (it.hard) blocks.push(`<div class="blk"><h3>Từ khó</h3><ul class="hard">${it.hard.map(([w, m]) => `<li><b>${esc(w)}:</b> ${esc(m)}</li>`).join('')}</ul></div>`);
-    blocks.push(`<div class="blk"><h3>Ví dụ</h3><p>${esc(it.vidu)}</p></div>`);
+    if (it.den) blocks.push(`<div class="blk"><h3>${tr('Nghĩa đen', 'Literal meaning')}</h3><p lang="vi">${esc(it.den)}</p></div>`);
+    blocks.push(`<div class="blk main"><h3>${it.den ? tr('Nghĩa bóng', 'Figurative meaning') : tr('Ý nghĩa', 'Meaning')}</h3>${en ? `<p>${esc(it.en)}</p><p lang="vi" style="margin-top:6px">${esc(it.nghia)}</p>` : `<p>${esc(it.nghia)}</p>`}</div>`);
+    if (it.hard) blocks.push(`<div class="blk"><h3>${tr('Từ khó', 'Difficult words')}</h3><ul class="hard" lang="vi">${it.hard.map(([w, m]) => `<li><b>${esc(w)}:</b> ${esc(m)}</li>`).join('')}</ul></div>`);
+    blocks.push(`<div class="blk"><h3>${tr('Ví dụ', 'Example')}</h3><p lang="vi">${esc(it.vidu)}</p></div>`);
     const got = !!S.stickers[it.id];
-    return `<p class="crumbs"><a href="#">Trang đầu</a> › <a href="#${it.type}">${T.name}</a> › Câu ${k + 1}/${list.length}</p>
+    const wordsOn = !!en;
+    return `<p class="crumbs"><a href="#">${tr('Trang đầu', 'Home')}</a> › <a href="#${it.type}">${tName(it.type)}</a> › ${tr('Câu', 'Saying')} ${k + 1}/${list.length}</p>
       <div class="detail" style="${cvars(it.type)}">
         <div class="art">${ART.scene(it.id)}</div>
         <div id="detail-body">
-          <span class="kind">${T.name}</span>
+          <span class="kind">${tOne(it.type)}</span>
           ${say}
-          <div class="row"><button class="btn small" data-act="speak" data-id="${it.id}">${I.speak} Nghe đọc</button>${it.lines ? `<button class="btn small" data-act="count" aria-pressed="false">Đếm tiếng &amp; tìm vần</button>` : `<button class="btn small" data-act="all-en" aria-pressed="false">Hiện nghĩa từng tiếng</button>`}${enBtn('item-en', 'English')}</div>
-          <div class="en-text" id="item-en" hidden><p>${esc(it.en)}</p><p style="margin-top:6px"><b>Similar in English:</b> ${esc(it.enEq)}</p></div>
+          <div class="row"><button class="btn small" data-act="speak" data-id="${it.id}">${I.speak} ${tr('Nghe đọc', 'Listen')}</button>${it.lines ? `<button class="btn small" data-act="count" aria-pressed="false">${tr('Đếm tiếng &amp; tìm vần', 'Count syllables &amp; find rhymes')}</button>` : `<button class="btn small" data-act="all-en" aria-pressed="${wordsOn}">${wordsOn ? tr('Ẩn nghĩa từng tiếng', 'Hide word meanings') : tr('Hiện nghĩa từng tiếng', 'Show word meanings')}</button>`}${enBtn('item-en', 'English')}</div>
+          <div class="en-text" id="item-en" ${enHid()}><p>${esc(it.en)}</p><p style="margin-top:6px"><b>Similar in English:</b> ${esc(it.enEq)}</p></div>
           <div class="blocks">${blocks.join('')}</div>
           <div class="collect" id="collect">${collectInner(it, got)}</div>
-          <nav class="pager">${prev ? `<a class="btn small" href="#cau-${prev.id}">‹ Câu trước</a>` : '<span></span>'}${next ? `<a class="btn small" href="#cau-${next.id}">Câu sau ›</a>` : `<a class="btn small" href="#tro-choi">Chơi trò chơi ›</a>`}</nav>
+          <nav class="pager" aria-label="${tr('Chuyển câu', 'Sayings')}">${prev ? `<a class="btn small" href="#cau-${prev.id}">${tr('‹ Câu trước', '‹ Previous')}</a>` : '<span></span>'}${next ? `<a class="btn small" href="#cau-${next.id}">${tr('Câu sau ›', 'Next ›')}</a>` : `<a class="btn small" href="#tro-choi">${tr('Chơi trò chơi ›', 'Play games ›')}</a>`}</nav>
         </div>
       </div>`;
   }
   const collectInner = (it, got) => {
     const best = S.practice[it.id] || 0;
-    return `<img src="${IMG(got ? 'thumbs-up' : 'peeking')}" alt=""><div class="txt"><b>Luyện tập 4 bài nhỏ</b>
-      <span class="sub">Điền từ · Xếp câu · Hiểu nghĩa · Chọn tranh</span>
-      <span class="sub">${got ? 'Câu này đã có trong Sổ sưu tầm. Luyện lại để nhớ lâu hơn nhé!' : 'Đọc xong rồi? Các bạn làm 4 bài nhỏ để cất câu này vào Sổ sưu tầm nhé!'}</span>
-      ${best ? `<span class="mini-stars" aria-label="Kết quả tốt nhất ${best} sao">${[1, 2, 3].map((k) => I.star(k <= best)).join('')}</span>` : ''}</div>
-      <button class="btn primary" data-act="p-open" data-id="${it.id}">${got ? 'Luyện lại' : 'Bắt đầu luyện tập'}</button>`;
+    return `<img src="${IMG(got ? 'thumbs-up' : 'peeking')}" alt=""><div class="txt"><b>${tr('Luyện tập 4 bài nhỏ', '4 short exercises')}</b>
+      <span class="sub">${P_STEPS.map(pName).join(' · ')}</span>
+      <span class="sub">${got ? tr('Câu này đã có trong Sổ sưu tầm. Luyện lại để nhớ lâu hơn nhé!', 'This saying is already in your Collection book. Practise again to remember it longer!') : tr('Đọc xong rồi? Các bạn làm 4 bài nhỏ để cất câu này vào Sổ sưu tầm nhé!', 'Finished reading? Do 4 short exercises to keep this saying in your Collection book!')}</span>
+      ${best ? `<span class="mini-stars" aria-label="${tr(`Kết quả tốt nhất ${best} sao`, `Best result: ${best} star${best > 1 ? 's' : ''}`)}">${[1, 2, 3].map((k) => I.star(k <= best)).join('')}</span>` : ''}</div>
+      <button class="btn primary" data-act="p-open" data-id="${it.id}">${got ? tr('Luyện lại', 'Practise again') : tr('Bắt đầu luyện tập', 'Start practising')}</button>`;
   };
 
   /* ── LUYỆN TẬP sau mỗi câu: Điền từ · Xếp câu · Hiểu nghĩa · Chọn tranh ── */
   const P_STEPS = [
-    { key: 'dien', name: 'Điền từ', ask: 'Chọn tiếng còn thiếu trong câu.', en: 'Choose the missing word.' },
-    { key: 'xep', name: 'Xếp câu', ask: 'Bấm các tiếng theo đúng thứ tự để xếp lại câu.', en: 'Tap the words in the right order to rebuild the saying.' },
-    { key: 'nghia', name: 'Hiểu nghĩa', ask: 'Câu này có nghĩa là gì? Chọn cách giải thích đúng.', en: 'What does this saying mean? Choose the correct explanation.' },
-    { key: 'tranh', name: 'Chọn tranh', ask: 'Tranh nào đúng với câu này?', en: 'Which picture matches this saying?' }
+    { key: 'dien', name: 'Điền từ', nameEn: 'Fill the gap', ask: 'Chọn tiếng còn thiếu trong câu.', en: 'Choose the missing word.' },
+    { key: 'xep', name: 'Xếp câu', nameEn: 'Word order', ask: 'Bấm các tiếng theo đúng thứ tự để xếp lại câu.', en: 'Tap the words in the right order to rebuild the saying.' },
+    { key: 'nghia', name: 'Hiểu nghĩa', nameEn: 'Meaning', ask: 'Câu này có nghĩa là gì? Chọn cách giải thích đúng.', en: 'What does this saying mean? Choose the correct explanation.' },
+    { key: 'tranh', name: 'Chọn tranh', nameEn: 'Pick the picture', ask: 'Tranh nào đúng với câu này?', en: 'Which picture matches this saying?' }
   ];
+  const pName = (s) => tr(s.name, s.nameEn);
+  const PART = { dong: ['Dòng đầu của bài ca dao', 'The first line of the folk poem'], nua: ['Nửa đầu của câu', 'The first half of the saying'] };
   const lastSentence = (s) => { const p = s.split(/(?<=[.!?])\s+/); return p[p.length - 1]; };
   const shortMeaning = (it) => (it.lines ? lastSentence(it.nghia) : it.nghia);
   function distract(it, n) {
@@ -247,43 +293,44 @@
     P = {
       id, step: 0, score: 0, first: true, solved: false, wrong: new Set(), loi: null, done: false, stars: 0, t0: Date.now(),
       dien: { ans, opts: shuffle([ans, ...it.blank.opts]) },
-      xep: { target, tiles, ans: [], part: it.lines ? 'Dòng đầu của bài ca dao' : orderSource(it) !== it.text ? 'Nửa đầu của câu' : '' },
-      nghia: shuffle([it, ...distract(it, 2)]).map((o) => ({ id: o.id, t: shortMeaning(o) })),
+      xep: { target, tiles, ans: [], part: it.lines ? 'dong' : orderSource(it) !== it.text ? 'nua' : '' },
+      nghia: shuffle([it, ...distract(it, 2)]).map((o) => ({ id: o.id, t: shortMeaning(o), en: o.en })),
       tranh: shuffle([it.id, ...distract(it, 2).map((o) => o.id)]),
-      say: 'Mình cùng luyện tập nhé! Các bạn đọc thật kỹ rồi chọn nha.', mood: 'reading'
+      say: ['Mình cùng luyện tập nhé! Các bạn đọc thật kỹ rồi chọn nha.', 'Let’s practise together! Read carefully, then choose.'], mood: 'reading'
     };
   }
   const sayingHTML = (it) => (it.lines ? it.lines.map((l) => `<span class="ln">${esc(l)}</span>`).join('') : esc(it.text));
   function practiceHTML() {
-    const it = byId[P.id], st = P_STEPS[P.step], list = ofType(it.type), next = list[list.indexOf(it) + 1];
-    const steps = `<ol class="steps">${P_STEPS.map((s, k) => `<li class="${P.done || k < P.step ? 'done' : k === P.step ? 'on' : ''}"><b>${k + 1}</b> ${s.name}</li>`).join('')}</ol>`;
+    const it = byId[P.id], st = P_STEPS[P.step], list = ofType(it.type), next = list[list.indexOf(it) + 1], en = EN();
+    const steps = `<ol class="steps">${P_STEPS.map((s, k) => `<li class="${P.done || k < P.step ? 'done' : k === P.step ? 'on' : ''}"><b>${k + 1}</b> ${pName(s)}</li>`).join('')}</ol>`;
     let body;
     if (P.done) {
-      body = `<div class="end"><img src="${IMG(P.stars === 3 ? 'cheer' : 'thumbs-up')}" alt="Trâu Con"><h2>${P.stars === 3 ? 'Xuất sắc! Các bạn đúng hết ngay lần đầu!' : P.stars === 2 ? 'Giỏi lắm! Các bạn hoàn thành rồi!' : 'Hoàn thành rồi! Luyện lại để được 3 sao nhé!'}</h2>
+      body = `<div class="end"><img src="${IMG(P.stars === 3 ? 'cheer' : 'thumbs-up')}" alt="Trâu Con"><h2>${P.stars === 3 ? tr('Xuất sắc! Các bạn đúng hết ngay lần đầu!', 'Excellent! You got everything right the first time!') : P.stars === 2 ? tr('Giỏi lắm! Các bạn hoàn thành rồi!', 'Well done! You finished!') : tr('Hoàn thành rồi! Luyện lại để được 3 sao nhé!', 'Finished! Practise again to get 3 stars!')}</h2>
         <div class="stars">${[1, 2, 3].map((k) => I.star(k <= P.stars)).join('')}</div>
-        <p>Câu <b>${esc(firstLine(it))}</b> đã nằm trong Sổ sưu tầm của các bạn.</p>
-        <div class="row"><button class="btn" data-act="p-again">Luyện lại</button>${next ? `<button class="btn primary" data-act="p-go" data-id="${next.id}">Sang câu sau ›</button>` : `<button class="btn primary" data-act="p-go" data-id="">Về kho ${esc(TYPES[it.type].name)}</button>`}<button class="btn" data-act="p-close">Đóng</button></div></div>`;
+        <p>${tr(`Câu <b lang="vi">${esc(firstLine(it))}</b> đã nằm trong Sổ sưu tầm của các bạn.`, `<b lang="vi">${esc(firstLine(it))}</b> is now in your Collection book.`)}</p>
+        <div class="row"><button class="btn" data-act="p-again">${tr('Luyện lại', 'Practise again')}</button>${next ? `<button class="btn primary" data-act="p-go" data-id="${next.id}">${tr('Sang câu sau ›', 'Next saying ›')}</button>` : `<button class="btn primary" data-act="p-go" data-id="">${tr(`Về kho ${esc(TYPES[it.type].name)}`, `Back to ${tName(it.type)}`)}</button>`}<button class="btn" data-act="p-close">${tr('Đóng', 'Close')}</button></div></div>`;
     } else {
-      const head = `<div class="px-ask"><p>${st.ask}</p>${enBtn('px-en')}</div><p class="en-text" id="px-en" hidden>${st.en}</p>`;
+      const head = en ? `<div class="px-ask"><p>${st.en}</p></div>` : `<div class="px-ask"><p>${st.ask}</p>${enBtn('px-en')}</div><p class="en-text" id="px-en" hidden>${st.en}</p>`;
       let q = '';
       if (st.key === 'dien') {
         const lines = (it.lines || [it.text]).map((l, li) => `<span class="ln">${l.split(' ').map((w, wi) => li === it.blank.at[0] && wi === it.blank.at[1] ? `<span class="blank${P.solved ? ' filled' : ''}">${P.solved ? esc(w) : '&nbsp;'}</span>` : esc(w)).join(' ')}</span>`).join('');
-        q = `<p class="q-text${it.lines ? ' poem-q' : ''}">${lines}</p><div class="opts">${P.dien.opts.map((o) => `<button class="opt${P.wrong.has(o) ? ' wrong' : ''}${P.solved && o === P.dien.ans ? ' right' : ''}" data-act="p-ans" data-v="${esc(o)}" ${P.solved || P.wrong.has(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
+        q = `<p class="q-text${it.lines ? ' poem-q' : ''}" lang="vi">${lines}</p><div class="opts" lang="vi">${P.dien.opts.map((o) => `<button class="opt${P.wrong.has(o) ? ' wrong' : ''}${P.solved && o === P.dien.ans ? ' right' : ''}" data-act="p-ans" data-v="${esc(o)}" ${P.solved || P.wrong.has(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>`;
       } else if (st.key === 'xep') {
         const x = P.xep;
-        q = `${x.part ? `<p class="px-note">${x.part}</p>` : ''}<div class="tiles answer${P.solved ? ' ok' : ''}" id="px-ansrow">${x.ans.map((k, pos) => `<button class="tile in" data-act="p-untile" data-pos="${pos}" ${P.solved ? 'disabled' : ''}>${esc(x.tiles[k].t)}</button>`).join('') || '<span class="px-hint">Bấm các tiếng bên dưới…</span>'}</div>
-          ${P.solved ? '' : `<div class="tiles">${x.tiles.map((t, k) => `<button class="tile${x.ans.includes(k) ? ' used' : ''}" data-act="p-tile" data-k="${k}">${esc(t.t)}</button>`).join('')}</div>
-          <div class="next-row"><button class="btn small" data-act="p-hint">Gợi ý một tiếng</button></div>`}`;
+        q = `${x.part ? `<p class="px-note">${tr(...PART[x.part])}</p>` : ''}<div class="tiles answer${P.solved ? ' ok' : ''}" id="px-ansrow" aria-label="${tr('Câu của các bạn', 'Your sentence')}">${x.ans.map((k, pos) => `<button class="tile in" lang="vi" data-act="p-untile" data-pos="${pos}" ${P.solved ? 'disabled' : ''}>${esc(x.tiles[k].t)}</button>`).join('') || `<span class="px-hint">${tr('Bấm các tiếng bên dưới…', 'Tap the words below…')}</span>`}</div>
+          ${P.solved ? '' : `<div class="tiles" lang="vi">${x.tiles.map((t, k) => `<button class="tile${x.ans.includes(k) ? ' used' : ''}" data-act="p-tile" data-k="${k}">${esc(t.t)}</button>`).join('')}</div>
+          <div class="next-row"><button class="btn small" data-act="p-hint">${tr('Gợi ý một tiếng', 'Show one word')}</button></div>`}`;
       } else if (st.key === 'nghia') {
-        q = `<p class="q-text${it.lines ? ' poem-q' : ''}">${sayingHTML(it)}</p><div class="opts col">${P.nghia.map((o) => `<button class="opt long${P.wrong.has(o.id) ? ' wrong' : ''}${P.solved && o.id === it.id ? ' right' : ''}" data-act="p-ans" data-v="${o.id}" ${P.solved || P.wrong.has(o.id) ? 'disabled' : ''}>${esc(o.t)}</button>`).join('')}</div>`;
+        // chế độ English: các cách giải thích bằng tiếng Anh (người học chưa đọc được lời giải thích tiếng Việt)
+        q = `<p class="q-text${it.lines ? ' poem-q' : ''}" lang="vi">${sayingHTML(it)}</p><div class="opts col">${P.nghia.map((o) => `<button class="opt long${P.wrong.has(o.id) ? ' wrong' : ''}${P.solved && o.id === it.id ? ' right' : ''}" ${en ? '' : 'lang="vi" '}data-act="p-ans" data-v="${o.id}" ${P.solved || P.wrong.has(o.id) ? 'disabled' : ''}>${esc(en ? o.en : o.t)}</button>`).join('')}</div>`;
       } else {
-        q = `<p class="q-text${it.lines ? ' poem-q' : ''}">${sayingHTML(it)}</p><div class="pics">${P.tranh.map((id, k) => `<button class="pic-opt${P.wrong.has(id) ? ' wrong' : ''}${P.solved && id === it.id ? ' right' : ''}" data-act="p-ans" data-v="${id}" aria-label="Tranh ${k + 1}" ${P.solved || P.wrong.has(id) ? 'disabled' : ''}>${ART.scene(id)}</button>`).join('')}</div>`;
+        q = `<p class="q-text${it.lines ? ' poem-q' : ''}" lang="vi">${sayingHTML(it)}</p><div class="pics">${P.tranh.map((id, k) => `<button class="pic-opt${P.wrong.has(id) ? ' wrong' : ''}${P.solved && id === it.id ? ' right' : ''}" data-act="p-ans" data-v="${id}" aria-label="${tr('Tranh', 'Picture')} ${k + 1}" ${P.solved || P.wrong.has(id) ? 'disabled' : ''}>${ART.scene(id)}</button>`).join('')}</div>`;
       }
       body = `${head}<div class="px-q">${q}</div>
-        ${P.solved ? `<div class="next-row"><button class="btn primary" data-act="p-next">${P.step < 3 ? 'Bài tiếp ›' : 'Xem kết quả'}</button></div>` : ''}
-        <div class="trau-say"><img src="${IMG(P.mood)}" alt="Trâu Con"><p aria-live="polite">${esc(P.say)}</p></div>`;
+        ${P.solved ? `<div class="next-row"><button class="btn primary" data-act="p-next">${P.step < 3 ? tr('Bài tiếp ›', 'Next exercise ›') : tr('Xem kết quả', 'See results')}</button></div>` : ''}
+        <div class="trau-say"><img src="${IMG(P.mood)}" alt="Trâu Con"><p aria-live="polite">${esc(sayTxt(P.say))}</p></div>`;
     }
-    return `<div class="px-box" role="dialog" aria-modal="true" aria-labelledby="px-title"><div class="px-head"><h2 id="px-title">Luyện tập: ${esc(firstLine(it))}</h2><button class="px-close" data-act="p-close" aria-label="Đóng">×</button></div>${steps}${body}</div>`;
+    return `<div class="px-box" role="dialog" aria-modal="true" aria-labelledby="px-title"><div class="px-head"><h2 id="px-title">${tr('Luyện tập', 'Practice')}: <span lang="vi">${esc(firstLine(it))}</span></h2><button class="px-close" data-act="p-close" aria-label="${tr('Đóng', 'Close')}">×</button></div>${steps}${body}</div>`;
   }
   function drawPx(shakeSel) {
     const px = document.getElementById('px'); px.innerHTML = practiceHTML();
@@ -305,8 +352,8 @@
       P.solved = true; if (P.first) P.score++;
       const d = P.first ? 1 : 0;
       ghiKQ({ bai: P.id, hoatDong: HD_LUYEN[P_STEPS[P.step].key], soTroChoi: 4, diem: d, diemToiDa: 1, sao: saoTheoTiLe(d, 1), thoiGianGiay: giay(P.t0), cau: [pCau()] });
-      P.say = rand(SAY.ok); P.mood = rand(['cheer', 'thumbs-up']); sfx.ok(); drawPx(); }
-    else { P.first = false; P.say = rand(SAY.bad); P.mood = 'thinking'; sfx.bad(); drawPx(shakeSel); }
+      P.say = pickSay('ok'); P.mood = rand(['cheer', 'thumbs-up']); sfx.ok(); drawPx(); }
+    else { P.first = false; P.say = pickSay('bad'); P.mood = 'thinking'; sfx.bad(); drawPx(shakeSel); }
   }
   /* một câu cho bước luyện đang làm: Điền từ → viet; Xếp câu → ngu-phap (trat-tu); Hiểu nghĩa, Chọn tranh → van-hoa (nghia) */
   function pCau() {
@@ -334,26 +381,29 @@
   /* ── SỔ SƯU TẦM ── */
   function viewBook() {
     const total = nStick();
-    const badge = (on, title, sub, c) => `<div class="badge${on ? '' : ' off'}"><svg viewBox="0 0 46 46"><circle cx="23" cy="23" r="21" fill="${c}"/><path d="M23 9l4 8.4 9.2 1.1-6.8 6.3 1.8 9L23 29.4l-8.2 4.4 1.8-9-6.8-6.3 9.2-1.1z" fill="#F6D36B"/></svg><div><b>${title}</b><span>${sub}</span></div></div>`;
-    return `<section class="book-head"><img src="${IMG(total >= 30 ? 'cheer' : 'reading')}" alt=""><div><h1>Sổ sưu tầm</h1><p>${total === 0 ? 'Sổ còn trống. Các bạn mở một kho báu, đọc một câu rồi làm 4 bài luyện tập nhỏ nhé.' : total === 60 ? 'Các bạn đã sưu tầm đủ 60 viên ngọc! Mình tự hào về các bạn lắm!' : `Các bạn đã có ${total} viên ngọc. Còn ${60 - total} viên nữa thôi!`}</p>
-        <div class="stats"><span class="stat"><b>${total}</b>/60 câu</span><span class="stat"><b>${S.stars}</b> ngôi sao</span><span class="stat"><b>${S.played}</b> lượt chơi</span></div></div></section>
-      <section class="section"><div class="section-head"><h2>Huy hiệu</h2></div><div class="badges">
-        ${badge(nStick('thanh-ngu') === 20, 'Nhà thám hiểm Thành ngữ', 'Sưu tầm đủ 20 thành ngữ', '#3B7443')}
-        ${badge(nStick('tuc-ngu') === 20, 'Nhà thông thái Tục ngữ', 'Sưu tầm đủ 20 tục ngữ', '#905826')}
-        ${badge(nStick('ca-dao') === 20, 'Nghệ sĩ Ca dao', 'Sưu tầm đủ 20 ca dao', '#A24939')}
-        ${badge(GAMES.every((g) => S.best[g.id]), 'Vua trò chơi', 'Chơi đủ cả 7 trò', '#7FB3D9')}
-        ${badge(S.stars >= 50, 'Ngôi sao sáng', 'Đạt 50 ngôi sao', '#DDAA55')}</div></section>
-      ${TK.map((t) => `<section class="section"><div class="section-head"><h2>${TYPES[t].name}</h2><p>${nStick(t)}/20</p></div><div class="slots">${ofType(t).map((it) => S.stickers[it.id]
-        ? `<a class="slot got" href="#cau-${it.id}" style="${cvars(t)}"><div class="pic">${ART.scene(it.id)}</div><div class="t">${esc(firstLine(it))}</div></a>`
-        : `<a class="slot" href="#cau-${it.id}"><div class="pic"><span class="q">?</span></div><div class="t">Câu ${numIn(it)}</div></a>`).join('')}</div></section>`).join('')}
-      <section class="section"><p style="color:var(--muted)">Tiến độ được lưu trên máy này. Đổi máy khác sẽ bắt đầu lại từ đầu.</p>
-        <div class="confirm" id="reset-box"><button class="btn small" data-act="reset-ask">Xóa tiến độ trên máy này</button></div></section>`;
+    const badge = (on, title, sub, c) => `<div class="badge${on ? '' : ' off'}"><svg viewBox="0 0 46 46" aria-hidden="true"><circle cx="23" cy="23" r="21" fill="${c}"/><path d="M23 9l4 8.4 9.2 1.1-6.8 6.3 1.8 9L23 29.4l-8.2 4.4 1.8-9-6.8-6.3 9.2-1.1z" fill="#F6D36B"/></svg><div><b>${title}</b><span>${sub}</span></div></div>`;
+    const msg = total === 0 ? tr('Sổ còn trống. Các bạn mở một kho báu, đọc một câu rồi làm 4 bài luyện tập nhỏ nhé.', 'Your book is still empty. Open a treasure chest, read a saying, then do its 4 short exercises.')
+      : total === 60 ? tr('Các bạn đã sưu tầm đủ 60 viên ngọc! Mình tự hào về các bạn lắm!', 'You have collected all 60 gems! I am so proud of you!')
+      : tr(`Các bạn đã có ${total} viên ngọc. Còn ${60 - total} viên nữa thôi!`, `You have ${total} gem${total > 1 ? 's' : ''}. Only ${60 - total} more to go!`);
+    return `<section class="book-head"><img src="${IMG(total >= 30 ? 'cheer' : 'reading')}" alt=""><div><h1>${tr('Sổ sưu tầm', 'Collection book')}</h1><p>${msg}</p>
+        <div class="stats"><span class="stat"><b>${total}</b>/60 ${tr('câu', 'sayings')}</span><span class="stat"><b>${S.stars}</b> ${tr('ngôi sao', 'stars')}</span><span class="stat"><b>${S.played}</b> ${tr('lượt chơi', 'rounds played')}</span></div></div></section>
+      <section class="section"><div class="section-head"><h2>${tr('Huy hiệu', 'Badges')}</h2></div><div class="badges">
+        ${badge(nStick('thanh-ngu') === 20, tr('Nhà thám hiểm Thành ngữ', 'Idiom Explorer'), tr('Sưu tầm đủ 20 thành ngữ', 'Collect all 20 idioms'), '#3B7443')}
+        ${badge(nStick('tuc-ngu') === 20, tr('Nhà thông thái Tục ngữ', 'Proverb Sage'), tr('Sưu tầm đủ 20 tục ngữ', 'Collect all 20 proverbs'), '#905826')}
+        ${badge(nStick('ca-dao') === 20, tr('Nghệ sĩ Ca dao', 'Folk Poem Artist'), tr('Sưu tầm đủ 20 ca dao', 'Collect all 20 folk poems'), '#A24939')}
+        ${badge(GAMES.every((g) => S.best[g.id]), tr('Vua trò chơi', 'Game Champion'), tr('Chơi đủ cả 7 trò', 'Play all 7 games'), '#7FB3D9')}
+        ${badge(S.stars >= 50, tr('Ngôi sao sáng', 'Shining Star'), tr('Đạt 50 ngôi sao', 'Earn 50 stars'), '#DDAA55')}</div></section>
+      ${TK.map((t) => `<section class="section"><div class="section-head"><h2>${tName(t)}</h2><p>${nStick(t)}/20</p></div><div class="slots">${ofType(t).map((it) => S.stickers[it.id]
+        ? `<a class="slot got" href="#cau-${it.id}" style="${cvars(t)}"><div class="pic">${ART.scene(it.id)}</div><div class="t" lang="vi">${esc(firstLine(it))}</div></a>`
+        : `<a class="slot" href="#cau-${it.id}"><div class="pic"><span class="q">?</span></div><div class="t">${tr('Câu', 'Saying')} ${numIn(it)}</div></a>`).join('')}</div></section>`).join('')}
+      <section class="section"><p style="color:var(--muted)">${tr('Tiến độ được lưu trên máy này. Đổi máy khác sẽ bắt đầu lại từ đầu.', 'Progress is saved on this device. On another device you will start from the beginning.')}</p>
+        <div class="confirm" id="reset-box"><button class="btn small" data-act="reset-ask">${tr('Xóa tiến độ trên máy này', 'Clear progress on this device')}</button></div></section>`;
   }
 
   /* ── TRÒ CHƠI ── */
   function viewGames() {
-    return `<section class="lib-head" style="--c:var(--ink);--cbg:var(--card)"><div><p class="crumbs"><a href="#">Trang đầu</a> › Trò chơi</p><h1>Bảy trò chơi</h1><p class="def">Mỗi trò có 8 đến 12 câu. Trả lời đúng ngay lần đầu được tính điểm. Hết lượt, các bạn nhận tới 3 ngôi sao.</p></div><img src="${IMG('cheer')}" alt=""></section>
-      <div class="games" style="margin-top:20px">${GAMES.map(gameCard).join('')}<a class="game-card" href="#so-suu-tam"><span class="gi" style="--gbg:var(--straw-l)">${I.star()}</span><span><h3>Sổ sưu tầm</h3><p>Xem các viên ngọc, ngôi sao và huy hiệu các bạn đã có.</p></span></a></div>`;
+    return `<section class="lib-head" style="--c:var(--ink);--cbg:var(--card)"><div><p class="crumbs"><a href="#">${tr('Trang đầu', 'Home')}</a> › ${tr('Trò chơi', 'Games')}</p><h1>${tr('Bảy trò chơi', 'Seven games')}</h1><p class="def">${tr('Mỗi trò có 8 đến 12 câu. Trả lời đúng ngay lần đầu được tính điểm. Hết lượt, các bạn nhận tới 3 ngôi sao.', 'Each game has 8 to 12 questions. Answers that are right the first time score a point. At the end of a round you earn up to 3 stars.')}</p></div><img src="${IMG('cheer')}" alt=""></section>
+      <div class="games" style="margin-top:20px">${GAMES.map(gameCard).join('')}${bookCard()}</div>`;
   }
 
   let G = null; // trạng thái trò chơi đang chơi
@@ -366,9 +416,9 @@
       view(g) {
         const { it, opts } = g.q[g.i], ans = bare(tokAt(it, it.blank.at));
         const lines = (it.lines || [it.text]).map((l, li) => `<span class="ln">${l.split(' ').map((w, wi) => li === it.blank.at[0] && wi === it.blank.at[1] ? `<span class="blank${g.solved ? ' filled' : ''}">${g.solved ? esc(w) : '&nbsp;'}</span>` : esc(w)).join(' ')}</span>`).join('');
-        return `<div class="q-grid"><div class="q-art">${ART.scene(it.id)}</div><div><span class="kind" style="${cvars(it.type)}">${TYPES[it.type].name}</span><p class="q-text${it.lines ? ' poem-q' : ''}" style="margin-top:10px">${lines}</p>
-          <div class="opts">${opts.map((o) => `<button class="opt${g.wrong.has(o) ? ' wrong' : ''}${g.solved && o === ans ? ' right' : ''}" data-act="ans" data-v="${esc(o)}" ${g.solved || g.wrong.has(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div></div></div>
-          ${g.solved ? `<div class="reveal"><b>Nghĩa:</b> ${esc(it.nghia)}</div>${nextRow(g)}` : ''}`;
+        return `<div class="q-grid"><div class="q-art">${ART.scene(it.id)}</div><div><span class="kind" style="${cvars(it.type)}">${tOne(it.type)}</span><p class="q-text${it.lines ? ' poem-q' : ''}" lang="vi" style="margin-top:10px">${lines}</p>
+          <div class="opts" lang="vi">${opts.map((o) => `<button class="opt${g.wrong.has(o) ? ' wrong' : ''}${g.solved && o === ans ? ' right' : ''}" data-act="ans" data-v="${esc(o)}" ${g.solved || g.wrong.has(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div></div></div>
+          ${g.solved ? `<div class="reveal"><b>${tr('Nghĩa', 'Meaning')}:</b> ${meaning(it)}</div>${nextRow(g)}` : ''}`;
       },
       answer(g, v) { const it = g.q[g.i].it; return v === bare(tokAt(it, it.blank.at)); }
     },
@@ -382,10 +432,10 @@
       },
       view(g) {
         const q = g.q[g.i], it = q.it;
-        return `<div class="q-grid"><div class="q-art">${ART.scene(it.id)}</div><div><span class="kind" style="${cvars(it.type)}">${TYPES[it.type].name}${it.lines ? ' · dòng đầu' : ''}</span><p style="margin-top:10px"><b>Gợi ý:</b> ${it.lines ? `Dòng sau của bài là: <i>${esc(it.lines[1])}</i>` : esc(it.den || it.nghia)}</p></div></div>
-          <div class="tiles answer${g.solved ? ' ok' : ''}" id="ansrow" aria-label="Câu của các bạn">${q.ans.map((k, pos) => `<button class="tile in" data-act="untile" data-pos="${pos}" ${g.solved ? 'disabled' : ''}>${esc(q.tiles[k].t)}</button>`).join('') || '<span style="color:var(--muted);font-weight:700;padding:10px">Bấm các tiếng bên dưới…</span>'}</div>
-          ${g.solved ? '' : `<div class="tiles">${q.tiles.map((x, k) => `<button class="tile${q.ans.includes(k) ? ' used' : ''}" data-act="tile" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>`}
-          ${g.solved ? `<div class="reveal"><b>${esc(firstLine(it))}</b><br>${esc(it.nghia)}</div>${nextRow(g)}` : `<div class="next-row"><button class="btn small" data-act="hint">Gợi ý một tiếng</button></div>`}`;
+        return `<div class="q-grid"><div class="q-art">${ART.scene(it.id)}</div><div><span class="kind" style="${cvars(it.type)}">${tOne(it.type)}${it.lines ? tr(' · dòng đầu', ' · first line') : ''}</span><p style="margin-top:10px"><b>${tr('Gợi ý', 'Hint')}:</b> ${it.lines ? `${tr('Dòng sau của bài là', 'The next line of the poem is')}: <i lang="vi">${esc(it.lines[1])}</i>` : tr(esc(it.den || it.nghia), esc(it.en))}</p></div></div>
+          <div class="tiles answer${g.solved ? ' ok' : ''}" id="ansrow" aria-label="${tr('Câu của các bạn', 'Your sentence')}">${q.ans.map((k, pos) => `<button class="tile in" lang="vi" data-act="untile" data-pos="${pos}" ${g.solved ? 'disabled' : ''}>${esc(q.tiles[k].t)}</button>`).join('') || `<span style="color:var(--muted);font-weight:700;padding:10px">${tr('Bấm các tiếng bên dưới…', 'Tap the words below…')}</span>`}</div>
+          ${g.solved ? '' : `<div class="tiles" lang="vi">${q.tiles.map((x, k) => `<button class="tile${q.ans.includes(k) ? ' used' : ''}" data-act="tile" data-k="${k}">${esc(x.t)}</button>`).join('')}</div>`}
+          ${g.solved ? `<div class="reveal"><b lang="vi">${esc(firstLine(it))}</b><br>${meaning(it)}</div>${nextRow(g)}` : `<div class="next-row"><button class="btn small" data-act="hint">${tr('Gợi ý một tiếng', 'Show one word')}</button></div>`}`;
       }
     },
     'noi-cau': {
@@ -400,10 +450,10 @@
         const cols = [['var(--tn)', 'var(--tn-bg)'], ['var(--tg)', 'var(--tg-bg)'], ['var(--cd)', 'var(--cd-bg)'], ['#3D7FA6', 'var(--sky)']];
         const st = (id) => { const c = g.done[id]; return c === undefined ? '' : `style="--mc:${cols[c][0]};--mbg:${cols[c][1]}"`; };
         const fin = Object.keys(g.done).length === g.left.length;
-        return `<p class="ask" style="margin-top:0">Lượt ${g.i + 1}/${g.n}: nối ${g.left.length} cặp</p><div class="pairs" style="margin-top:12px">
+        return `<p class="ask" style="margin-top:0">${tr(`Lượt ${g.i + 1}/${g.n}: nối ${g.left.length} cặp`, `Round ${g.i + 1}/${g.n}: match ${g.left.length} pairs`)}</p><div class="pairs" lang="vi" style="margin-top:12px">
           <div class="col">${g.left.map((it) => `<button class="p${g.done[it.id] !== undefined ? ' done' : ''}${g.sel === it.id ? ' sel' : ''}" ${st(it.id)} data-act="L" data-id="${it.id}" ${g.done[it.id] !== undefined ? 'disabled' : ''}>${esc(this.halves(it)[0])}</button>`).join('')}</div>
           <div class="col">${g.right.map((it) => `<button class="p${g.done[it.id] !== undefined ? ' done' : ''}${g.bad === it.id ? ' wrong shake' : ''}" ${st(it.id)} data-act="R" data-id="${it.id}" ${g.done[it.id] !== undefined ? 'disabled' : ''}>${esc(this.halves(it)[1])}</button>`).join('')}</div></div>
-          ${fin ? nextRow(g, g.i + 1 < g.n ? 'Lượt tiếp' : 'Xem kết quả') : ''}`;
+          ${fin ? nextRow(g, g.i + 1 < g.n ? tr('Lượt tiếp', 'Next round') : tr('Xem kết quả', 'See results')) : ''}`;
       }
     },
     'tham-tu': {
@@ -416,21 +466,22 @@
       },
       view(g) {
         const { it, opts } = g.q[g.i];
-        return `<div class="story-h"><img src="${IMG('reading')}" alt=""><h2 style="font-size:1.2rem">Chuyện nhỏ số ${g.i + 1}</h2></div><p class="story">${esc(it.story)}</p>
-          <p class="ask">Câu nào hợp với câu chuyện này nhất?</p>
-          <div class="opts col">${opts.map((o) => `<button class="opt long${g.wrong.has(o.id) ? ' wrong' : ''}${g.solved && o.id === it.id ? ' right' : ''}" data-act="ans" data-v="${o.id}" ${g.solved || g.wrong.has(o.id) ? 'disabled' : ''}>${esc(twoLines(o))}</button>`).join('')}</div>
-          ${g.solved ? `<div class="reveal"><b>Vì sao?</b> ${esc(it.nghia)}</div>${nextRow(g)}` : ''}`;
+        return `<div class="story-h"><img src="${IMG('reading')}" alt=""><h2 style="font-size:1.2rem">${tr('Chuyện nhỏ số', 'Short story')} ${g.i + 1}</h2></div><p class="story" lang="vi">${esc(it.story)}</p>
+          <p class="ask">${tr('Câu nào hợp với câu chuyện này nhất?', 'Which saying fits this story best?')}</p>
+          <div class="opts col" lang="vi">${opts.map((o) => `<button class="opt long${g.wrong.has(o.id) ? ' wrong' : ''}${g.solved && o.id === it.id ? ' right' : ''}" data-act="ans" data-v="${o.id}" ${g.solved || g.wrong.has(o.id) ? 'disabled' : ''}>${esc(twoLines(o))}</button>`).join('')}</div>
+          ${g.solved ? `<div class="reveal"><b>${tr('Vì sao?', 'Why?')}</b> ${meaning(it)}</div>${nextRow(g)}` : ''}`;
       },
       answer(g, v) { return v === g.q[g.i].it.id; }
     },
     'phan-loai': {
       init(g) { g.q = shuffle(TK.flatMap((t) => pick(ofType(t).filter((i) => i.sort !== false), 4))).map((it) => ({ it })); },
+      whyEn: { 'thanh-ngu': 'This is an idiom (thành ngữ): a short phrase that we put inside a sentence to describe people or actions.', 'tuc-ngu': 'This is a proverb (tục ngữ): a complete sentence that gives life experience or advice.', 'ca-dao': 'This is a folk poem (ca dao): lục bát poetry with a 6-syllable line and an 8-syllable line that rhyme.' },
       why: { 'thanh-ngu': 'Đây là thành ngữ: một cụm từ ngắn, mình ghép vào câu để tả người, tả việc.', 'tuc-ngu': 'Đây là tục ngữ: một câu trọn ý, nói lên kinh nghiệm hoặc lời khuyên.', 'ca-dao': 'Đây là ca dao: thơ lục bát, có dòng 6 tiếng và dòng 8 tiếng, có vần với nhau.' },
       view(g) {
         const { it } = g.q[g.i];
-        return `<p class="sort-card">${it.lines ? it.lines.slice(0, 2).map(esc).join('<br>') : esc(it.text)}</p>
-          <div class="baskets">${TK.map((t) => `<button class="basket${g.wrong.has(t) ? ' wrong' : ''}${g.solved && t === it.type ? ' right' : ''}" style="${cvars(t)}" data-act="ans" data-v="${t}" ${g.solved || g.wrong.has(t) ? 'disabled' : ''}>${I.basket(`var(--${CV[t]})`)}${TYPES[t].name}<small>${TYPES[t].short}</small></button>`).join('')}</div>
-          ${g.solved ? `<div class="reveal">${this.why[it.type]}</div>${nextRow(g)}` : g.wrong.size ? `<div class="reveal" style="background:var(--bad-bg)">Gợi ý: ${it.lines ? 'Câu này có hai dòng thơ, một dòng 6 tiếng và một dòng 8 tiếng.' : it.type === 'tuc-ngu' ? 'Câu này đứng một mình đã trọn ý, như một lời khuyên.' : 'Câu này là một cụm từ ngắn, mình hay ghép vào câu nói để tả.'}</div>` : ''}`;
+        return `<p class="sort-card" lang="vi">${it.lines ? it.lines.slice(0, 2).map(esc).join('<br>') : esc(it.text)}</p>
+          <div class="baskets">${TK.map((t) => `<button class="basket${g.wrong.has(t) ? ' wrong' : ''}${g.solved && t === it.type ? ' right' : ''}" style="${cvars(t)}" data-act="ans" data-v="${t}" ${g.solved || g.wrong.has(t) ? 'disabled' : ''}>${I.basket(`var(--${CV[t]})`)}${tName(t)}<small>${tShort(t)}</small></button>`).join('')}</div>
+          ${g.solved ? `<div class="reveal">${tr(this.why[it.type], this.whyEn[it.type])}</div>${nextRow(g)}` : g.wrong.size ? `<div class="reveal" style="background:var(--bad-bg)">${tr('Gợi ý', 'Hint')}: ${it.lines ? tr('Câu này có hai dòng thơ, một dòng 6 tiếng và một dòng 8 tiếng.', 'It has two lines of poetry: one with 6 syllables and one with 8 syllables.') : it.type === 'tuc-ngu' ? tr('Câu này đứng một mình đã trọn ý, như một lời khuyên.', 'It is complete on its own, like a piece of advice.') : tr('Câu này là một cụm từ ngắn, mình hay ghép vào câu nói để tả.', 'It is a short phrase that we put inside a sentence to describe something.')}</div>` : ''}`;
       },
       answer(g, v) { return v === g.q[g.i].it.type; }
     },
@@ -443,11 +494,11 @@
           if (li === R.with[0] && wi === R.with[1]) return `<span class="hl${g.solved ? ' ok' : ''}">${esc(w)}</span>`;
           return esc(w);
         }).join(' ')}</span>`).join('');
-        const rule = R.with[0] % 2 === 0 && R.hide[0] === R.with[0] + 1 ? 'Tiếng thứ 6 của dòng 6 vần với tiếng thứ 6 của dòng 8.' : 'Tiếng thứ 8 của dòng 8 vần với tiếng thứ 6 của dòng 6 tiếp theo.';
-        return `<div class="q-grid"><div class="q-art">${ART.scene(it.id)}</div><div><p class="q-text poem-q">${lines}</p></div></div>
-          <p class="ask">Tiếng nào có vần giống <span class="hl">${esc(partner)}</span>?</p>
-          <div class="opts">${opts.map((o) => `<button class="opt${g.wrong.has(o) ? ' wrong' : ''}${g.solved && o === ans ? ' right' : ''}" data-act="ans" data-v="${esc(o)}" ${g.solved || g.wrong.has(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
-          ${g.solved ? `<div class="reveal"><b>${esc(partner)}</b> – <b>${esc(ans)}</b>: ${rule}</div>${nextRow(g)}` : ''}`;
+        const rule = R.with[0] % 2 === 0 && R.hide[0] === R.with[0] + 1 ? tr('Tiếng thứ 6 của dòng 6 vần với tiếng thứ 6 của dòng 8.', 'Syllable 6 of the 6-syllable line rhymes with syllable 6 of the 8-syllable line.') : tr('Tiếng thứ 8 của dòng 8 vần với tiếng thứ 6 của dòng 6 tiếp theo.', 'Syllable 8 of the 8-syllable line rhymes with syllable 6 of the next 6-syllable line.');
+        return `<div class="q-grid"><div class="q-art">${ART.scene(it.id)}</div><div><p class="q-text poem-q" lang="vi">${lines}</p></div></div>
+          <p class="ask">${tr('Tiếng nào có vần giống', 'Which word rhymes with')} <span class="hl" lang="vi">${esc(partner)}</span>?</p>
+          <div class="opts" lang="vi">${opts.map((o) => `<button class="opt${g.wrong.has(o) ? ' wrong' : ''}${g.solved && o === ans ? ' right' : ''}" data-act="ans" data-v="${esc(o)}" ${g.solved || g.wrong.has(o) ? 'disabled' : ''}>${esc(o)}</button>`).join('')}</div>
+          ${g.solved ? `<div class="reveal"><b lang="vi">${esc(partner)}</b> – <b lang="vi">${esc(ans)}</b>: ${rule}</div>${nextRow(g)}` : ''}`;
       },
       answer(g, v) { const it = g.q[g.i].it; return v === bare(tokAt(it, it.rhyme.hide)); }
     },
@@ -458,17 +509,17 @@
         g.q = P; g.n = P.length; g.found = 0; g.moves = 0; g.up = []; g.lock = false;
       },
       view(g) {
-        return `<div class="memory" id="mem">${g.cards.map((c, k) => `<button class="mcard" data-act="flip" data-k="${k}" aria-label="Thẻ ${k + 1}"><span class="in"><span class="face front"><img src="${IMG('peeking')}" alt=""></span><span class="face back">${c.k === 'art' ? ART.scene(c.id) : esc(firstLine(byId[c.id]))}</span></span></button>`).join('')}</div>
-          <p class="ask" id="moves">Số lần lật: ${g.moves}</p>`;
+        return `<div class="memory" id="mem">${g.cards.map((c, k) => `<button class="mcard" data-act="flip" data-k="${k}" aria-label="${tr('Thẻ', 'Card')} ${k + 1}"><span class="in"><span class="face front"><img src="${IMG('peeking')}" alt=""></span><span class="face back" lang="vi">${c.k === 'art' ? ART.scene(c.id) : esc(firstLine(byId[c.id]))}</span></span></button>`).join('')}</div>
+          <p class="ask" id="moves">${tr('Số lần lật', 'Flips')}: ${g.moves}</p>`;
       }
     }
   };
   const tokAt = (it, at) => (it.lines || [it.text])[at[0]].split(' ')[at[1]];
-  const nextRow = (g, label) => `<div class="next-row"><button class="btn primary" data-act="next">${label || (g.i + 1 < g.n ? 'Câu tiếp ›' : 'Xem kết quả')}</button></div>`;
+  const nextRow = (g, label) => `<div class="next-row"><button class="btn primary" data-act="next">${label || (g.i + 1 < g.n ? tr('Câu tiếp ›', 'Next ›') : tr('Xem kết quả', 'See results'))}</button></div>`;
 
   function newGame(id, kho) {
     const def = gdef(id); if (!def) return;
-    G = { id, kho: def.kinds ? (kho || (G && G.kho) || 'all') : 'all', i: 0, score: 0, solved: false, wrong: new Set(), first: true, say: 'Các bạn sẵn sàng chưa? Mình bắt đầu nhé!', mood: 'wave', over: false, t0: Date.now() };
+    G = { id, kho: def.kinds ? (kho || (G && G.kho) || 'all') : 'all', i: 0, score: 0, solved: false, wrong: new Set(), first: true, say: ['Các bạn sẵn sàng chưa? Mình bắt đầu nhé!', 'Ready? Let’s begin!'], mood: 'wave', over: false, t0: Date.now() };
     ENG[id].init(G);
     if (G.n === undefined) G.n = G.q.length;
   }
@@ -476,22 +527,22 @@
     if (!G || G.id !== id) newGame(id);
     const def = gdef(id);
     const pct = Math.round(((G.over ? G.n : G.i) / G.n) * 100);
-    const kp = def.kinds ? `<div class="kho-pick" role="group" aria-label="Chọn kho">${[['all', 'Cả ba kho'], ...TK.map((t) => [t, TYPES[t].name])].map(([k, l]) => `<button data-act="kho" data-kho="${k}" aria-pressed="${G.kho === k}">${l}</button>`).join('')}</div>` : '';
-    const label = id === 'noi-cau' ? `Lượt ${Math.min(G.i + 1, G.n)}/${G.n}` : id === 'lat-the' ? `Đã ghép ${G.found}/${G.n} cặp` : `Câu ${Math.min(G.i + 1, G.n)}/${G.n}`;
+    const kp = def.kinds ? `<div class="kho-pick" role="group" aria-label="${tr('Chọn kho', 'Choose a chest')}">${[['all', tr('Cả ba kho', 'All three chests')], ...TK.map((t) => [t, tName(t)])].map(([k, l]) => `<button data-act="kho" data-kho="${k}" aria-pressed="${G.kho === k}">${l}</button>`).join('')}</div>` : '';
+    const label = id === 'noi-cau' ? `${tr('Lượt', 'Round')} ${Math.min(G.i + 1, G.n)}/${G.n}` : id === 'lat-the' ? tr(`Đã ghép ${G.found}/${G.n} cặp`, `Matched ${G.found}/${G.n} pairs`) : `${tr('Câu', 'Question')} ${Math.min(G.i + 1, G.n)}/${G.n}`;
     const body = G.over ? endView() : ENG[id].view(G);
-    return `<section class="game"><div class="game-top"><a class="back" href="#tro-choi">‹ Trò chơi</a><h1>${def.name}</h1>${enBtn('g-en')}</div>
-      <p class="game-help">${def.desc}</p><p class="en-text" id="g-en" hidden>${def.en}</p>${kp}
-      <div class="progress"><span id="plabel">${G.over ? 'Xong!' : label}</span><div class="bar"><i id="pbar" style="width:${id === 'lat-the' ? Math.round(G.found / G.n * 100) : pct}%"></i></div><span class="sc">${I.star()} <span id="gscore">${G.score}</span></span></div>
+    return `<section class="game"><div class="game-top"><a class="back" href="#tro-choi">${tr('‹ Trò chơi', '‹ Games')}</a><h1>${gName(def)}</h1>${enBtn('g-en')}</div>
+      <p class="game-help">${gDesc(def)}</p>${EN() ? '' : `<p class="en-text" id="g-en" hidden>${def.en}</p>`}${kp}
+      <div class="progress"><span id="plabel">${G.over ? tr('Xong!', 'Done!') : label}</span><div class="bar"><i id="pbar" style="width:${id === 'lat-the' ? Math.round(G.found / G.n * 100) : pct}%"></i></div><span class="sc">${I.star()} <span id="gscore">${G.score}</span></span></div>
       <div class="stage" id="stage">${body}</div>
-      ${G.over ? '' : `<div class="trau-say"><img id="trau-img" src="${IMG(G.mood)}" alt="Trâu Con"><p id="say" aria-live="polite">${esc(G.say)}</p></div>`}</section>`;
+      ${G.over ? '' : `<div class="trau-say"><img id="trau-img" src="${IMG(G.mood)}" alt="Trâu Con"><p id="say" aria-live="polite">${esc(sayTxt(G.say))}</p></div>`}</section>`;
   }
   function endView() {
     const stars = G.stars;
-    const msg = stars === 3 ? 'Tuyệt vời! Các bạn được trọn 3 ngôi sao!' : stars === 2 ? 'Giỏi lắm! Chơi thêm một lượt để lấy đủ 3 sao nhé!' : 'Các bạn đã cố gắng rồi! Mình đọc lại kho báu rồi chơi tiếp nhé!';
+    const msg = stars === 3 ? tr('Tuyệt vời! Các bạn được trọn 3 ngôi sao!', 'Wonderful! You earned all 3 stars!') : stars === 2 ? tr('Giỏi lắm! Chơi thêm một lượt để lấy đủ 3 sao nhé!', 'Well done! Play one more round to get all 3 stars!') : tr('Các bạn đã cố gắng rồi! Mình đọc lại kho báu rồi chơi tiếp nhé!', 'You tried hard! Let’s read the treasure again, then play some more!');
     return `<div class="end"><img src="${IMG(stars === 3 ? 'cheer' : stars === 2 ? 'thumbs-up' : 'hiking')}" alt="Trâu Con"><h2>${msg}</h2>
       <div class="stars">${[1, 2, 3].map((k) => I.star(k <= stars)).join('')}</div>
-      <p>${G.id === 'lat-the' ? `Các bạn ghép xong ${G.n} cặp sau ${G.moves} lần lật.` : `Đúng ngay lần đầu: ${G.score}/${G.scoreMax || G.n}`}</p>
-      <div class="row"><button class="btn primary" data-act="again">Chơi lại</button><a class="btn" href="#tro-choi">Chọn trò khác</a><a class="btn" href="#so-suu-tam">Sổ sưu tầm</a></div></div>`;
+      <p>${G.id === 'lat-the' ? tr(`Các bạn ghép xong ${G.n} cặp sau ${G.moves} lần lật.`, `You matched ${G.n} pairs in ${G.moves} flips.`) : `${tr('Đúng ngay lần đầu', 'Right the first time')}: ${G.score}/${G.scoreMax || G.n}`}</p>
+      <div class="row"><button class="btn primary" data-act="again">${tr('Chơi lại', 'Play again')}</button><a class="btn" href="#tro-choi">${tr('Chọn trò khác', 'Choose another game')}</a><a class="btn" href="#so-suu-tam">${tr('Sổ sưu tầm', 'Collection book')}</a></div></div>`;
   }
   /* kết quả từng câu của một lượt chơi (Lật thẻ là trò trí nhớ nên không gửi `cau`) */
   const G_CAU = {
@@ -524,7 +575,7 @@
     render();
   }
   function feedback(ok) {
-    G.say = rand(ok ? SAY.ok : SAY.bad); G.mood = ok ? rand(['cheer', 'thumbs-up']) : 'thinking';
+    G.say = pickSay(ok ? 'ok' : 'bad'); G.mood = ok ? rand(['cheer', 'thumbs-up']) : 'thinking';
     ok ? sfx.ok() : sfx.bad();
   }
   function rerenderStage(shakeSel) {
@@ -536,8 +587,8 @@
   const ACT = {
     en(el) { const t = document.getElementById(el.dataset.target); if (!t) return; t.hidden = !t.hidden; el.setAttribute('aria-expanded', String(!t.hidden)); },
     chip(el) { el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true')); sfx.flip(); },
-    'all-en'(el) { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', String(on)); document.getElementById('chips').classList.toggle('show-en', on); el.textContent = on ? 'Ẩn nghĩa từng tiếng' : 'Hiện nghĩa từng tiếng'; },
-    count(el) { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', String(on)); document.getElementById('detail-body').classList.toggle('counting', on); el.innerHTML = on ? 'Ẩn đếm tiếng' : 'Đếm tiếng &amp; tìm vần'; },
+    'all-en'(el) { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', String(on)); document.getElementById('chips').classList.toggle('show-en', on); el.textContent = on ? tr('Ẩn nghĩa từng tiếng', 'Hide word meanings') : tr('Hiện nghĩa từng tiếng', 'Show word meanings'); },
+    count(el) { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', String(on)); document.getElementById('detail-body').classList.toggle('counting', on); el.innerHTML = on ? tr('Ẩn đếm tiếng', 'Hide syllable count') : tr('Đếm tiếng &amp; tìm vần', 'Count syllables &amp; find rhymes'); },
     speak(el) { speak(byId[el.dataset.id]); },
     'p-open'(el) { newPractice(el.dataset.id); openPx(); },
     'p-close'() { closePx(); },
@@ -553,7 +604,7 @@
       const x = P.xep, k = +el.dataset.k; if (x.ans.includes(k)) return; x.ans.push(k); sfx.pop();
       if (x.ans.length === x.target.length) {
         const ok = x.ans.every((kk, p) => x.tiles[kk].t === x.target[p]);
-        if (!ok) { pSolve(false, '#px-ansrow'); P.say = 'Thứ tự chưa đúng. Các bạn bấm vào tiếng ở hàng trên để gỡ ra rồi xếp lại nhé!'; return drawPx('#px-ansrow'); }
+        if (!ok) { pSolve(false, '#px-ansrow'); P.say = ['Thứ tự chưa đúng. Các bạn bấm vào tiếng ở hàng trên để gỡ ra rồi xếp lại nhé!', 'The order is not right yet. Tap a word in the top row to take it out, then try again!']; return drawPx('#px-ansrow'); }
         return pSolve(true);
       }
       drawPx();
@@ -564,14 +615,14 @@
       let p = 0; while (p < x.ans.length && x.tiles[x.ans[p]].t === x.target[p]) p++;
       x.ans.splice(p);
       const k = x.tiles.findIndex((t, kk) => t.t === x.target[p] && !x.ans.includes(kk)); if (k >= 0) x.ans.push(k);
-      P.say = 'Mình gợi ý một tiếng rồi đó. Các bạn xếp tiếp nhé!'; P.mood = 'thumbs-up';
+      P.say = ['Mình gợi ý một tiếng rồi đó. Các bạn xếp tiếp nhé!', 'I placed one word for you. Keep going!']; P.mood = 'thumbs-up';
       if (x.ans.length === x.target.length) return pSolve(true);
       drawPx();
     },
     'p-next'() {
       if (P.step >= 3) return pFinish();
       P.step++; P.solved = false; P.first = true; P.wrong = new Set(); P.loi = null; P.t0 = Date.now();
-      P.say = rand(['Bài tiếp theo nè!', 'Các bạn đọc thật kỹ nhé!', 'Mình cùng làm bài này nhé!']); P.mood = rand(['reading', 'listening', 'wave']);
+      P.say = rand([['Bài tiếp theo nè!', 'Here is the next exercise!'], ['Các bạn đọc thật kỹ nhé!', 'Read carefully!'], ['Mình cùng làm bài này nhé!', 'Let’s do this one together!']]); P.mood = rand(['reading', 'listening', 'wave']);
       drawPx(); const b = document.querySelector('.px-box'); if (b) b.scrollTop = 0;
     },
     'play-kho'(el, e) { e.preventDefault(); if (!choPhep('choi-dien-tu')) return; G = null; newGame('dien-tu', el.dataset.kho); location.hash = 'choi-dien-tu'; },
@@ -585,10 +636,10 @@
         G.first = false; G.wrong.add(v); feedback(false); rerenderStage(`[data-v="${CSS.escape(v)}"]`); }
     },
     next() {
-      if (G.id === 'noi-cau') { G.i++; if (G.i >= G.n) return finish(); ENG['noi-cau'].round(G); G.say = 'Lượt mới rồi! Các bạn nối tiếp nhé!'; G.mood = 'reading'; return render(); }
+      if (G.id === 'noi-cau') { G.i++; if (G.i >= G.n) return finish(); ENG['noi-cau'].round(G); G.say = ['Lượt mới rồi! Các bạn nối tiếp nhé!', 'New round! Keep matching!']; G.mood = 'reading'; return render(); }
       G.i++; G.solved = false; G.wrong = new Set(); G.first = true; G.loiDau = null;
       if (G.i >= G.n) return finish();
-      G.say = rand(['Câu tiếp theo nè!', 'Các bạn đọc thật kỹ nhé!', 'Mình cùng thử câu này nhé!']); G.mood = rand(['reading', 'listening', 'wave']);
+      G.say = rand([['Câu tiếp theo nè!', 'Here is the next one!'], ['Các bạn đọc thật kỹ nhé!', 'Read carefully!'], ['Mình cùng thử câu này nhé!', 'Let’s try this one together!']]); G.mood = rand(['reading', 'listening', 'wave']);
       render(); document.getElementById('stage').scrollIntoView({ block: 'nearest', behavior: 'smooth' });
     },
     tile(el) {
@@ -596,7 +647,7 @@
       if (q.ans.length === q.target.length) {
         const ok = q.ans.every((kk, p) => q.tiles[kk].t === q.target[p]);
         if (ok) { G.solved = true; if (G.first) G.score++; ghiCau(); feedback(true); }
-        else { G.first = false; feedback(false); G.say = 'Thứ tự chưa đúng. Các bạn bấm vào tiếng ở hàng trên để gỡ ra và xếp lại nhé!'; }
+        else { G.first = false; feedback(false); G.say = ['Thứ tự chưa đúng. Các bạn bấm vào tiếng ở hàng trên để gỡ ra và xếp lại nhé!', 'The order is not right yet. Tap a word in the top row to take it out, then try again!']; }
         return rerenderStage(ok ? null : '#ansrow');
       }
       rerenderStage();
@@ -607,13 +658,13 @@
       let p = 0; while (p < q.ans.length && q.tiles[q.ans[p]].t === q.target[p]) p++;
       q.ans.splice(p);
       const k = q.tiles.findIndex((x, kk) => x.t === q.target[p] && !q.ans.includes(kk)); if (k >= 0) q.ans.push(k);
-      G.say = 'Mình gợi ý một tiếng rồi đó. Các bạn xếp tiếp nhé!'; G.mood = 'thumbs-up';
+      G.say = ['Mình gợi ý một tiếng rồi đó. Các bạn xếp tiếp nhé!', 'I placed one word for you. Keep going!']; G.mood = 'thumbs-up';
       if (q.ans.length === q.target.length) { G.solved = true; ghiCau(); feedback(true); }
       rerenderStage();
     },
     L(el) { G.sel = el.dataset.id; G.bad = null; sfx.flip(); rerenderStage(); },
     R(el) {
-      if (!G.sel) { G.say = 'Các bạn bấm một ô bên trái trước nhé!'; G.mood = 'thinking'; return rerenderStage(); }
+      if (!G.sel) { G.say = ['Các bạn bấm một ô bên trái trước nhé!', 'Tap a box on the left first!']; G.mood = 'thinking'; return rerenderStage(); }
       const id = el.dataset.id;
       if (id === G.sel) { G.done[id] = Object.keys(G.done).length % 4; if (!G.missed.has(id)) G.score++; G.sel = null; G.bad = null; feedback(true); }
       else { G.missed.add(G.sel); G.bad = id; feedback(false); }
@@ -624,20 +675,20 @@
       el.classList.add('up'); sfx.flip(); G.up.push(k);
       if (G.up.length === 2) {
         G.moves++; const [a, b] = G.up, ca = G.cards[a], cb = G.cards[b]; const els = app.querySelectorAll('.mcard');
-        document.getElementById('moves').textContent = `Số lần lật: ${G.moves}`;
+        document.getElementById('moves').textContent = `${tr('Số lần lật', 'Flips')}: ${G.moves}`;
         if (ca.id === cb.id && ca.k !== cb.k) {
           G.up = []; G.found++; G.score++; els[a].classList.add('done'); els[b].classList.add('done'); feedback(true);
-          document.getElementById('gscore').textContent = G.score; document.getElementById('plabel').textContent = `Đã ghép ${G.found}/${G.n} cặp`; document.getElementById('pbar').style.width = Math.round(G.found / G.n * 100) + '%';
-          document.getElementById('say').textContent = G.say; document.getElementById('trau-img').src = IMG(G.mood);
+          document.getElementById('gscore').textContent = G.score; document.getElementById('plabel').textContent = tr(`Đã ghép ${G.found}/${G.n} cặp`, `Matched ${G.found}/${G.n} pairs`); document.getElementById('pbar').style.width = Math.round(G.found / G.n * 100) + '%';
+          document.getElementById('say').textContent = sayTxt(G.say); document.getElementById('trau-img').src = IMG(G.mood);
           if (G.found === G.n) setTimeout(finish, 700);
         } else {
           G.lock = true; setTimeout(() => { els[a].classList.remove('up'); els[b].classList.remove('up'); G.up = []; G.lock = false; }, 950);
-          document.getElementById('say').textContent = 'Chưa khớp rồi. Các bạn nhớ vị trí các thẻ nhé!'; document.getElementById('trau-img').src = IMG('thinking');
+          document.getElementById('say').textContent = tr('Chưa khớp rồi. Các bạn nhớ vị trí các thẻ nhé!', 'Not a match. Try to remember where the cards are!'); document.getElementById('trau-img').src = IMG('thinking');
         }
       }
     },
-    'reset-ask'() { document.getElementById('reset-box').innerHTML = `<span style="font-weight:800">Xóa hết câu đã sưu tầm và ngôi sao trên máy này?</span><button class="btn small" data-act="reset-yes" style="background:var(--bad-bg)">Xóa</button><button class="btn small" data-act="reset-no">Thôi</button>`; },
-    'reset-yes'() { S.stickers = {}; S.stars = 0; S.best = {}; S.played = 0; S.practice = {}; save(); render(); toast('Đã xóa tiến độ. Mình bắt đầu lại nhé!'); },
+    'reset-ask'() { document.getElementById('reset-box').innerHTML = `<span style="font-weight:800">${tr('Xóa hết câu đã sưu tầm và ngôi sao trên máy này?', 'Clear all collected sayings and stars on this device?')}</span><button class="btn small" data-act="reset-yes" style="background:var(--bad-bg)">${tr('Xóa', 'Clear')}</button><button class="btn small" data-act="reset-no">${tr('Thôi', 'Cancel')}</button>`; },
+    'reset-yes'() { S.stickers = {}; S.stars = 0; S.best = {}; S.played = 0; S.practice = {}; save(); render(); toast(tr('Đã xóa tiến độ. Mình bắt đầu lại nhé!', 'Progress cleared. Let’s start again!')); },
     'reset-no'() { render(); },
     sound() { S.sound = !S.sound; save(); if (S.sound) sfx.pop(); else { ttvDung(); if (voice) { voice.pause(); voice = null; } } }
   };
@@ -653,9 +704,14 @@
   });
 
   /* ── điều hướng bằng #tên-trang ── */
+  let veLang = null, veRoute = ''; // ngôn ngữ và màn của lần vẽ gần nhất
   function render() {
     const r = decodeURIComponent(location.hash.slice(1));
     if (!choPhep(r)) return; // khách học thử mở câu khác / trò chơi: không vẽ
+    draw(r);
+  }
+  function draw(r) {
+    veLang = EN() ? 'en' : 'vi'; veRoute = r; applyStatic();
     let html;
     if (!r || r === 'trang-dau') html = viewHome();
     else if (TK.includes(r)) html = viewLib(r);
@@ -668,18 +724,31 @@
     /* bộ mẫu chung: màn chào có nền trời – ruộng; màn đọc và màn chơi nền kem trơn */
     if (html.includes('class="hero ttv-canh"')) document.body.removeAttribute('data-ttv-nen'); else document.body.setAttribute('data-ttv-nen', 'don-gian');
     if (window.TTV && TTV.trangTriCanh) TTV.trangTriCanh();
-    document.title = r.startsWith('cau-') && byId[r.slice(4)] ? `${firstLine(byId[r.slice(4)])} · Kho Báu Lời Ông Bà` : 'Kho Báu Lời Ông Bà';
+    document.title = r.startsWith('cau-') && byId[r.slice(4)] ? `${firstLine(byId[r.slice(4)])} · Kho Báu Lời Ông Bà` : tr('Kho Báu Lời Ông Bà', 'Kho Báu Lời Ông Bà · Folk Sayings Treasure');
   }
+  /* đổi ngôn ngữ: vẽ lại màn đang mở (và hộp luyện tập nếu đang mở), giữ nguyên chỗ cuộn và trạng thái bài */
+  function veLaiNgonNgu(force) {
+    const lang = EN() ? 'en' : 'vi';
+    if (!force && lang === veLang) return;
+    const y = window.scrollY;
+    // vẽ lại đúng màn đang hiện (không hỏi lại quyền học thử, không mở bài đang bị bộ mẫu khoá)
+    draw(veRoute); if (P) drawPx(); window.scrollTo(0, y);
+    const t = document.getElementById('toast'); if (t) t.hidden = true;
+  }
+  document.addEventListener('ttv-ngon-ngu', () => veLaiNgonNgu(true));
+  // bộ mẫu (defer) nạp xong sau app.js: kiểm tra lại ngôn ngữ một lần
+  document.addEventListener('DOMContentLoaded', () => veLaiNgonNgu(false));
+  window.addEventListener('load', () => veLaiNgonNgu(false));
   let lastRoute = null;
   document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && P) closePx(); });
 
   /* ── chỉ xem, không sao chép: chặn chuột phải, nhấn giữ, kéo thả ảnh, lưu trang và in ── */
   const editable = (t) => t && t.closest && t.closest('input, textarea, [contenteditable="true"]');
-  document.addEventListener('contextmenu', (e) => { if (!editable(e.target)) { e.preventDefault(); if (e.target.closest && e.target.closest('img, svg')) toast('Tranh chỉ để xem trực tuyến, các bạn không lưu về nhé!'); } });
+  document.addEventListener('contextmenu', (e) => { if (!editable(e.target)) { e.preventDefault(); if (e.target.closest && e.target.closest('img, svg')) toast(tr('Tranh chỉ để xem trực tuyến, các bạn không lưu về nhé!', 'Pictures are for viewing online only. Please do not save them!')); } });
   document.addEventListener('dragstart', (e) => { if (e.target.closest && e.target.closest('img, svg, a')) e.preventDefault(); });
   document.addEventListener('keydown', (e) => {
     const k = (e.key || '').toLowerCase();
-    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p')) { e.preventDefault(); toast('Trang này chỉ để xem trực tuyến.'); }
+    if ((e.ctrlKey || e.metaKey) && (k === 's' || k === 'p')) { e.preventDefault(); toast(tr('Trang này chỉ để xem trực tuyến.', 'This page is for online viewing only.')); }
   });
   window.addEventListener('hashchange', () => {
     const r = location.hash.slice(1);
