@@ -186,20 +186,20 @@
       <div class="pic">${ART.scene(it.id)}</div><span class="num">${numIn(it)}</span>${S.stickers[it.id] ? I.sticker(it.type) : ''}
       <div class="t"><span lang="vi">${esc(firstLine(it))}</span>${it.lines ? `<small lang="vi">${esc(it.lines[1])}${it.lines.length > 2 ? ' …' : ''}</small>` : ''}${nhanThu(it.id === BAI_THU)}</div></a>`;
 
-  /* ── TRANG ĐẦU ── */
+  /* ── TRANG ĐẦU ── (30-11-2026, CVCEC: lời giới thiệu, lời chào của Trâu Con chuyển sang Sổ tay hướng dẫn của cổng, guide-book/#goc-khobau; trang đầu vào thẳng các kho báu. Mục "Ba anh em khác nhau thế nào?" GIỮ trên trang theo ý CVCEC) */
   function viewHome() {
     const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
     const today = (laHocThu() && byId[BAI_THU]) || ITEMS[(day * 7) % ITEMS.length];
     const chest = (t, art) => `<a class="chest" href="#${t}" style="${cvars(t)}"><div class="pic">${ART.scene(art)}</div><div class="body"><h3>${tName(t)}</h3><p class="tag">${tShort(t)}</p><p class="def">${tDef(t)}</p>${meter(nStick(t), ofType(t).length)}</div></a>`;
-    return `<section class="hero ttv-canh">
+    return `<section class="hero ttv-canh gon">
         <div><p class="eyebrow">${tr('Góc đọc hiểu', 'Reading corner')} · Trường Tiếng Việt Của Em</p>
           <h1 lang="vi">Kho Báu <span>Lời Ông Bà</span></h1>
           ${EN() ? '<p class="eyebrow" style="margin-top:4px">The Treasure of Grandparents’ Sayings</p>' : ''}
-          <p class="lead">${tr('Thành ngữ, tục ngữ, ca dao là những lời hay ý đẹp ông bà để lại. Các bạn cùng Trâu Con đọc, hiểu nghĩa và chơi để sưu tầm đủ 60 viên ngọc nhé!', 'Vietnamese idioms (thành ngữ), proverbs (tục ngữ) and folk poems (ca dao) are wise and beautiful words passed down by our grandparents. Read them with Trâu Con, learn what they mean and play games to collect all 60 gems!')}</p>
+          <p class="lead">${tr('Thành ngữ, tục ngữ, ca dao là những lời hay ý đẹp ông bà để lại.', 'Vietnamese idioms (thành ngữ), proverbs (tục ngữ) and folk poems (ca dao) are wise and beautiful words passed down by our grandparents.')}</p>
           <div class="row"><a class="btn primary" href="#thanh-ngu">${tr('Mở kho báu', 'Open the treasure')}</a><a class="btn" href="#tro-choi">${tr('Vào chơi ngay', 'Play now')}</a></div></div>
-        <figure class="hero-trau"><div class="say-bubble">${tr('Chào các bạn! Mình là Trâu Con. Mình cùng khám phá lời ông bà nhé!', 'Hello everyone! I am Trâu Con. Let’s explore our grandparents’ sayings together!')}</div><img src="${IMG('wave')}" alt="${tr('Trâu Con vẫy tay chào', 'Trâu Con waving hello')}"></figure>
+        <figure class="hero-trau"><img src="${IMG('wave')}" alt="${tr('Trâu Con vẫy tay chào', 'Trâu Con waving hello')}"></figure>
       </section>
-      <section class="section"><div class="section-head"><h2>${tr('Ba kho báu', 'Three treasure chests')}</h2><p>${tr('Mỗi kho 20 câu. Đọc xong một câu, làm 4 bài luyện tập nhỏ để cất câu vào Sổ sưu tầm.', 'Each chest holds 20 sayings. After reading a saying, do 4 short exercises to keep it in your Collection book.')}</p></div>
+      <section class="section"><div class="section-head"><h2>${tr('Ba kho báu', 'Three treasure chests')}</h2><p>${tr('Mỗi kho 20 câu. Đọc xong một câu, làm 4 bài luyện tập nhỏ để cất câu vào Sổ sưu tầm.', 'Each chest holds 20 sayings. After reading a saying, do 4 short exercises to keep it in your Collection book.')}</p><a class="ttv-nut-phu ttv-nut-nho so-tay" href="https://vietclass.cvcec.org/guide-book/#goc-khobau" data-ttv-so-tay="khobau">${tr('Sổ tay hướng dẫn', 'Guide book')}</a></div>
         <div class="chests">${chest('thanh-ngu', 'tn01')}${chest('tuc-ngu', 'tg04')}${chest('ca-dao', 'cd15')}</div></section>
       <section class="section"><div class="section-head"><h2>${tr('Ba anh em khác nhau thế nào?', 'How are the three different?')}</h2>${enBtn('cmp-en')}</div>
         <div class="compare">
