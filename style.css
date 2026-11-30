@@ -400,3 +400,17 @@ html, body { overflow-x: hidden; }
 
 /* chữ cho bé tập đọc: câu thành ngữ, tục ngữ, ca dao */
 .big-say, .poem .ln, .q-text, .today .say-text, .story { font-family: var(--font-read); font-weight: 700; }
+
+/* Trang đầu (30-11-2026): nút "Sổ tay hướng dẫn" ở đầu danh sách kho báu, mở Guide book của cổng */
+.section-head .so-tay { margin-left: auto; align-self: center; }
+/* Trang đầu gọn (30-11-2026): màn chào thấp hơn để thấy ngay các kho báu */
+.hero.gon { padding-top: clamp(16px, 3vw, 28px); padding-bottom: calc(clamp(16px, 3vw, 28px) + 72px); }
+.hero.gon h1 { margin: 4px 0 8px; }
+.hero.gon .lead { margin-bottom: 14px; }
+.hero.gon .hero-trau img { width: min(170px, 40vw); }
+@media (max-width: 760px) {
+  .hero.gon { grid-template-columns: minmax(0, 1fr) 88px; gap: 10px; padding-bottom: calc(16px + 52px); }
+  .hero.gon .hero-trau { order: 0; align-self: start; }
+  .hero.gon .hero-trau img { width: 88px; }
+  .hero.gon .lead { font-size: 1.05rem; }
+}

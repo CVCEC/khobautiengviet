@@ -186,29 +186,22 @@
       <div class="pic">${ART.scene(it.id)}</div><span class="num">${numIn(it)}</span>${S.stickers[it.id] ? I.sticker(it.type) : ''}
       <div class="t"><span lang="vi">${esc(firstLine(it))}</span>${it.lines ? `<small lang="vi">${esc(it.lines[1])}${it.lines.length > 2 ? ' …' : ''}</small>` : ''}${nhanThu(it.id === BAI_THU)}</div></a>`;
 
-  /* ── TRANG ĐẦU ── */
+  /* ── TRANG ĐẦU ── (30-11-2026, CVCEC: lời giới thiệu, lời chào của Trâu Con và mục "Ba anh em khác nhau thế nào?"
+        chuyển sang Sổ tay hướng dẫn của cổng, guide-book/#goc-khobau; trang đầu vào thẳng các kho báu) */
   function viewHome() {
     const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
     const today = (laHocThu() && byId[BAI_THU]) || ITEMS[(day * 7) % ITEMS.length];
     const chest = (t, art) => `<a class="chest" href="#${t}" style="${cvars(t)}"><div class="pic">${ART.scene(art)}</div><div class="body"><h3>${tName(t)}</h3><p class="tag">${tShort(t)}</p><p class="def">${tDef(t)}</p>${meter(nStick(t), ofType(t).length)}</div></a>`;
-    return `<section class="hero ttv-canh">
+    return `<section class="hero ttv-canh gon">
         <div><p class="eyebrow">${tr('Góc đọc hiểu', 'Reading corner')} · Trường Tiếng Việt Của Em</p>
           <h1 lang="vi">Kho Báu <span>Lời Ông Bà</span></h1>
           ${EN() ? '<p class="eyebrow" style="margin-top:4px">The Treasure of Grandparents’ Sayings</p>' : ''}
-          <p class="lead">${tr('Thành ngữ, tục ngữ, ca dao là những lời hay ý đẹp ông bà để lại. Các bạn cùng Trâu Con đọc, hiểu nghĩa và chơi để sưu tầm đủ 60 viên ngọc nhé!', 'Vietnamese idioms (thành ngữ), proverbs (tục ngữ) and folk poems (ca dao) are wise and beautiful words passed down by our grandparents. Read them with Trâu Con, learn what they mean and play games to collect all 60 gems!')}</p>
+          <p class="lead">${tr('Thành ngữ, tục ngữ, ca dao là những lời hay ý đẹp ông bà để lại.', 'Vietnamese idioms (thành ngữ), proverbs (tục ngữ) and folk poems (ca dao) are wise and beautiful words passed down by our grandparents.')}</p>
           <div class="row"><a class="btn primary" href="#thanh-ngu">${tr('Mở kho báu', 'Open the treasure')}</a><a class="btn" href="#tro-choi">${tr('Vào chơi ngay', 'Play now')}</a></div></div>
-        <figure class="hero-trau"><div class="say-bubble">${tr('Chào các bạn! Mình là Trâu Con. Mình cùng khám phá lời ông bà nhé!', 'Hello everyone! I am Trâu Con. Let’s explore our grandparents’ sayings together!')}</div><img src="${IMG('wave')}" alt="${tr('Trâu Con vẫy tay chào', 'Trâu Con waving hello')}"></figure>
+        <figure class="hero-trau"><img src="${IMG('wave')}" alt="${tr('Trâu Con vẫy tay chào', 'Trâu Con waving hello')}"></figure>
       </section>
-      <section class="section"><div class="section-head"><h2>${tr('Ba kho báu', 'Three treasure chests')}</h2><p>${tr('Mỗi kho 20 câu. Đọc xong một câu, làm 4 bài luyện tập nhỏ để cất câu vào Sổ sưu tầm.', 'Each chest holds 20 sayings. After reading a saying, do 4 short exercises to keep it in your Collection book.')}</p></div>
+      <section class="section"><div class="section-head"><h2>${tr('Ba kho báu', 'Three treasure chests')}</h2><p>${tr('Mỗi kho 20 câu. Đọc xong một câu, làm 4 bài luyện tập nhỏ để cất câu vào Sổ sưu tầm.', 'Each chest holds 20 sayings. After reading a saying, do 4 short exercises to keep it in your Collection book.')}</p><a class="ttv-nut-phu ttv-nut-nho so-tay" href="https://vietclass.cvcec.org/guide-book/#goc-khobau" data-ttv-so-tay="khobau">${tr('Sổ tay hướng dẫn', 'Guide book')}</a></div>
         <div class="chests">${chest('thanh-ngu', 'tn01')}${chest('tuc-ngu', 'tg04')}${chest('ca-dao', 'cd15')}</div></section>
-      <section class="section"><div class="section-head"><h2>${tr('Ba anh em khác nhau thế nào?', 'How are the three different?')}</h2>${enBtn('cmp-en')}</div>
-        <div class="compare">
-          <div class="cmp" style="${cvars('thanh-ngu')}"><h3>${tName('thanh-ngu')}</h3><div class="diagram"><p class="sent" lang="vi">Em chạy <span class="chip">nhanh như sóc</span>.</p><p class="note">${tr('Một cụm từ, ghép vào câu của mình', 'A phrase you put inside your own sentence')}</p></div><p class="rule">${tr('Ngắn, chưa thành câu. Dùng để <b>tả</b> người, tả việc cho sinh động.', 'Short, not a full sentence. Used to <b>describe</b> people and actions vividly.')}</p></div>
-          <div class="cmp" style="${cvars('tuc-ngu')}"><h3>${tName('tuc-ngu')}</h3><div class="diagram"><p class="sent" lang="vi"><span class="chip">Có chí thì nên.</span></p><p class="note">${tr('Một câu trọn ý, đứng một mình được', 'A complete sentence that stands on its own')}</p></div><p class="rule">${tr('Là <b>kinh nghiệm</b> hoặc <b>lời khuyên</b> ông bà dạy lại.', 'A piece of <b>life experience</b> or <b>advice</b> passed down by grandparents.')}</p></div>
-          <div class="cmp" style="${cvars('ca-dao')}"><h3>${tName('ca-dao')}</h3><div class="diagram"><div class="dots">${[1, 2, 3, 4, 5, 6].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>${tr('6 tiếng', '6 syllables')}</b></div><div class="dots">${[1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>${tr('8 tiếng', '8 syllables')}</b></div><p class="note">${tr('Hai tiếng tô màu có vần với nhau', 'The two coloured syllables rhyme')}</p></div><p class="rule">${tr('Là <b>thơ lục bát</b>, có vần, có thể hát ru. Nói về gia đình, quê hương.', 'They are <b>lục bát poems</b> with rhyme, often sung as lullabies, about family and homeland.')}</p></div>
-        </div>
-        <div class="en-text" id="cmp-en" ${enHid()}><p><b>Thành ngữ (idiom):</b> ${TYPES['thanh-ngu'].defEn}</p><p><b>Tục ngữ (proverb):</b> ${TYPES['tuc-ngu'].defEn}</p><p><b>Ca dao (folk poem):</b> ${TYPES['ca-dao'].defEn}</p></div>
-      </section>
       <section class="section"><div class="section-head"><h2>${tr('Câu hay hôm nay', 'Saying of the day')}</h2></div>
         <a class="today" href="#cau-${today.id}" style="${cvars(today.type)}"><div class="pic">${ART.scene(today.id)}</div><div class="body"><span class="kind">${tOne(today.type)}</span><p class="say-text" lang="vi">${(today.text ? esc(today.text) : today.lines.map(esc).join('<br>'))}</p><p>${meaning(today)}</p><span class="btn small" style="align-self:flex-start">${tr('Đọc tiếp', 'Read more')}</span></div></a></section>
       <section class="section"><div class="section-head"><h2>${tr('Bảy trò chơi', 'Seven games')}</h2><p>${tr('Mỗi lượt chơi được tới 3 ngôi sao.', 'Each round earns up to 3 stars.')}</p></div><div class="games">${GAMES.map(gameCard).join('')}${bookCard()}</div></section>`;
