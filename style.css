@@ -377,6 +377,7 @@ body { -webkit-touch-callout: none; }
 .btn.small, .kho-pick button, .search input { min-height: 44px; }
 .en-btn { min-height: 44px; min-width: 44px; padding: 4px 12px; }
 .back { display: inline-flex; align-items: center; min-height: 44px; }
+#back-link, .crumbs a { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 4px; }
 html, body { overflow-x: hidden; }
 #app, .foot { overflow-wrap: anywhere; }
 .btn { text-align: center; }
