@@ -11,7 +11,7 @@ Mini-website thành ngữ, tục ngữ, ca dao của **Trường Tiếng Việt 
 |---|---|
 | `index.html` | Trang chính |
 | `data.js` | **Nội dung 60 câu**. Sửa nghĩa, thêm câu mới ở đây |
-| `art.js` | Tranh minh họa (SVG, màu thương hiệu, có chữ chìm) |
+| `art.js` | Tranh minh hoạ (SVG, màu thương hiệu, có chữ chìm) |
 | `app.js` | Phần chạy trang, bài luyện tập và trò chơi |
 | `style.css` | Màu sắc, kiểu chữ |
 | `robots.txt` | Không cho Google lấy ảnh, chặn các công cụ AI thu thập dữ liệu |
@@ -19,7 +19,7 @@ Mini-website thành ngữ, tục ngữ, ca dao của **Trường Tiếng Việt 
 
 ## Bảo vệ nội dung (chỉ xem, không sao chép)
 
-- Mọi tranh minh họa có dòng chữ chìm "© CVCEC · Trường Tiếng Việt Của Em · Chỉ xem, không sao chép".
+- Mọi tranh minh hoạ có dòng chữ chìm "© CVCEC · Trường Tiếng Việt Của Em · Chỉ xem, không sao chép".
 - Chặn nhấn chuột phải, nhấn giữ để lưu ảnh, kéo thả ảnh, phím Ctrl/Cmd+S và Ctrl/Cmd+P. Nếu in, trang chỉ ra một dòng báo "chỉ để xem trực tuyến".
 - Không có nút tải về.
 - `robots.txt` và thẻ `noimageindex` yêu cầu Google không đưa ảnh lên kết quả tìm kiếm; chặn các công cụ AI thu thập dữ liệu.
@@ -64,6 +64,6 @@ Cùng lần gọi `TTV.ghiKetQua` có thêm `cau: [{ ma, tu, dung, mang, loi }]`
 Bộ mẫu cũ không có `TTV.loaiLoi` thì dùng mã mặc định ở bảng; bộ mẫu cũ bỏ qua `cau`. Đã thử bằng Playwright (giả lập `TTV.ghiKetQua`): số câu `dung` khớp `diem` ở mọi trò.
 
 Câu đã sưu tầm và ngôi sao được lưu trên trình duyệt của từng máy (không cần đăng nhập).
-Đổi máy hoặc xóa dữ liệu trình duyệt thì bắt đầu lại.
+Đổi máy hoặc xoá dữ liệu trình duyệt thì bắt đầu lại.
 
 Copyrighted by CVCEC Trường Tiếng Việt Của Em 2026

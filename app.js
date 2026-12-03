@@ -397,7 +397,7 @@
         ? `<a class="slot got" href="#cau-${it.id}" style="${cvars(t)}"><div class="pic">${ART.scene(it.id)}</div><div class="t" lang="vi">${esc(firstLine(it))}</div></a>`
         : `<a class="slot" href="#cau-${it.id}"><div class="pic"><span class="q">?</span></div><div class="t">${tr('Câu', 'Saying')} ${numIn(it)}</div></a>`).join('')}</div></section>`).join('')}
       <section class="section"><p style="color:var(--muted)">${tr('Tiến độ được lưu trên máy này. Đổi máy khác sẽ bắt đầu lại từ đầu.', 'Progress is saved on this device. On another device you will start from the beginning.')}</p>
-        <div class="confirm" id="reset-box"><button class="btn small" data-act="reset-ask">${tr('Xóa tiến độ trên máy này', 'Clear progress on this device')}</button></div></section>`;
+        <div class="confirm" id="reset-box"><button class="btn small" data-act="reset-ask">${tr('Xoá tiến độ trên máy này', 'Clear progress on this device')}</button></div></section>`;
   }
 
   /* ── TRÒ CHƠI ── */
@@ -687,8 +687,8 @@
         }
       }
     },
-    'reset-ask'() { document.getElementById('reset-box').innerHTML = `<span style="font-weight:800">${tr('Xóa hết câu đã sưu tầm và ngôi sao trên máy này?', 'Clear all collected sayings and stars on this device?')}</span><button class="btn small" data-act="reset-yes" style="background:var(--bad-bg)">${tr('Xóa', 'Clear')}</button><button class="btn small" data-act="reset-no">${tr('Thôi', 'Cancel')}</button>`; },
-    'reset-yes'() { S.stickers = {}; S.stars = 0; S.best = {}; S.played = 0; S.practice = {}; save(); render(); toast(tr('Đã xóa tiến độ. Mình bắt đầu lại nhé!', 'Progress cleared. Let’s start again!')); },
+    'reset-ask'() { document.getElementById('reset-box').innerHTML = `<span style="font-weight:800">${tr('Xoá hết câu đã sưu tầm và ngôi sao trên máy này?', 'Clear all collected sayings and stars on this device?')}</span><button class="btn small" data-act="reset-yes" style="background:var(--bad-bg)">${tr('Xoá', 'Clear')}</button><button class="btn small" data-act="reset-no">${tr('Thôi', 'Cancel')}</button>`; },
+    'reset-yes'() { S.stickers = {}; S.stars = 0; S.best = {}; S.played = 0; S.practice = {}; save(); render(); toast(tr('Đã xoá tiến độ. Mình bắt đầu lại nhé!', 'Progress cleared. Let’s start again!')); },
     'reset-no'() { render(); },
     sound() { S.sound = !S.sound; save(); if (S.sound) sfx.pop(); else { ttvDung(); if (voice) { voice.pause(); voice = null; } } }
   };

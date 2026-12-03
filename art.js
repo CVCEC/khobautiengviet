@@ -1,4 +1,4 @@
-/* Kho Báu Lời Ông Bà — tranh minh họa SVG (khung 320 × 200)
+/* Kho Báu Lời Ông Bà — tranh minh hoạ SVG (khung 320 × 200)
    Vẽ đơn giản theo bảng màu Trường Tiếng Việt Của Em.
    Muốn thay bằng tranh vẽ riêng: đặt file assets/art/<id>.png (hoặc .svg) và thêm id vào ART.custom. */
 window.ART = (function () {
