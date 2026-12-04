@@ -74,22 +74,8 @@ main { padding-block: 22px 40px; }
 .section-head p { color: var(--muted); }
 
 /* ── trang đầu ── */
-.hero { display: grid; grid-template-columns: 1.25fr 1fr; gap: 24px; align-items: center; background: var(--card); border: 2px solid var(--line); border-radius: 28px; padding: clamp(20px, 4vw, 40px); position: relative; overflow: hidden; }
-.hero::after { content: ""; position: absolute; right: -60px; bottom: -80px; width: 340px; height: 340px; border-radius: 50%; background: var(--straw-l); opacity: .7; z-index: 0; }
-.hero > :not(.ttv-canh-trang-tri) { position: relative; z-index: 1; min-width: 0; }
-.hero h1 { font-size: var(--step-4); margin: 8px 0 14px; letter-spacing: -.01em; }
-.hero h1 span { color: var(--wood); }
-.hero .lead { font-size: var(--step-1); max-width: 34ch; margin-bottom: 20px; font-weight: 700; }
-.hero-trau { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 0; }
-.hero-trau img { width: min(230px, 60vw); height: auto; }
 .say-bubble { position: relative; background: var(--card); border: 2px solid var(--ink); border-radius: 18px; padding: 10px 14px; font-weight: 800; max-width: 280px; text-align: center; }
 .say-bubble::after { content: ""; position: absolute; left: 50%; bottom: -10px; width: 16px; height: 16px; background: var(--card); border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); transform: translateX(-50%) rotate(45deg); }
-/* màn chào: nền trời – mây – ruộng của bộ mẫu */
-.hero.ttv-canh { background: var(--ttv-troi); border-color: var(--ttv-vien); padding-bottom: calc(clamp(20px, 4vw, 40px) + 110px); }
-.hero.ttv-canh::after { content: none; }
-.hero.ttv-canh .eyebrow { color: var(--ttv-chu); }
-@media (max-width: 760px) { .hero.ttv-canh { padding-bottom: calc(20px + 80px); } }
-@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero-trau { order: -1; } .hero-trau img { width: 150px; } }
 
 .meter { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
 .meter .bar { flex: 1; height: 10px; border-radius: 99px; background: var(--card); overflow: hidden; border: 1.5px solid var(--c, var(--line)); }
@@ -422,14 +408,53 @@ html, body { overflow-x: hidden; }
 
 /* Trang đầu (30-11-2026): nút "Sổ tay hướng dẫn" ở đầu danh sách kho báu, mở Guide book của cổng */
 .section-head .so-tay { margin-left: auto; align-self: center; }
-/* Trang đầu gọn (30-11-2026): màn chào thấp hơn để thấy ngay các kho báu */
-.hero.gon { padding-top: clamp(16px, 3vw, 28px); padding-bottom: calc(clamp(16px, 3vw, 28px) + 72px); }
-.hero.gon h1 { margin: 4px 0 8px; }
-.hero.gon .lead { margin-bottom: 14px; }
-.hero.gon .hero-trau img { width: min(170px, 40vw); }
+
+/* ================= BANNER TRANH VẼ 2D (CVCEC 04-12-2026) =================
+   Cùng một khuôn ở mọi góc học: trời – mặt trời – mây – đồi (SVG .bn2d-nen) phía sau,
+   tranh chủ đề của góc (SVG .bn2d-cd-svg) bên phải, Trâu Con là ảnh PNG chính thức đặt lên tranh (giữ tỉ lệ).
+   Điện thoại: tranh ở trên, chữ xuống thẻ trắng phía dưới. Màu chỉ từ --ttv-* và màu góc; màu riêng của tranh là --bn-*. */
+.bn2d { --bn-cao: clamp(270px, 36vw, 360px); position: relative; overflow: hidden; isolation: isolate;
+  background: var(--ttv-troi); border: 2px solid var(--ttv-vien); border-radius: 28px;
+  min-height: calc(var(--bn-cao) + 4px); display: flex; align-items: center; color: var(--ttv-chu); }
+.bn2d-tranh { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.bn2d-nen { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bn2d-cd { position: absolute; right: 1.5%; bottom: 0; height: var(--bn-cao); aspect-ratio: 560 / 400; }
+.bn2d-cd-svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.bn2d-trau { position: absolute; height: auto; max-width: none; -webkit-user-drag: none; user-select: none; -webkit-touch-callout: none; }
+.bn2d-chu { position: relative; z-index: 1; box-sizing: border-box; min-width: 0;
+  width: calc(100% - var(--bn-cao) * 1.4 - 1.5%); padding: clamp(18px, 3vw, 34px) 8px clamp(18px, 3vw, 34px) clamp(18px, 3.4vw, 40px); }
+.bn2d-chu h1 { color: var(--ttv-chu); }
+.bn2d-chu h1, .bn2d-chu .bn-phu, .bn2d-chu .bn-nhan-nho { text-shadow: 0 0 6px var(--ttv-troi), 0 0 3px var(--ttv-troi), 0 0 2px var(--ttv-troi); }
+.bn2d-chu .bn-phu { font-weight: 800; }
+/* Hình nền: dùng lớp để lấy màu từ biến của bộ mẫu */
+.bn-troi { fill: var(--ttv-troi); } .bn-mt { fill: var(--ttv-mat-troi); } .bn-may { fill: var(--ttv-may); }
+.bn-doi1 { fill: var(--ttv-lua-sang); } .bn-doi2 { fill: var(--ttv-lua); } .bn-doi3 { fill: var(--ttv-lua-dam); }
+.bn-goc { fill: var(--ttv-goc); } .bn-goc-dam { fill: var(--ttv-goc-dam); } .bn-goc-nhat { fill: var(--ttv-goc-nhat); }
+.bn-trang { fill: var(--ttv-the); } .bn-rom { fill: var(--ttv-kem-rom); } .bn-sao { fill: var(--ttv-sao); }
+.bn-chinh { fill: var(--ttv-chinh); } .bn-chinh-dam { fill: var(--ttv-chinh-dam); } .bn-muc { fill: var(--ttv-chu); }
+.bn-net { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bn2d .bn-may-troi { animation: bn-may-troi 38s ease-in-out infinite alternate; }
+@keyframes bn-may-troi { from { transform: translateX(0); } to { transform: translateX(46px); } }
+@media (prefers-reduced-motion: reduce) { .bn2d .bn-may-troi, .bn2d .bn-dong { animation: none !important; } }
 @media (max-width: 760px) {
-  .hero.gon { grid-template-columns: minmax(0, 1fr) 88px; gap: 10px; padding-bottom: calc(16px + 52px); }
-  .hero.gon .hero-trau { order: 0; align-self: start; }
-  .hero.gon .hero-trau img { width: 88px; }
-  .hero.gon .lead { font-size: 1.05rem; }
+  .bn2d { display: block; min-height: 0; background: var(--ttv-the); }
+  .bn2d-tranh { position: relative; inset: auto; height: 214px; overflow: hidden; }
+  .bn2d-cd { --bn-cao: 214px; right: auto; left: 50%; transform: translateX(-50%); }
+  .bn2d-chu { width: auto; padding: 14px 16px 18px; background: var(--ttv-the); border-top: 2px solid var(--ttv-vien); }
+  .bn2d-chu h1, .bn2d-chu .bn-phu, .bn2d-chu .bn-nhan-nho { text-shadow: none; }
 }
+
+/* Kho báu: rương mở, cuộn giấy ca dao, đồng xu, cây đa đầu làng. Màu gỗ, lá đa là màu riêng của tranh. */
+.kb-bn { --bn-go: #C68A4E; --bn-go-dam: #8A5A2E; --bn-la: #4F9A3A; }
+.kb-go { fill: var(--bn-go); } .kb-go-dam { fill: var(--bn-go-dam); } .kb-la { fill: var(--bn-la); }
+.kb-re { stroke: var(--bn-go-dam); stroke-width: 5; }
+.kb-dong-chu { stroke: var(--ttv-goc-dam); stroke-width: 5; opacity: .7; }
+.kb-xu { fill: var(--ttv-goc); stroke: var(--ttv-goc-dam); stroke-width: 2.5; }
+.kb-lap { transform-box: fill-box; animation: kb-lap 2.6s ease-in-out infinite alternate; }
+@keyframes kb-lap { from { opacity: .45; } to { opacity: 1; } }
+.kb-bn .bn2d-trau { left: 52.4%; bottom: 34.4%; width: 36%; }
+.kb-bn h1 { font-size: clamp(2rem, 4.6vw, 3.2rem); margin: 4px 0 8px; letter-spacing: -.01em; }
+.kb-bn h1 span { color: var(--wood); }
+.kb-bn .eyebrow { color: var(--ttv-chu); }
+.kb-bn .lead { font-size: var(--step-1); max-width: 34ch; margin-bottom: 14px; color: var(--ttv-chu); }
+@media (max-width: 760px) { .kb-bn .lead { font-size: 1.05rem; } }
