@@ -186,32 +186,83 @@
       <div class="pic">${ART.scene(it.id)}</div><span class="num">${numIn(it)}</span>${S.stickers[it.id] ? I.sticker(it.type) : ''}
       <div class="t"><span lang="vi">${esc(firstLine(it))}</span>${it.lines ? `<small lang="vi">${esc(it.lines[1])}${it.lines.length > 2 ? ' …' : ''}</small>` : ''}${nhanThu(it.id === BAI_THU)}</div></a>`;
 
-  /* ── TRANG ĐẦU ── (30-11-2026, CVCEC: lời giới thiệu, lời chào của Trâu Con chuyển sang Sổ tay hướng dẫn của cổng, guide-book/#goc-khobau; trang đầu vào thẳng các kho báu. Mục "Ba anh em khác nhau thế nào?" GIỮ trên trang theo ý CVCEC) */
+  /* ── TRANG ĐẦU ── (04-12-2026, CVCEC: tên góc, phụ đề, nút "Sổ tay hướng dẫn"; bảng "Phân biệt ca dao – tục ngữ – thành ngữ";
+        rồi 3 phần Ca dao · Tục ngữ · Thành ngữ. Bỏ "Ba anh em khác nhau thế nào?", "Câu hay hôm nay", "Bảy trò chơi" khỏi trang đầu;
+        trò chơi vẫn ở mục "Trò chơi" (#tro-choi), hướng dẫn ở Sổ tay của cổng, guide-book/#goc-khobau) */
+  const THU_TU = ['ca-dao', 'tuc-ngu', 'thanh-ngu'];
+  // Hình minh hoạ tự vẽ (không vẽ Trâu Con). Màu: --c / --cbg / --cmid của từng loại và --ttv-* của bộ mẫu (lớp .pb-ic trong style.css)
+  const PB_IC = {
+    'ca-dao': `<svg class="pb-ic" viewBox="0 0 132 84" aria-hidden="true"><rect class="n" x="2" y="2" width="128" height="80" rx="16"/>
+      ${[0, 1, 2, 3, 4, 5].map((k) => `<circle class="${k === 5 ? 'c' : 'm'}" cx="${24 + k * 12}" cy="28" r="5"/>`).join('')}
+      ${[0, 1, 2, 3, 4, 5, 6, 7].map((k) => `<circle class="${k === 5 ? 'c' : 'm'}" cx="${12 + k * 12}" cy="56" r="5"/>`).join('')}
+      <path class="v" d="M84 34 C 96 42, 88 46, 72 50"/><path class="v" d="M72 50 l6 -4 M72 50 l7 1"/>
+      <g class="c"><ellipse cx="112" cy="40" rx="5" ry="4"/><rect x="116" y="18" width="2.6" height="22"/><path d="M118.6 18 q8 4 6 12 q-1-6-6-6z"/></g></svg>`,
+    'tuc-ngu': `<svg class="pb-ic" viewBox="0 0 132 84" aria-hidden="true"><rect class="n" x="2" y="2" width="128" height="80" rx="16"/>
+      <path class="k vk" d="M14 20 h76 a8 8 0 0 1 8 8 v22 a8 8 0 0 1 -8 8 h-50 l-12 10 v-10 h-14 a8 8 0 0 1 -8 -8 v-22 a8 8 0 0 1 8 -8z"/>
+      <rect class="m" x="20" y="34" width="18" height="10" rx="4"/><rect class="m" x="42" y="34" width="14" height="10" rx="4"/><rect class="m" x="60" y="34" width="16" height="10" rx="4"/><circle class="c" cx="83" cy="41" r="3.6"/>
+      <g><circle class="s" cx="113" cy="34" r="11"/><rect class="c" x="107.5" y="45" width="11" height="8" rx="2"/><path class="v" d="M113 16 v-6 M126 22 l4-4 M100 22 l-4-4"/></g></svg>`,
+    'thanh-ngu': `<svg class="pb-ic" viewBox="0 0 132 84" aria-hidden="true"><rect class="n" x="2" y="2" width="128" height="80" rx="16"/>
+      <rect class="c" x="40" y="10" width="52" height="20" rx="7"/><path class="v" d="M66 33 v10 M61 38 l5 6 l5 -6"/>
+      <rect class="m" x="12" y="52" width="22" height="16" rx="5"/><rect class="m" x="38" y="52" width="16" height="16" rx="5"/>
+      <rect class="k vk dash" x="58" y="50" width="54" height="20" rx="7"/><circle class="c" cx="119" cy="64" r="3.2"/></svg>`
+  };
+  const PB_HANG = [
+    { vi: 'Là gì?', en: 'What is it?' },
+    { vi: 'Hình thức', en: 'Form' },
+    { vi: 'Dùng để làm gì?', en: 'What is it for?' },
+    { vi: 'Ví dụ', en: 'Example' }
+  ];
+  const PB = {
+    'ca-dao': {
+      sub: 'Folk poem', o: [
+        ['Thơ dân gian của người Việt, nhiều bài hát ru được.', 'Vietnamese folk poetry; many are sung as lullabies.'],
+        ['<b>Câu thơ lục bát</b>: dòng 6 tiếng, dòng 8 tiếng, có vần.', '<b>Lục bát lines</b>: a 6-syllable line, then an 8-syllable line, linked by rhyme.'],
+        ['Bày tỏ <b>tình cảm</b>: thương cha mẹ, anh em, quê hương.', 'To share <b>feelings</b>: love for parents, family and homeland.']
+      ], vd: () => `<p class="pb-vd" lang="vi">Bầu ơi thương lấy bí cùng<br>Tuy rằng khác giống nhưng chung một giàn.</p>`
+    },
+    'tuc-ngu': {
+      sub: 'Proverb', o: [
+        ['Lời ông bà đúc kết từ kinh nghiệm sống.', 'Wisdom passed down by grandparents, drawn from life experience.'],
+        ['<b>Câu nói trọn ý</b>: ngắn, đứng một mình được.', '<b>A complete sentence</b>: short, and it stands on its own.'],
+        ['<b>Khuyên bảo</b>, dạy kinh nghiệm sống.', 'To give <b>advice</b> and pass on life lessons.']
+      ], vd: () => `<p class="pb-vd" lang="vi">Có chí thì nên.</p>`
+    },
+    'thanh-ngu': {
+      sub: 'Idiom', o: [
+        ['Cụm từ cố định, có nghĩa giàu hình ảnh.', 'A fixed phrase with a picture-like meaning.'],
+        ['<b>Cụm từ, chưa thành câu</b>: phải ghép vào câu của mình.', '<b>A phrase, not a full sentence</b>: you put it inside your own sentence.'],
+        ['<b>Tả</b> người, tả việc cho sinh động.', 'To <b>describe</b> people and things vividly.']
+      ], vd: () => `<p class="pb-vd" lang="vi">Nhanh như sóc</p><p class="pb-vd2"><span class="pb-mui" aria-hidden="true">→</span> <span lang="vi">Em chạy <span class="chip">nhanh như sóc</span>.</span></p>`
+    }
+  };
+  const pbO = (t, k) => (k === 3 ? PB[t].vd() : tr(PB[t].o[k][0], PB[t].o[k][1]));
+  const pbTen = (t) => `<span lang="vi">${TYPES[t].name}</span>${EN() ? `<small>${PB[t].sub}</small>` : ''}`;
+  function phanBiet() {
+    const bang = `<table class="pb-bang"><caption class="sr">${tr('Bảng phân biệt ca dao, tục ngữ, thành ngữ', 'Table: folk poem, proverb or idiom')}</caption>
+      <thead><tr><td></td>${THU_TU.map((t) => `<th scope="col" style="${cvars(t)}">${PB_IC[t]}<span class="pb-ten">${pbTen(t)}</span></th>`).join('')}</tr></thead>
+      <tbody>${PB_HANG.map((h, k) => `<tr><th scope="row">${tr(h.vi, h.en)}</th>${THU_TU.map((t) => `<td style="${cvars(t)}">${pbO(t, k)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    const the = `<div class="pb-the">${THU_TU.map((t) => `<article class="pb-1" style="${cvars(t)}"><header>${PB_IC[t]}<h3>${pbTen(t)}</h3></header>
+      <dl>${PB_HANG.map((h, k) => `<div><dt>${tr(h.vi, h.en)}</dt><dd>${pbO(t, k)}</dd></div>`).join('')}</dl></article>`).join('')}</div>`;
+    const en = EN() ? '' : `<div class="en-text" id="pb-en" hidden>${THU_TU.map((t) => `<p><b>${TYPES[t].name} (${PB[t].sub.toLowerCase()}):</b> ${PB[t].o.map((x) => x[1]).join(' ')}</p>`).join('')}</div>`;
+    return `<section class="section phan-biet"><div class="section-head"><h2>${tr('Phân biệt ca dao – tục ngữ – thành ngữ', 'Ca dao, tục ngữ or thành ngữ? Telling them apart')}</h2>${enBtn('pb-en')}</div>${bang}${the}${en}</section>`;
+  }
+  const dongCau = (it) => `<li><a class="dc" href="#cau-${it.id}" style="${cvars(it.type)}"><span class="num">${numIn(it)}</span>
+      <span class="t"><span lang="vi">${esc(firstLine(it))}</span>${it.lines ? `<small lang="vi">${esc(it.lines[1])}${it.lines.length > 2 ? ' …' : ''}</small>` : ''}${nhanThu(it.id === BAI_THU)}</span>${S.stickers[it.id] ? I.sticker(it.type) : ''}</a></li>`;
+  const phan = (t) => `<section class="section phan" id="phan-${t}" style="${cvars(t)}"><div class="phan-head"><div><h2>${tName(t)}</h2><p>${tShort(t)} · ${tr(`${ofType(t).length} câu`, `${ofType(t).length} sayings`)}</p></div>
+      <div class="phan-cong">${meter(nStick(t), ofType(t).length)}<a class="btn small" href="#${t}">${tr('Xem tranh, tìm câu', 'Pictures and search')} ›</a></div></div>
+      <ol class="ds-cau">${ofType(t).map(dongCau).join('')}</ol></section>`;
   function viewHome() {
-    const day = Math.floor((Date.now() - new Date(new Date().getFullYear(), 0, 0)) / 864e5);
-    const today = (laHocThu() && byId[BAI_THU]) || ITEMS[(day * 7) % ITEMS.length];
-    const chest = (t, art) => `<a class="chest" href="#${t}" style="${cvars(t)}"><div class="pic">${ART.scene(art)}</div><div class="body"><h3>${tName(t)}</h3><p class="tag">${tShort(t)}</p><p class="def">${tDef(t)}</p>${meter(nStick(t), ofType(t).length)}</div></a>`;
     return `<section class="hero ttv-canh gon">
         <div><p class="eyebrow">${tr('Góc đọc hiểu', 'Reading corner')} · Trường Tiếng Việt Của Em</p>
           <h1 lang="vi">Kho Báu <span>Lời Ông Bà</span></h1>
           ${EN() ? '<p class="eyebrow" style="margin-top:4px">The Treasure of Grandparents’ Sayings</p>' : ''}
-          <p class="lead">${tr('Thành ngữ, tục ngữ, ca dao là những lời hay ý đẹp ông bà để lại.', 'Vietnamese idioms (thành ngữ), proverbs (tục ngữ) and folk poems (ca dao) are wise and beautiful words passed down by our grandparents.')}</p>
-          <div class="row"><a class="btn primary" href="#thanh-ngu">${tr('Mở kho báu', 'Open the treasure')}</a><a class="btn" href="#tro-choi">${tr('Vào chơi ngay', 'Play now')}</a></div></div>
+          <p class="lead">${tr('Ca dao, tục ngữ, thành ngữ là những lời hay ý đẹp ông bà để lại.', 'Vietnamese folk poems (ca dao), proverbs (tục ngữ) and idioms (thành ngữ) are wise and beautiful words passed down by our grandparents.')}</p>
+          <div class="row hero-nut">${THU_TU.map((t) => `<button class="btn small toi-phan" data-act="toi-phan" data-t="${t}" style="${cvars(t)}">${tOne(t)}</button>`).join('')}
+            <a class="ttv-nut-phu ttv-nut-nho so-tay" href="https://vietclass.cvcec.org/guide-book/#goc-khobau" data-ttv-so-tay="khobau">${tr('Sổ tay hướng dẫn', 'Guide book')}</a></div></div>
         <figure class="hero-trau"><img src="${IMG('wave')}" alt="${tr('Trâu Con vẫy tay chào', 'Trâu Con waving hello')}"></figure>
       </section>
-      <section class="section"><div class="section-head"><h2>${tr('Ba kho báu', 'Three treasure chests')}</h2><p>${tr('Mỗi kho 20 câu. Đọc xong một câu, làm 4 bài luyện tập nhỏ để cất câu vào Sổ sưu tầm.', 'Each chest holds 20 sayings. After reading a saying, do 4 short exercises to keep it in your Collection book.')}</p><a class="ttv-nut-phu ttv-nut-nho so-tay" href="https://vietclass.cvcec.org/guide-book/#goc-khobau" data-ttv-so-tay="khobau">${tr('Sổ tay hướng dẫn', 'Guide book')}</a></div>
-        <div class="chests">${chest('thanh-ngu', 'tn01')}${chest('tuc-ngu', 'tg04')}${chest('ca-dao', 'cd15')}</div></section>
-      <section class="section"><div class="section-head"><h2>${tr('Ba anh em khác nhau thế nào?', 'How are the three different?')}</h2>${enBtn('cmp-en')}</div>
-        <div class="compare">
-          <div class="cmp" style="${cvars('thanh-ngu')}"><h3>${tName('thanh-ngu')}</h3><div class="diagram"><p class="sent" lang="vi">Em chạy <span class="chip">nhanh như sóc</span>.</p><p class="note">${tr('Một cụm từ, ghép vào câu của mình', 'A phrase you put inside your own sentence')}</p></div><p class="rule">${tr('Ngắn, chưa thành câu. Dùng để <b>tả</b> người, tả việc cho sinh động.', 'Short, not a full sentence. Used to <b>describe</b> people and actions vividly.')}</p></div>
-          <div class="cmp" style="${cvars('tuc-ngu')}"><h3>${tName('tuc-ngu')}</h3><div class="diagram"><p class="sent" lang="vi"><span class="chip">Có chí thì nên.</span></p><p class="note">${tr('Một câu trọn ý, đứng một mình được', 'A complete sentence that stands on its own')}</p></div><p class="rule">${tr('Là <b>kinh nghiệm</b> hoặc <b>lời khuyên</b> ông bà dạy lại.', 'A piece of <b>life experience</b> or <b>advice</b> passed down by grandparents.')}</p></div>
-          <div class="cmp" style="${cvars('ca-dao')}"><h3>${tName('ca-dao')}</h3><div class="diagram"><div class="dots">${[1, 2, 3, 4, 5, 6].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>${tr('6 tiếng', '6 syllables')}</b></div><div class="dots">${[1, 2, 3, 4, 5, 6, 7, 8].map((k) => `<i class="${k === 6 ? 'r' : ''}">${k}</i>`).join('')}<b>${tr('8 tiếng', '8 syllables')}</b></div><p class="note">${tr('Hai tiếng tô màu có vần với nhau', 'The two coloured syllables rhyme')}</p></div><p class="rule">${tr('Là <b>thơ lục bát</b>, có vần, có thể hát ru. Nói về gia đình, quê hương.', 'They are <b>lục bát poems</b> with rhyme, often sung as lullabies, about family and homeland.')}</p></div>
-        </div>
-        <div class="en-text" id="cmp-en" ${enHid()}><p><b>Thành ngữ (idiom):</b> ${TYPES['thanh-ngu'].defEn}</p><p><b>Tục ngữ (proverb):</b> ${TYPES['tuc-ngu'].defEn}</p><p><b>Ca dao (folk poem):</b> ${TYPES['ca-dao'].defEn}</p></div>
-      </section>
-      <section class="section"><div class="section-head"><h2>${tr('Câu hay hôm nay', 'Saying of the day')}</h2></div>
-        <a class="today" href="#cau-${today.id}" style="${cvars(today.type)}"><div class="pic">${ART.scene(today.id)}</div><div class="body"><span class="kind">${tOne(today.type)}</span><p class="say-text" lang="vi">${(today.text ? esc(today.text) : today.lines.map(esc).join('<br>'))}</p><p>${meaning(today)}</p><span class="btn small" style="align-self:flex-start">${tr('Đọc tiếp', 'Read more')}</span></div></a></section>
-      <section class="section"><div class="section-head"><h2>${tr('Bảy trò chơi', 'Seven games')}</h2><p>${tr('Mỗi lượt chơi được tới 3 ngôi sao.', 'Each round earns up to 3 stars.')}</p></div><div class="games">${GAMES.map(gameCard).join('')}${bookCard()}</div></section>`;
+      ${phanBiet()}
+      ${THU_TU.map(phan).join('')}`;
   }
   const bookCard = () => `<a class="game-card" href="#so-suu-tam"><span class="gi" style="--gbg:var(--straw-l)">${I.star()}</span><span><h3>${tr('Sổ sưu tầm', 'Collection book')}</h3><p>${tr('Xem các viên ngọc, ngôi sao và huy hiệu các bạn đã có.', 'See the gems, stars and badges you have collected.')}</p></span></a>`;
   const gameCard = (g) => `<a class="game-card" href="#choi-${g.id}"><span class="gi" style="--gbg:${g.bg}">${G_ICON[g.id]}</span><span><h3>${gName(g)}</h3><p>${gDesc(g)}</p>${nhanThu(false)}${S.best[g.id] ? `<span class="best">${[1, 2, 3].map((k) => I.star(k <= S.best[g.id])).join('')}</span>` : ''}</span></a>`;
@@ -585,6 +636,7 @@
 
   /* ── xử lý bấm ── */
   const ACT = {
+    'toi-phan'(el) { const p = document.getElementById(`phan-${el.dataset.t}`); if (p) p.scrollIntoView({ behavior: 'smooth', block: 'start' }); },
     en(el) { const t = document.getElementById(el.dataset.target); if (!t) return; t.hidden = !t.hidden; el.setAttribute('aria-expanded', String(!t.hidden)); },
     chip(el) { el.setAttribute('aria-pressed', String(el.getAttribute('aria-pressed') !== 'true')); sfx.flip(); },
     'all-en'(el) { const on = el.getAttribute('aria-pressed') !== 'true'; el.setAttribute('aria-pressed', String(on)); document.getElementById('chips').classList.toggle('show-en', on); el.textContent = on ? tr('Ẩn nghĩa từng tiếng', 'Hide word meanings') : tr('Hiện nghĩa từng tiếng', 'Show word meanings'); },

@@ -5,6 +5,10 @@ Mini-website thành ngữ, tục ngữ, ca dao của **Trường Tiếng Việt 
 4 bài luyện tập sau mỗi câu (Điền từ, Xếp câu, Hiểu nghĩa, Chọn tranh) và 7 trò chơi chung:
 Điền từ, Xếp chữ, Nối câu, Thám tử tình huống, Phân loại, Tìm vần, Lật thẻ.
 
+## Trang đầu (04-12-2026, CVCEC)
+
+Tên góc, một câu phụ đề, ba nút Ca dao · Tục ngữ · Thành ngữ (cuộn tới phần tương ứng) và nút "Sổ tay hướng dẫn"; bảng "Phân biệt ca dao – tục ngữ – thành ngữ" (bảng ở màn rộng, thẻ xếp dọc ở điện thoại, hình minh hoạ SVG tự vẽ trong `app.js`, `PB_IC`); rồi ba phần Ca dao · Tục ngữ · Thành ngữ liệt kê đủ câu theo trường `type` trong `data.js`. Đã bỏ "Ba anh em khác nhau thế nào?", "Câu hay hôm nay" và khối "Bảy trò chơi" (hướng dẫn trò chơi ở Sổ tay của cổng, thẻ #goc-khobau); các trò vẫn chơi ở mục "Trò chơi" (#tro-choi).
+
 ## Các file
 
 | File | Dùng để |
@@ -23,7 +27,7 @@ Mini-website thành ngữ, tục ngữ, ca dao của **Trường Tiếng Việt 
 - Chặn nhấn chuột phải, nhấn giữ để lưu ảnh, kéo thả ảnh, phím Ctrl/Cmd+S và Ctrl/Cmd+P. Nếu in, trang chỉ ra một dòng báo "chỉ để xem trực tuyến".
 - Không có nút tải về.
 - `robots.txt` và thẻ `noimageindex` yêu cầu Google không đưa ảnh lên kết quả tìm kiếm; chặn các công cụ AI thu thập dữ liệu.
-- Chân trang có mục "Lưu ý về sử dụng tài liệu · Terms of use" (song ngữ).
+- Từ 04-12-2026 (CVCEC) chân trang không còn mục "Lưu ý về sử dụng tài liệu"; nội dung ở Chính sách bảo mật của cổng (/bao-mat/) và mục "Lưu ý sử dụng" đầu Sổ tay (/guide-book/). Dòng "Copyrighted by CVCEC…" do bộ mẫu chung thêm.
 
 ## Giọng đọc (giọng AI Kore của trường, hoặc bản thu giọng người thật)
 
@@ -40,7 +44,7 @@ Góc học chỉ mở trong khung của cổng https://vietclass.cvcec.org (bộ
 
 - Bài học thử của góc khai ở cổng, trong `chung/gioi-thieu-goc.js` (kho CVCEC/cong-truong-tieng-viet), mục `khobau.thu` (`baiThu: "tn01"`).
 - `app.js` gọi `TTV.choPhepBai(mã)` trước khi mở một câu (mã câu, ví dụ `tg04`) hoặc một trò chơi (mã `choi-…`). Trò chơi trộn nhiều câu nên khách mở trò chơi nào cũng được mời đăng nhập. Mã khác `tn01` thì bộ mẫu hiện màn “Bạn đã học thử xong một bài!” có nút Đăng nhập, Đăng ký.
-- Khi biết đang học thử (sự kiện `ttv-che-do`), thẻ câu tn01 ghi “Học thử”, các câu khác và các trò chơi ghi “Đăng nhập để học”; “Câu hay hôm nay” là câu tn01. Người đã đăng nhập không thấy gì khác.
+- Khi biết đang học thử (sự kiện `ttv-che-do`), thẻ câu tn01 ghi “Học thử”, các câu khác và các trò chơi ghi “Đăng nhập để học”. Người đã đăng nhập không thấy gì khác.
 
 ## Tiến độ của học sinh
 
