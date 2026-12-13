@@ -29,14 +29,14 @@ Tên góc, một câu phụ đề, ba nút Ca dao · Tục ngữ · Thành ngữ
 - `robots.txt` và thẻ `noimageindex` yêu cầu Google không đưa ảnh lên kết quả tìm kiếm; chặn các công cụ AI thu thập dữ liệu.
 - Từ 04-12-2026 (CVCEC) chân trang không còn mục "Lưu ý về sử dụng tài liệu"; nội dung ở Chính sách bảo mật của cổng (/bao-mat/) và mục "Lưu ý sử dụng" đầu Sổ tay (/guide-book/). Dòng "Copyrighted by CVCEC…" do bộ mẫu chung thêm.
 
-## Giọng đọc (giọng AI Kore của trường, hoặc bản thu giọng người thật)
+## Giọng đọc (giọng tạm VieNeu-TTS, hoặc bản thu giọng người thật)
 
 Nút "Nghe đọc" đi qua bộ mẫu `TTV.phat({ tep, chu })` (quy tắc 7, từ 17-11-2026): câu đã có tệp `audio/<mã>.mp3` thì phát tệp; câu chưa có tệp thì bộ mẫu tạm đọc bằng giọng máy. Trang không gọi speechSynthesis trực tiếp.
 
-- Giọng chuẩn của Trâu Con là giọng AI **Kore** (Google Gemini, miền Bắc), do robot `giong-ai/` tạo (xem `giong-ai/README.md`). Từ 25-11-2026 mọi góc dùng chung giọng này.
+- Từ 13-12-2026 (CVCEC duyệt) tệp giọng là giọng tạm **VieNeu-TTS** (giọng nữ Ngọc Huyền cho câu thành ngữ, tục ngữ, ca dao; giọng nam Hải Đăng dành cho lời Trâu Con), do robot `giong-ai/` tạo (xem `giong-ai/README.md`), thay giọng AI Kore (Google Gemini) cũ; tạm dùng tới khi có giọng người thu.
 - Robot tự ghi các câu đã có tệp vào dòng `AUDIO: {…}` cuối `data.js` (`tools/gan_giong.py`), không cần sửa tay.
-- Thay bằng bản thu giọng người thật: đặt tệp `audio/<mã>.mp3` (ví dụ `audio/tn01.mp3`) đè lên tệp cũ. Robot không ghi đè tệp đã có.
-- Một câu đọc sai: xoá `audio/<mã>.mp3`, lần chạy sau robot đọc lại. (25-11-2026: đã xoá `cd19`, `cd20` vì bị cắt lệch.)
+- Thay bằng bản thu giọng người thật: đặt tệp `audio/<mã>.mp3` (ví dụ `audio/tn01.mp3`) đè lên tệp cũ và xoá dòng của tệp trong `giong-ai/vieneu.tsv`. Robot không ghi đè tệp mà sổ chưa ghi.
+- Một câu đọc sai: xoá `audio/<mã>.mp3` (hoặc dòng của nó trong `giong-ai/vieneu.tsv`), lần chạy sau robot đọc lại. (25-11-2026: đã xoá `cd19`, `cd20` vì bị cắt lệch.)
 
 ## Học thử (khách chưa đăng nhập)
 
