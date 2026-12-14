@@ -458,3 +458,21 @@ html, body { overflow-x: hidden; }
 .kb-bn .eyebrow { color: var(--ttv-chu); }
 .kb-bn .lead { font-size: var(--step-1); max-width: 34ch; margin-bottom: 14px; color: var(--ttv-chu); }
 @media (max-width: 760px) { .kb-bn .lead { font-size: 1.05rem; } }
+
+/* ================= Banner ảnh Trâu Con (CVCEC duyệt 14-12-2026) =================
+   section.kb-bn có data-ttv-banner="kho-bau": bộ mẫu chèn img.ttv-banner-anh (con đầu tiên) và lớp ttv-co-banner.
+   Ảnh ở trên; tên góc, phụ đề, nút "Sổ tay hướng dẫn" nằm trên thẻ trắng đè nhẹ mép dưới ảnh.
+   Tranh SVG và ảnh Trâu Con nhỏ cũ ẩn đi (vẫn hiện nếu ảnh không tải được: bộ mẫu gỡ lớp ttv-co-banner). */
+.bn2d.ttv-co-banner { display: flex; flex-direction: column; align-items: stretch; min-height: 0; overflow: visible;
+  background: transparent; border: 0; border-radius: 0; }
+.bn2d.ttv-co-banner > .ttv-banner-anh { box-sizing: border-box; border: 2px solid var(--ttv-vien); border-radius: 28px; }
+.bn2d.ttv-co-banner .bn2d-tranh { display: none !important; }
+.bn2d.ttv-co-banner .bn2d-chu { width: auto; max-width: min(760px, calc(100% - 32px)); margin: -40px auto 0;
+  padding: 18px 28px 20px; background: var(--ttv-the); border: 0; border-radius: var(--ttv-bo-goc);
+  box-shadow: 0 6px 18px rgba(0, 48, 96, .12); }
+.bn2d.ttv-co-banner .bn2d-chu h1, .bn2d.ttv-co-banner .bn2d-chu .bn-phu, .bn2d.ttv-co-banner .bn2d-chu .bn-nhan-nho { text-shadow: none; }
+.kb-bn.ttv-co-banner .lead { max-width: 52ch; }
+@media (max-width: 760px) {
+  .bn2d.ttv-co-banner > .ttv-banner-anh { border-radius: 20px; }
+  .bn2d.ttv-co-banner .bn2d-chu { max-width: calc(100% - 20px); margin-top: -20px; padding: 12px 16px 14px; border-radius: 18px; }
+}
