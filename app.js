@@ -74,13 +74,13 @@
 
   /* ── Trâu Con nói ("mình" – "các bạn"); lời lưu dạng cặp [vi, en] để đổi ngôn ngữ giữa chừng vẫn đúng ── */
   const SAY_EN = {
-    ok: ['Great job! Correct!', 'Wonderful! I knew you could do it!', 'Exactly right! You read so well!', 'Well done! I am so happy!'],
+    ok: ['Correct! Great job!', 'Correct! I knew you could do it!', 'Correct! You read so well!', 'Correct! I am so happy!'],
     bad: ['Try again! Read it again slowly.', 'Try again! You are almost there, I believe in you!', 'Try again! Think a little more.']
   };
   const pickSay = (k) => { const i = Math.floor(Math.random() * SAY[k].length); return [SAY[k][i], SAY_EN[k][i]]; };
   const sayTxt = (x) => (Array.isArray(x) ? tr(x[0], x[1]) : x);
   const SAY = {
-    ok: ['Giỏi quá! Các bạn đúng rồi!', 'Tuyệt vời! Mình biết các bạn làm được mà!', 'Chính xác! Các bạn đọc hiểu giỏi ghê!', 'Hay lắm! Mình vui quá đi!'],
+    ok: ['Đúng rồi! Các bạn giỏi quá!', 'Đúng rồi! Mình biết các bạn làm được mà!', 'Đúng rồi! Các bạn đọc hiểu giỏi ghê!', 'Đúng rồi! Mình vui quá đi!'],
     bad: ['Thử lại nhé! Các bạn đọc lại thật chậm nhé.', 'Thử lại nhé! Gần đúng rồi, mình tin các bạn!', 'Thử lại nhé! Các bạn nghĩ thêm chút nữa nhé.']
   };
 
