@@ -9,3 +9,7 @@ Từ 13-12-2026 (CVCEC duyệt), 60 câu trong `can-doc.tsv` (tệp `audio/<mã>
 - **Đọc lại một câu:** xoá dòng của tệp đó trong `vieneu.tsv` (hoặc xoá tệp), rồi chạy robot.
 - **Không tạo một câu (để người thu tay):** ghi đường dẫn tệp vào `bo.txt`, mỗi dòng một tệp.
 - **Tiến độ:** `trang-thai.md`; nhật ký: `nhat-ky.txt`.
+
+## Tệp cho app Vietclass (CVCEC duyệt 22-12-2026)
+- Thư mục `am-app/` (không phải `audio/`, để dòng AUDIO của data.js và trang web không đổi): từng dòng ca dao, tục ngữ nhiều vế (`<mã>-dong<n>.mp3`), từ khó và tiếng lẻ trên thẻ (`<mã>-tu<n>.mp3`, `<mã>-tieng<n>.mp3`), nghĩa đen, ý nghĩa, ví dụ (`<mã>-den.mp3`, `<mã>-nghia.mp3`, `<mã>-vidu.mp3`). Nhóm `app-dong`, `app-tu`, `app-doc` trong `can-doc.tsv`; giọng Ngọc Huyền.
+- Nghĩa tiếng Anh của từ khó: trường `hardEn` trong data.js (cùng thứ tự với `hard`). App nhập bằng tools/nhap_khobau.mjs.
