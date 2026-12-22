@@ -4,6 +4,9 @@ am-app/cd01-dong2.mp3	ngoc-huyen	cb445389613f	1.73	-18.1	8
 am-app/cd01-dong3.mp3	ngoc-huyen	27af56332cb8	1.38	-18.0	6
 am-app/cd01-dong4.mp3	ngoc-huyen	6ce7913a16e6	1.80	-18.2	8
 am-app/cd01-nghia.mp3	ngoc-huyen	071f2a0a4a2b	9.37	-18.0	42
+am-app/cd01-nghia1.mp3	ngoc-huyen	7aa4117d2d89	2.97	-17.9	13
+am-app/cd01-nghia2.mp3	ngoc-huyen	6302347cca48	2.77	-17.9	13
+am-app/cd01-nghia3.mp3	ngoc-huyen	0fbfa69761ec	3.59	-18.0	16
 am-app/cd01-tu1.mp3	ngoc-huyen	03c86b8724dd	0.67	-19.1	2
 am-app/cd01-tu2.mp3	ngoc-huyen	2168428cb706	0.39	-15.7	1
 am-app/cd01-tu3.mp3	ngoc-huyen	066437b0304b	0.61	-19.0	2
@@ -12,12 +15,18 @@ am-app/cd01-vidu.mp3	ngoc-huyen	64ba6d32c725	4.21	-18.4	19
 am-app/cd02-dong1.mp3	ngoc-huyen	425e7eb06640	1.29	-18.2	6
 am-app/cd02-dong2.mp3	ngoc-huyen	2921276f6ec0	1.82	-18.1	8
 am-app/cd02-nghia.mp3	ngoc-huyen	de5db0e9c078	7.88	-18.2	36
+am-app/cd02-nghia1.mp3	ngoc-huyen	aad77dba6976	3.64	-18.1	17
+am-app/cd02-nghia2.mp3	ngoc-huyen	8063f049daa8	4.49	-17.9	19
 am-app/cd02-tu1.mp3	ngoc-huyen	7e444cb97a00	0.51	-19.1	1
 am-app/cd02-tu2.mp3	ngoc-huyen	272c9ce2ef9d	0.65	-19.2	2
 am-app/cd02-vidu.mp3	ngoc-huyen	aca4ea2f1315	4.71	-18.2	22
+am-app/cd02-vidu1.mp3	ngoc-huyen	15b7ae1ae14d	1.67	-18.3	8
+am-app/cd02-vidu2.mp3	ngoc-huyen	41ca04961c76	2.68	-18.0	14
 am-app/cd03-dong1.mp3	ngoc-huyen	35f7433ce8fe	1.38	-17.8	6
 am-app/cd03-dong2.mp3	ngoc-huyen	17cf03d5d4d6	1.79	-17.7	8
 am-app/cd03-nghia.mp3	ngoc-huyen	69a643425bec	7.37	-18.3	32
+am-app/cd03-nghia1.mp3	ngoc-huyen	9023d4d878f2	3.87	-18.2	17
+am-app/cd03-nghia2.mp3	ngoc-huyen	3265e0c44dda	3.22	-17.9	15
 am-app/cd03-tu1.mp3	ngoc-huyen	754d8ddfc5d3	0.60	-18.9	2
 am-app/cd03-tu2.mp3	ngoc-huyen	ba7c7336c8fb	0.66	-19.5	2
 am-app/cd03-tu3.mp3	ngoc-huyen	4c079587dbbb	0.43	-18.0	1
@@ -25,6 +34,9 @@ am-app/cd03-vidu.mp3	ngoc-huyen	dc6772189fda	4.03	-18.0	18
 am-app/cd04-dong1.mp3	ngoc-huyen	5ff4079d7754	1.39	-18.3	6
 am-app/cd04-dong2.mp3	ngoc-huyen	77f1f577b308	1.67	-18.2	8
 am-app/cd04-nghia.mp3	ngoc-huyen	19938524453c	6.38	-18.4	29
+am-app/cd04-nghia1.mp3	ngoc-huyen	94812cf5643c	2.12	-17.9	10
+am-app/cd04-nghia2.mp3	ngoc-huyen	419ffe490df9	2.36	-17.7	11
+am-app/cd04-nghia3.mp3	ngoc-huyen	56dca25aa3fa	1.80	-18.1	8
 am-app/cd04-tu1.mp3	ngoc-huyen	4dd17c633d57	0.46	-18.7	1
 am-app/cd04-tu2.mp3	ngoc-huyen	eacb9eedc075	0.56	-19.4	2
 am-app/cd04-tu3.mp3	ngoc-huyen	4dfacf857d64	0.59	-19.1	2
@@ -32,6 +44,8 @@ am-app/cd04-vidu.mp3	ngoc-huyen	36189341f6e4	4.80	-18.1	21
 am-app/cd05-dong1.mp3	ngoc-huyen	1d5bbb9fc97d	1.41	-17.7	6
 am-app/cd05-dong2.mp3	ngoc-huyen	604fab477cb2	1.72	-17.9	8
 am-app/cd05-nghia.mp3	ngoc-huyen	22a6bfb9fad1	6.23	-18.0	27
+am-app/cd05-nghia1.mp3	ngoc-huyen	2f0357225612	1.77	-17.9	8
+am-app/cd05-nghia2.mp3	ngoc-huyen	6219a42d6df3	4.61	-18.2	19
 am-app/cd05-tu1.mp3	ngoc-huyen	a2977f3420eb	0.59	-19.0	2
 am-app/cd05-tu2.mp3	ngoc-huyen	59dce51a2cfc	0.56	-19.3	2
 am-app/cd05-vidu.mp3	ngoc-huyen	4e1114ac96b3	3.37	-18.0	15
@@ -40,6 +54,9 @@ am-app/cd06-dong2.mp3	ngoc-huyen	3f47a3d14314	1.76	-18.0	8
 am-app/cd06-dong3.mp3	ngoc-huyen	6a51b8745f17	1.27	-18.4	6
 am-app/cd06-dong4.mp3	ngoc-huyen	9db6bd14d3e2	2.09	-18.1	8
 am-app/cd06-nghia.mp3	ngoc-huyen	7ca78f7bb7ec	8.31	-18.5	38
+am-app/cd06-nghia1.mp3	ngoc-huyen	c0d03a429b4f	3.22	-17.9	14
+am-app/cd06-nghia2.mp3	ngoc-huyen	84a10417022c	3.34	-18.1	16
+am-app/cd06-nghia3.mp3	ngoc-huyen	c71d03dea7c0	2.03	-18.0	8
 am-app/cd06-tu1.mp3	ngoc-huyen	a6dbbdcffb77	0.68	-18.9	2
 am-app/cd06-tu2.mp3	ngoc-huyen	f25494aad458	0.54	-19.2	2
 am-app/cd06-tu3.mp3	ngoc-huyen	b73ca9c3aa7e	0.42	-17.8	1
@@ -48,6 +65,8 @@ am-app/cd06-vidu.mp3	ngoc-huyen	233431e16250	3.64	-17.9	15
 am-app/cd07-dong1.mp3	ngoc-huyen	d9f415058849	1.30	-18.2	6
 am-app/cd07-dong2.mp3	ngoc-huyen	f2253e181240	2.09	-18.3	8
 am-app/cd07-nghia.mp3	ngoc-huyen	53bd20a2bd69	8.14	-18.3	37
+am-app/cd07-nghia1.mp3	ngoc-huyen	92d7b1ba7ed2	3.15	-18.0	17
+am-app/cd07-nghia2.mp3	ngoc-huyen	7e7dbe0c67f7	4.61	-18.2	20
 am-app/cd07-tu1.mp3	ngoc-huyen	8f979f9350fa	0.58	-19.1	2
 am-app/cd07-tu2.mp3	ngoc-huyen	a160627db147	0.68	-19.2	2
 am-app/cd07-tu3.mp3	ngoc-huyen	afd8fdf0c308	0.56	-19.2	2
@@ -57,6 +76,8 @@ am-app/cd07-vidu.mp3	ngoc-huyen	96a126d641af	3.15	-18.0	14
 am-app/cd08-dong1.mp3	ngoc-huyen	d059f8a4bc75	1.30	-18.3	6
 am-app/cd08-dong2.mp3	ngoc-huyen	90bb28f876ee	1.72	-18.2	8
 am-app/cd08-nghia.mp3	ngoc-huyen	874e66626c70	7.34	-18.0	30
+am-app/cd08-nghia1.mp3	ngoc-huyen	be2f0ba231d4	2.39	-18.2	12
+am-app/cd08-nghia2.mp3	ngoc-huyen	0cb98051cda6	4.99	-18.3	18
 am-app/cd08-tu1.mp3	ngoc-huyen	8c805dffa174	0.54	-18.9	2
 am-app/cd08-tu2.mp3	ngoc-huyen	70227be2a2c5	0.46	-18.3	1
 am-app/cd08-tu3.mp3	ngoc-huyen	ab443f411c9d	0.43	-18.5	1
@@ -65,6 +86,8 @@ am-app/cd08-vidu.mp3	ngoc-huyen	1bc85f22998b	2.91	-17.9	14
 am-app/cd09-dong1.mp3	ngoc-huyen	7fe042d5d784	1.29	-18.3	6
 am-app/cd09-dong2.mp3	ngoc-huyen	04bdb6d96e69	2.01	-17.9	8
 am-app/cd09-nghia.mp3	ngoc-huyen	314b4ac3224b	6.18	-17.6	26
+am-app/cd09-nghia1.mp3	ngoc-huyen	e9a4b064bd0d	4.08	-18.0	17
+am-app/cd09-nghia2.mp3	ngoc-huyen	e2ea253d7469	2.25	-17.8	9
 am-app/cd09-tu1.mp3	ngoc-huyen	db055bfc8ad1	1.44	-17.6	2
 am-app/cd09-tu2.mp3	ngoc-huyen	760efa5c568c	0.38	-16.7	1
 am-app/cd09-vidu.mp3	ngoc-huyen	1375a3015c34	3.20	-18.0	15
@@ -78,6 +101,8 @@ am-app/cd10-vidu.mp3	ngoc-huyen	488fe85eada6	2.99	-18.0	15
 am-app/cd11-dong1.mp3	ngoc-huyen	e5e8e9678037	1.46	-18.1	6
 am-app/cd11-dong2.mp3	ngoc-huyen	14d68b858285	1.90	-18.1	8
 am-app/cd11-nghia.mp3	ngoc-huyen	54a84fa2ea29	5.67	-18.1	25
+am-app/cd11-nghia1.mp3	ngoc-huyen	028f7d65ada2	2.90	-17.9	13
+am-app/cd11-nghia2.mp3	ngoc-huyen	ad5bcef123aa	2.91	-17.7	12
 am-app/cd11-tu1.mp3	ngoc-huyen	b1de60140dc0	0.43	-18.1	1
 am-app/cd11-tu2.mp3	ngoc-huyen	44285cd9946c	0.58	-19.4	2
 am-app/cd11-tu3.mp3	ngoc-huyen	23d9b1ad90d5	1.00	-18.0	4
@@ -88,6 +113,8 @@ am-app/cd12-dong2.mp3	ngoc-huyen	67b6b47356b2	2.20	-18.4	8
 am-app/cd12-dong3.mp3	ngoc-huyen	b2c2bb188237	1.47	-18.2	6
 am-app/cd12-dong4.mp3	ngoc-huyen	f8b658ba543e	1.67	-18.3	8
 am-app/cd12-nghia.mp3	ngoc-huyen	46a4a2e4ebc5	10.67	-18.2	45
+am-app/cd12-nghia1.mp3	ngoc-huyen	26d71f089ff1	6.51	-17.9	29
+am-app/cd12-nghia2.mp3	ngoc-huyen	10beacccaae0	3.40	-17.8	16
 am-app/cd12-tu1.mp3	ngoc-huyen	d7b321567833	0.57	-19.0	2
 am-app/cd12-tu2.mp3	ngoc-huyen	6c8ea8756f79	0.45	-18.2	2
 am-app/cd12-tu3.mp3	ngoc-huyen	d4d7a8c62347	0.91	-18.3	3
@@ -107,6 +134,8 @@ am-app/cd14-dong2.mp3	ngoc-huyen	bea25de5dfc7	1.75	-18.1	8
 am-app/cd14-dong3.mp3	ngoc-huyen	efa664f50a10	1.43	-18.2	6
 am-app/cd14-dong4.mp3	ngoc-huyen	7629beb23c3e	1.63	-18.0	8
 am-app/cd14-nghia.mp3	ngoc-huyen	4f2a12a9682d	8.56	-18.1	38
+am-app/cd14-nghia1.mp3	ngoc-huyen	5ab3e601af6b	4.68	-17.8	21
+am-app/cd14-nghia2.mp3	ngoc-huyen	fa51fec483ad	3.86	-18.0	17
 am-app/cd14-tu1.mp3	ngoc-huyen	ebcded936285	0.43	-18.6	1
 am-app/cd14-tu2.mp3	ngoc-huyen	0b8eb80f28fa	0.81	-18.5	3
 am-app/cd14-tu3.mp3	ngoc-huyen	626095d3ec6d	1.44	-18.2	2
@@ -116,6 +145,9 @@ am-app/cd15-dong2.mp3	ngoc-huyen	054cafe0b57b	1.78	-18.5	8
 am-app/cd15-dong3.mp3	ngoc-huyen	0a6d8553da4a	1.43	-18.0	6
 am-app/cd15-dong4.mp3	ngoc-huyen	a1898117578d	1.72	-18.0	8
 am-app/cd15-nghia.mp3	ngoc-huyen	d26f37abc724	10.09	-17.7	43
+am-app/cd15-nghia1.mp3	ngoc-huyen	fff3e4de586b	3.78	-17.9	15
+am-app/cd15-nghia2.mp3	ngoc-huyen	10f8d7978fe8	2.94	-18.1	13
+am-app/cd15-nghia3.mp3	ngoc-huyen	d58a29e2fcb3	3.21	-18.0	15
 am-app/cd15-tu1.mp3	ngoc-huyen	500194dad40c	0.48	-18.4	1
 am-app/cd15-tu2.mp3	ngoc-huyen	5f4a9488e938	0.45	-18.3	1
 am-app/cd15-tu3.mp3	ngoc-huyen	6869a16aa231	0.39	-12.6	1
@@ -126,6 +158,9 @@ am-app/cd16-dong2.mp3	ngoc-huyen	daf10b3b329b	1.80	-17.9	8
 am-app/cd16-dong3.mp3	ngoc-huyen	46f55ae1c2f5	1.31	-18.0	6
 am-app/cd16-dong4.mp3	ngoc-huyen	f7348439627f	1.97	-17.9	8
 am-app/cd16-nghia.mp3	ngoc-huyen	8bd8f1484632	10.71	-18.2	46
+am-app/cd16-nghia1.mp3	ngoc-huyen	db41e310b093	1.88	-18.0	9
+am-app/cd16-nghia2.mp3	ngoc-huyen	a05d56fabdb1	4.19	-18.1	17
+am-app/cd16-nghia3.mp3	ngoc-huyen	e94072648a68	4.31	-17.6	20
 am-app/cd16-tu1.mp3	ngoc-huyen	efde8e7b202c	0.57	-18.9	2
 am-app/cd16-tu2.mp3	ngoc-huyen	07421d7f570c	0.66	-19.0	2
 am-app/cd16-tu3.mp3	ngoc-huyen	2f652ff65169	0.64	-18.9	2
@@ -137,6 +172,9 @@ am-app/cd17-dong2.mp3	ngoc-huyen	37e99b18e05d	1.74	-18.3	8
 am-app/cd17-dong3.mp3	ngoc-huyen	0d18df6f66ff	1.44	-18.2	6
 am-app/cd17-dong4.mp3	ngoc-huyen	6c19018a909e	1.75	-18.1	8
 am-app/cd17-nghia.mp3	ngoc-huyen	41924a0a1e3b	10.30	-18.2	46
+am-app/cd17-nghia1.mp3	ngoc-huyen	600ef6b39c34	3.80	-18.1	15
+am-app/cd17-nghia2.mp3	ngoc-huyen	de2c574ca8e1	3.93	-18.1	18
+am-app/cd17-nghia3.mp3	ngoc-huyen	5fb68b64903b	2.69	-17.9	13
 am-app/cd17-tu1.mp3	ngoc-huyen	cbf49daee9bf	0.61	-19.2	2
 am-app/cd17-tu2.mp3	ngoc-huyen	6b2f08f02e78	0.49	-18.8	1
 am-app/cd17-tu3.mp3	ngoc-huyen	57de3b78b1b0	0.47	-18.3	1
@@ -144,12 +182,17 @@ am-app/cd17-vidu.mp3	ngoc-huyen	8bd882e11c0d	2.82	-17.9	15
 am-app/cd18-dong1.mp3	ngoc-huyen	e429fda4f5c4	1.48	-18.3	6
 am-app/cd18-dong2.mp3	ngoc-huyen	667b73c10e18	1.87	-17.9	8
 am-app/cd18-nghia.mp3	ngoc-huyen	9c134d721448	6.14	-18.1	25
+am-app/cd18-nghia1.mp3	ngoc-huyen	25a3ba730247	2.53	-18.3	9
+am-app/cd18-nghia2.mp3	ngoc-huyen	6aa6afc172f1	4.03	-18.2	16
 am-app/cd18-tu1.mp3	ngoc-huyen	1602ef19c123	0.67	-19.5	2
 am-app/cd18-tu2.mp3	ngoc-huyen	ff378a61fe8f	0.67	-19.4	2
 am-app/cd18-vidu.mp3	ngoc-huyen	9f49f01e2b27	3.90	-18.1	17
 am-app/cd19-dong1.mp3	ngoc-huyen	c77bf270d509	1.39	-18.1	6
 am-app/cd19-dong2.mp3	ngoc-huyen	9c4728bb842f	1.76	-18.0	8
 am-app/cd19-nghia.mp3	ngoc-huyen	a7bd349eaa26	7.42	-17.7	30
+am-app/cd19-nghia1.mp3	ngoc-huyen	cb7aa4f149cc	1.64	-17.9	7
+am-app/cd19-nghia2.mp3	ngoc-huyen	d9389300c92a	2.91	-17.8	12
+am-app/cd19-nghia3.mp3	ngoc-huyen	5aafe7b8fe6e	2.31	-18.1	11
 am-app/cd19-tu1.mp3	ngoc-huyen	cf437bff3820	0.49	-19.3	1
 am-app/cd19-tu2.mp3	ngoc-huyen	8d2eae03d877	0.66	-19.0	2
 am-app/cd19-tu3.mp3	ngoc-huyen	12e8ad97f1cc	0.63	-18.7	2
@@ -189,6 +232,8 @@ am-app/tg03-tieng7.mp3	ngoc-huyen	4fee51f35cf8	0.48	-18.4	1
 am-app/tg03-tieng8.mp3	ngoc-huyen	2912d4e59adb	0.43	-17.9	1
 am-app/tg03-vidu.mp3	ngoc-huyen	041f7a055d7c	3.48	-17.7	15
 am-app/tg04-den.mp3	ngoc-huyen	c49c3f784766	4.42	-18.0	20
+am-app/tg04-den1.mp3	ngoc-huyen	298ee3f3a1bc	2.39	-17.8	10
+am-app/tg04-den2.mp3	ngoc-huyen	b549f1f32806	2.59	-18.0	10
 am-app/tg04-nghia.mp3	ngoc-huyen	b8d56fd562f0	2.70	-18.1	11
 am-app/tg04-tieng1.mp3	ngoc-huyen	d09f4ee9fb4e	0.45	-18.2	1
 am-app/tg04-tieng2.mp3	ngoc-huyen	e98282944a8f	0.37	-16.8	1
@@ -213,6 +258,8 @@ am-app/tg06-tieng4.mp3	ngoc-huyen	0f5c5654ace5	0.45	-19.1	1
 am-app/tg06-tieng5.mp3	ngoc-huyen	a1640477854e	0.43	-19.8	1
 am-app/tg06-vidu.mp3	ngoc-huyen	7dbcf7c14207	3.52	-18.0	16
 am-app/tg07-den.mp3	ngoc-huyen	bda515911e4d	5.05	-18.1	22
+am-app/tg07-den1.mp3	ngoc-huyen	51a339ddd9d6	3.56	-18.0	16
+am-app/tg07-den2.mp3	ngoc-huyen	ad7901a96da7	1.41	-18.3	6
 am-app/tg07-nghia.mp3	ngoc-huyen	cbe0a779e75f	3.18	-17.9	14
 am-app/tg07-tieng1.mp3	ngoc-huyen	ed0c3ac80b12	0.45	-18.3	1
 am-app/tg07-tieng2.mp3	ngoc-huyen	e71dbb916b6b	0.49	-19.3	1
@@ -233,6 +280,8 @@ am-app/tg09-tu2.mp3	ngoc-huyen	cac570b8d841	0.45	-18.9	1
 am-app/tg09-vidu.mp3	ngoc-huyen	30301d220c53	4.69	-18.3	20
 am-app/tg10-den.mp3	ngoc-huyen	69775a9f3b66	2.31	-18.1	11
 am-app/tg10-nghia.mp3	ngoc-huyen	e42fe57182c7	3.99	-17.8	16
+am-app/tg10-nghia1.mp3	ngoc-huyen	4a7a4ac09f68	1.60	-18.2	7
+am-app/tg10-nghia2.mp3	ngoc-huyen	540025980c59	2.19	-17.7	9
 am-app/tg10-tu1.mp3	ngoc-huyen	ed930e335670	0.41	-17.7	1
 am-app/tg10-tu2.mp3	ngoc-huyen	08350ddf2e12	0.44	-18.1	1
 am-app/tg10-vidu.mp3	ngoc-huyen	f9ac170bc292	3.51	-18.0	15
@@ -316,6 +365,8 @@ am-app/tg20-tieng5.mp3	ngoc-huyen	e1dfcf1b0ad1	0.45	-18.2	1
 am-app/tg20-tieng6.mp3	ngoc-huyen	e54daada84ef	0.44	-18.2	1
 am-app/tg20-vidu.mp3	ngoc-huyen	0e231b0d93c8	3.05	-17.8	12
 am-app/tn01-den.mp3	ngoc-huyen	5396ac0c4ba8	6.13	-18.3	27
+am-app/tn01-den1.mp3	ngoc-huyen	6a294a038419	1.54	-18.2	7
+am-app/tn01-den2.mp3	ngoc-huyen	4683af9731e7	4.74	-17.8	20
 am-app/tn01-nghia.mp3	ngoc-huyen	588be1005e5e	3.36	-18.0	15
 am-app/tn01-tieng1.mp3	ngoc-huyen	668a0105a9b4	1.02	-20.5	1
 am-app/tn01-tieng2.mp3	ngoc-huyen	3c351fbff687	0.45	-18.1	1
@@ -323,6 +374,8 @@ am-app/tn01-tieng3.mp3	ngoc-huyen	7b724e5b7dd3	0.46	-18.4	1
 am-app/tn01-tieng4.mp3	ngoc-huyen	e7ae79253bb3	0.52	-18.7	1
 am-app/tn01-vidu.mp3	ngoc-huyen	b88e6e212c70	3.97	-18.0	18
 am-app/tn02-den.mp3	ngoc-huyen	0a1f4595a28c	4.61	-18.2	20
+am-app/tn02-den1.mp3	ngoc-huyen	0462b7fa2923	2.30	-17.9	11
+am-app/tn02-den2.mp3	ngoc-huyen	bf5bdc928930	2.14	-18.0	9
 am-app/tn02-nghia.mp3	ngoc-huyen	344d188f4a10	3.81	-18.1	17
 am-app/tn02-tieng1.mp3	ngoc-huyen	30d153fc39ff	0.44	-20.0	1
 am-app/tn02-tieng2.mp3	ngoc-huyen	6ee65ac91f29	0.43	-18.0	1
