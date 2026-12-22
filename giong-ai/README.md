@@ -11,5 +11,5 @@ Từ 13-12-2026 (CVCEC duyệt), 60 câu trong `can-doc.tsv` (tệp `audio/<mã>
 - **Tiến độ:** `trang-thai.md`; nhật ký: `nhat-ky.txt`.
 
 ## Tệp cho app Vietclass (CVCEC duyệt 22-12-2026)
-- Thư mục `am-app/` (không phải `audio/`, để dòng AUDIO của data.js và trang web không đổi): từng dòng ca dao, tục ngữ nhiều vế (`<mã>-dong<n>.mp3`), từ khó và tiếng lẻ trên thẻ (`<mã>-tu<n>.mp3`, `<mã>-tieng<n>.mp3`), nghĩa đen, ý nghĩa, ví dụ (`<mã>-den.mp3`, `<mã>-nghia.mp3`, `<mã>-vidu.mp3`). Nhóm `app-dong`, `app-tu`, `app-doc` trong `can-doc.tsv`; giọng Ngọc Huyền.
+- Thư mục `am-app/` (không phải `audio/`, để dòng AUDIO của data.js và trang web không đổi): từng dòng ca dao, tục ngữ nhiều vế (`<mã>-dong<n>.mp3`), từ khó và tiếng lẻ trên thẻ (`<mã>-tu<n>.mp3`, `<mã>-tieng<n>.mp3`), nghĩa đen, ý nghĩa, ví dụ (`<mã>-den.mp3`, `<mã>-nghia.mp3`, `<mã>-vidu.mp3`), và từng câu khi đoạn có từ hai câu (`<mã>-nghia<n>.mp3`, `<mã>-den<n>.mp3`, `<mã>-vidu<n>.mp3`, tách theo dấu . ! ?, khớp `cauEn` trong data.js). Nhóm `app-dong`, `app-tu`, `app-doc`, `app-cau` trong `can-doc.tsv`; giọng Ngọc Huyền.
 - Nghĩa tiếng Anh của từ khó: trường `hardEn` trong data.js (cùng thứ tự với `hard`). App nhập bằng tools/nhap_khobau.mjs.

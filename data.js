@@ -5,6 +5,7 @@
    den    : nghĩa đen        nghia : nghĩa bóng / ý nghĩa
    vidu   : câu ví dụ        story : tình huống cho trò "Thám tử"
    hard   : từ khó [[từ, giải nghĩa]]      hardEn : nghĩa tiếng Anh của từng từ khó (cùng thứ tự; app Vietclass dùng, CVCEC duyệt 22-12-2026)
+   cauEn  : bản tiếng Anh từng câu của den, nghia, vidu (tách theo dấu . ! ?; app Vietclass dùng, CVCEC duyệt 22-12-2026)
    en, enEq : giải thích tiếng Anh và câu tương tự trong tiếng Anh
    tags   : chủ đề (dùng để trò chơi không đưa ra 2 đáp án cùng nghĩa)
    blank  : trò Điền từ  {at:[dòng, vị trí], opts:[2 từ sai]}
@@ -39,6 +40,7 @@ window.KHO = (function () {
   const items = [
     /* ───────────── THÀNH NGỮ ───────────── */
     { id: 'tn01', type: 'thanh-ngu', text: 'Ếch ngồi đáy giếng',
+      cauEn: {"den":["A frog sits at the bottom of a deep well.","Looking up, it sees only a small patch of sky the size of the well's mouth, so it thinks the sky is only that big."],"nghia":["Said of someone who knows and has seen little but thinks they know everything."],"vidu":["Read lots of books and travel around, so you are not like the frog at the bottom of the well!"]},
       words: w('Ếch:frog ngồi:sits đáy:bottom giếng:well'),
       den: 'Chú ếch ngồi dưới đáy giếng sâu. Ngước lên, ếch chỉ thấy một khoảng trời nhỏ bằng miệng giếng, nên tưởng bầu trời chỉ to có thế.',
       nghia: 'Chỉ người biết ít, nhìn thấy ít mà lại tưởng mình biết hết mọi thứ.',
@@ -48,6 +50,7 @@ window.KHO = (function () {
       tags: ['hieu-it'], blank: { at: [0, 3], opts: ['ao', 'nhà'] }, halves: ['Ếch ngồi', 'đáy giếng'] },
 
     { id: 'tn02', type: 'thanh-ngu', text: 'Đàn gảy tai trâu',
+      cauEn: {"den":["Someone plays beautiful music right next to a buffalo's ear.","But the buffalo understands nothing and just keeps eating grass."],"nghia":["Saying wise or difficult things to someone who cannot understand or will not listen is no use at all."],"vidu":["Explaining a hard maths problem to a two-year-old is really like playing music to a buffalo."]},
       words: w('Đàn:lute gảy:pluck tai:ear trâu:buffalo'),
       den: 'Có người ngồi gảy đàn thật hay bên tai con trâu. Nhưng trâu chẳng hiểu gì, cứ mải gặm cỏ.',
       nghia: 'Nói điều hay, điều khó với người không hiểu hoặc không chịu nghe thì cũng như không.',
@@ -57,6 +60,7 @@ window.KHO = (function () {
       tags: ['khong-nghe'], blank: { at: [0, 3], opts: ['mèo', 'gà'] }, halves: ['Đàn gảy', 'tai trâu'] },
 
     { id: 'tn03', type: 'thanh-ngu', text: 'Nước đổ đầu vịt',
+      cauEn: {"den":["Pour water on a duck's head and it all runs off, because duck feathers are waterproof."],"nghia":["You advise and teach someone again and again, but they take nothing in and remember nothing."],"vidu":["Mum has told Tôm to put his shoes away so many times, but it is like water off a duck's head."]},
       words: w('Nước:water đổ:pour đầu:head vịt:duck'),
       den: 'Đổ nước lên đầu con vịt, nước trôi tuột đi hết vì lông vịt không thấm nước.',
       nghia: 'Khuyên bảo, dạy dỗ mãi mà người nghe không tiếp thu, không nhớ gì.',
@@ -66,6 +70,7 @@ window.KHO = (function () {
       tags: ['khong-nghe'], blank: { at: [0, 3], opts: ['gà', 'cá'] }, halves: ['Nước đổ', 'đầu vịt'] },
 
     { id: 'tn04', type: 'thanh-ngu', text: 'Đầu voi đuôi chuột',
+      cauEn: {"den":["An animal with a head as big as an elephant's but a tail as tiny as a mouse's."],"nghia":["Something that starts big and eager, then gets smaller and smaller and is left unfinished."],"vidu":["Let's not make our class vegetable garden plan start big and fizzle out!"]},
       words: w('Đầu:head voi:elephant đuôi:tail chuột:mouse'),
       den: 'Một con vật có cái đầu to như đầu voi mà cái đuôi lại bé xíu như đuôi chuột.',
       nghia: 'Việc gì lúc đầu làm rất to, rất hăng hái, nhưng về sau nhỏ dần rồi bỏ dở.',
@@ -75,6 +80,7 @@ window.KHO = (function () {
       tags: ['bo-do'], blank: { at: [0, 3], opts: ['mèo', 'rắn'] }, halves: ['Đầu voi', 'đuôi chuột'] },
 
     { id: 'tn05', type: 'thanh-ngu', text: 'Mèo mù vớ cá rán',
+      cauEn: {"den":["A blind cat cannot see anything, yet it happens to find a plate of tasty fried fish."],"nghia":["Getting lucky by chance, not through skill or effort."],"vidu":["She picked at random and won a prize: pure luck, like the blind cat finding fried fish."]},
       words: w('Mèo:cat mù:blind vớ:grab cá:fish rán:fried'),
       den: 'Con mèo bị mù, không nhìn thấy gì, vậy mà tình cờ vớ được đĩa cá rán thơm ngon.',
       nghia: 'Gặp may một cách tình cờ, không nhờ tài giỏi hay cố gắng của mình.',
@@ -84,6 +90,7 @@ window.KHO = (function () {
       tags: ['may-man'], blank: { at: [0, 4], opts: ['kho', 'nướng'] }, halves: ['Mèo mù', 'vớ cá rán'] },
 
     { id: 'tn06', type: 'thanh-ngu', text: 'Cưỡi ngựa xem hoa',
+      cauEn: {"den":["A rider gallops quickly past a flower garden, only glancing at it, without really looking at any flower."],"nghia":["Looking at or learning about something in a hurried, careless way."],"vidu":["Running round a museum in ten minutes is just looking at flowers from horseback."]},
       words: w('Cưỡi:ride ngựa:horse xem:look_at hoa:flowers'),
       den: 'Người cưỡi ngựa phi thật nhanh qua vườn hoa, chỉ kịp nhìn lướt qua, chẳng ngắm kỹ được bông hoa nào.',
       nghia: 'Xem xét, tìm hiểu một cách vội vàng, qua loa, không kỹ.',
@@ -93,6 +100,7 @@ window.KHO = (function () {
       tags: ['qua-loa'], blank: { at: [0, 1], opts: ['trâu', 'voi'] }, halves: ['Cưỡi ngựa', 'xem hoa'] },
 
     { id: 'tn07', type: 'thanh-ngu', text: 'Như cá gặp nước',
+      cauEn: {"den":["A fish put back into water swims around happily and full of life."],"nghia":["Being in the place you love, doing what you are good at, so you are very happy and do very well."],"vidu":["Getting into the school football team, Minh is as happy as a fish back in water."]},
       words: w('Như:like cá:fish gặp:meets nước:water'),
       den: 'Con cá được thả vào nước thì bơi lội tung tăng, vui vẻ, khoẻ khoắn.',
       nghia: 'Được ở đúng nơi mình thích, làm đúng việc mình giỏi nên rất vui và làm rất tốt.',
@@ -102,6 +110,7 @@ window.KHO = (function () {
       tags: ['dung-cho'], blank: { at: [0, 3], opts: ['đất', 'lửa'] }, halves: ['Như cá', 'gặp nước'] },
 
     { id: 'tn08', type: 'thanh-ngu', text: 'Chậm như rùa',
+      cauEn: {"den":["A tortoise crawls very slowly, one step at a time."],"nghia":["Very slow."],"vidu":["This morning I brushed my teeth as slowly as a tortoise and was nearly late for school."]},
       words: w('Chậm:slow như:like rùa:turtle'),
       den: 'Con rùa bò rất chậm, từng bước, từng bước một.',
       nghia: 'Rất chậm chạp.',
@@ -111,6 +120,7 @@ window.KHO = (function () {
       tags: ['cham'], blank: { at: [0, 2], opts: ['sóc', 'thỏ'] } },
 
     { id: 'tn09', type: 'thanh-ngu', text: 'Nhanh như sóc',
+      cauEn: {"den":["A squirrel runs and jumps along the branches so fast that it is gone in a flash."],"nghia":["Very quick and lively."],"vidu":["When Mum called us for dinner, I ran down as fast as a squirrel."]},
       words: w('Nhanh:fast như:like sóc:squirrel'),
       den: 'Con sóc chạy nhảy trên cành cây rất nhanh, thoắt cái đã biến mất.',
       nghia: 'Rất nhanh nhẹn, hoạt bát.',
@@ -120,6 +130,7 @@ window.KHO = (function () {
       tags: ['nhanh'], blank: { at: [0, 2], opts: ['rùa', 'ốc'] } },
 
     { id: 'tn10', type: 'thanh-ngu', text: 'Khỏe như voi',
+      cauEn: {"den":["An elephant is huge and can pull even very heavy logs."],"nghia":["Very strong."],"vidu":["My dad is as strong as an elephant; he can carry my brother and me at the same time."]},
       words: w('Khỏe:strong như:like voi:elephant'),
       den: 'Con voi to lớn, có thể kéo cả những khúc gỗ rất nặng.',
       nghia: 'Rất khoẻ, rất có sức.',
@@ -129,6 +140,7 @@ window.KHO = (function () {
       tags: ['khoe'], blank: { at: [0, 2], opts: ['kiến', 'mèo'] } },
 
     { id: 'tn11', type: 'thanh-ngu', text: 'Vui như Tết',
+      cauEn: {"den":["At Tết, every home hangs lanterns and wraps bánh chưng, and everyone is happy and busy."],"nghia":["Very joyful, lively and full of people."],"vidu":["On our school's festival day, the schoolyard is as joyful as Tết."]},
       words: w('Vui:happy như:like Tết:Lunar_New_Year'),
       den: 'Ngày Tết, nhà nhà treo đèn, gói bánh chưng, ai cũng vui vẻ, rộn ràng.',
       nghia: 'Rất vui, rất đông vui, nhộn nhịp.',
@@ -138,6 +150,7 @@ window.KHO = (function () {
       tags: ['vui'], blank: { at: [0, 2], opts: ['Rằm', 'Lễ'] } },
 
     { id: 'tn12', type: 'thanh-ngu', text: 'Nước đến chân mới nhảy', sort: false,
+      cauEn: {"den":["The flood water rises right up to your feet before you hurry to jump to higher ground."],"nghia":["Leaving things to the last minute instead of preparing ahead."],"vidu":["Start revising today; don't wait until the water reaches your feet to jump."]},
       words: w('Nước:water đến:reaches chân:feet mới:only_then nhảy:jump'),
       den: 'Nước lũ dâng lên, đến tận chân rồi mới vội vàng nhảy lên chỗ cao.',
       nghia: 'Để đến sát lúc rồi mới lo làm, không chuẩn bị trước.',
@@ -147,6 +160,7 @@ window.KHO = (function () {
       tags: ['muon'], blank: { at: [0, 2], opts: ['đầu', 'tay'] }, halves: ['Nước đến chân', 'mới nhảy'] },
 
     { id: 'tn13', type: 'thanh-ngu', text: 'Thùng rỗng kêu to', sort: false,
+      cauEn: {"den":["Tap an empty barrel and it makes a loud sound; tap a full one and the sound is quiet."],"nghia":["People who know little or do little often talk loudly and boast a lot."],"vidu":["Boasting a lot but doing very little is just like an empty barrel making a loud noise."]},
       words: w('Thùng:barrel rỗng:empty kêu:sounds to:loud'),
       den: 'Gõ vào cái thùng rỗng thì tiếng kêu rất to, còn thùng đầy thì kêu nhỏ.',
       nghia: 'Người hiểu biết ít, làm được ít lại hay nói to, khoe khoang nhiều.',
@@ -156,6 +170,7 @@ window.KHO = (function () {
       tags: ['hieu-it'], blank: { at: [0, 1], opts: ['đầy', 'mới'] }, halves: ['Thùng rỗng', 'kêu to'] },
 
     { id: 'tn14', type: 'thanh-ngu', text: 'Như chó với mèo',
+      cauEn: {"den":["Whenever a dog and a cat meet, they growl and chase each other and never give way."],"nghia":["Always quarrelling, not getting along with each other."],"vidu":["You two, stop fighting like cats and dogs and be kind to each other."]},
       words: w('Như:like chó:dog với:and mèo:cat'),
       den: 'Chó và mèo hễ gặp nhau là gầm gừ, đuổi nhau, chẳng chịu nhường nhau.',
       nghia: 'Hay cãi nhau, không hoà thuận với nhau.',
@@ -165,6 +180,7 @@ window.KHO = (function () {
       tags: ['cai-nhau'], blank: { at: [0, 3], opts: ['gà', 'cá'] }, halves: ['Như chó', 'với mèo'] },
 
     { id: 'tn15', type: 'thanh-ngu', text: 'Ba chân bốn cẳng',
+      cauEn: {"den":["Running so fast it looks as if you have three legs and four feet."],"nghia":["Running very fast, in a great hurry."],"vidu":["When the rain poured down, we all ran home as fast as our legs could carry us."]},
       words: w('Ba:three chân:legs bốn:four cẳng:legs'),
       den: 'Chạy nhanh đến mức tưởng như có tới ba chân, bốn cẳng.',
       nghia: 'Chạy rất nhanh, rất vội vàng.',
@@ -174,6 +190,7 @@ window.KHO = (function () {
       tags: ['nhanh'], blank: { at: [0, 2], opts: ['hai', 'năm'] }, halves: ['Ba chân', 'bốn cẳng'] },
 
     { id: 'tn16', type: 'thanh-ngu', text: 'Mắt nhắm mắt mở',
+      cauEn: {"den":["One eye still closed and one eye open, because you have just woken up."],"nghia":["Still sleepy, not fully awake; usually said of just getting up, very early."],"vidu":["Early in the morning, I go to brush my teeth half asleep."]},
       words: w('Mắt:eye nhắm:closed mắt:eye mở:open'),
       den: 'Một mắt còn nhắm, một mắt đã mở, vì vừa mới ngủ dậy.',
       nghia: 'Còn ngái ngủ, chưa tỉnh hẳn; thường nói lúc mới thức dậy, rất sớm.',
@@ -183,6 +200,7 @@ window.KHO = (function () {
       tags: ['ngu'], blank: { at: [0, 3], opts: ['to', 'xanh'] }, halves: ['Mắt nhắm', 'mắt mở'] },
 
     { id: 'tn17', type: 'thanh-ngu', text: 'Nói như vẹt',
+      cauEn: {"den":["A parrot copies people's words very well but does not understand what it is saying."],"nghia":["Repeating or reciting by heart without understanding the meaning."],"vidu":["Understand your lessons; don't just repeat them like a parrot."]},
       words: w('Nói:speak như:like vẹt:parrot'),
       den: 'Con vẹt nhại lại tiếng người rất giỏi, nhưng không hiểu mình đang nói gì.',
       nghia: 'Nói theo, đọc thuộc lòng mà không hiểu nghĩa.',
@@ -192,6 +210,7 @@ window.KHO = (function () {
       tags: ['hoc-vet'], blank: { at: [0, 2], opts: ['gà', 'chuột'] } },
 
     { id: 'tn18', type: 'thanh-ngu', text: 'Học một biết mười',
+      cauEn: {"den":["Learning one thing and understanding as many as ten."],"nghia":["Very clever: understands quickly and can work out many more things alone."],"vidu":["The teacher showed one way to solve it and Minh found several more: learn one, know ten."]},
       words: w('Học:learn một:one biết:know mười:ten'),
       den: 'Học được một điều mà hiểu ra được tới mười điều.',
       nghia: 'Rất thông minh, học đâu hiểu đấy và biết tự suy ra thêm nhiều điều khác.',
@@ -201,6 +220,7 @@ window.KHO = (function () {
       tags: ['thong-minh'], blank: { at: [0, 3], opts: ['hai', 'ba'] }, halves: ['Học một', 'biết mười'] },
 
     { id: 'tn19', type: 'thanh-ngu', text: 'Một nắng hai sương',
+      cauEn: {"den":["A farmer works in the field from early morning dew, through the hot midday sun, until the evening dew falls again."],"nghia":["Working very hard, in sun and dew all day long."],"vidu":["Grandma and Grandpa worked from dawn to dusk to grow rice, so we don't waste food."]},
       words: w('Một:one nắng:sunshine hai:two sương:dew'),
       den: 'Người nông dân làm ngoài đồng từ sáng sớm còn sương, qua trưa nắng gắt, đến tối sương lại xuống.',
       nghia: 'Làm lụng rất vất vả, chịu nắng chịu sương suốt ngày.',
@@ -210,6 +230,7 @@ window.KHO = (function () {
       tags: ['lao-dong'], blank: { at: [0, 3], opts: ['mưa', 'gió'] }, halves: ['Một nắng', 'hai sương'] },
 
     { id: 'tn20', type: 'thanh-ngu', text: 'Có một không hai',
+      cauEn: {"den":["There is only one, and no second one like it."],"nghia":["Very special and unique, found nowhere else."],"vidu":["Lan's picture made of dried leaves is one of a kind."]},
       words: w('Có:have một:one không:not hai:two'),
       den: 'Chỉ có một cái, không có cái thứ hai giống như vậy.',
       nghia: 'Rất đặc biệt, độc đáo, không nơi nào có.',
@@ -220,6 +241,7 @@ window.KHO = (function () {
 
     /* ───────────── TỤC NGỮ ───────────── */
     { id: 'tg01', type: 'tuc-ngu', text: 'Uống nước nhớ nguồn', sort: false,
+      cauEn: {"den":["When you drink a cool sip of water, remember the spring up in the mountains it flowed from."],"nghia":["When you enjoy something good, be grateful to those who made it: grandparents, parents, teachers, ancestors."],"vidu":["On the Hùng Kings' Day, my family burns incense to remember the Hùng Kings and show our gratitude to our roots."]},
       words: w('Uống:drink nước:water nhớ:remember nguồn:spring'),
       den: 'Khi uống ngụm nước mát, hãy nhớ đến nguồn nước trên núi đã chảy về.',
       nghia: 'Khi được hưởng điều tốt đẹp, phải nhớ ơn những người đã làm ra nó: ông bà, cha mẹ, thầy cô, tổ tiên.',
@@ -229,6 +251,7 @@ window.KHO = (function () {
       tags: ['biet-on'], blank: { at: [0, 3], opts: ['biển', 'mưa'] }, halves: ['Uống nước', 'nhớ nguồn'] },
 
     { id: 'tg02', type: 'tuc-ngu', text: 'Ăn quả nhớ kẻ trồng cây',
+      cauEn: {"den":["When you eat sweet fruit, remember the person who planted and looked after the tree."],"nghia":["When you enjoy the results, be grateful to the people who made them."],"vidu":["Eating fruit, remember who planted the tree: I am always grateful to the teachers who taught me."]},
       words: w('Ăn:eat quả:fruit nhớ:remember kẻ:the_one trồng:plants cây:tree'),
       den: 'Khi ăn quả ngọt, hãy nhớ đến người đã trồng và chăm sóc cái cây.',
       nghia: 'Được hưởng thành quả thì phải biết ơn người đã làm ra nó.',
@@ -238,6 +261,7 @@ window.KHO = (function () {
       tags: ['biet-on'], blank: { at: [0, 4], opts: ['hái', 'bán'] }, halves: ['Ăn quả', 'nhớ kẻ trồng cây'] },
 
     { id: 'tg03', type: 'tuc-ngu', text: 'Có công mài sắt, có ngày nên kim',
+      cauEn: {"den":["If you keep grinding a big iron bar again and again, one day it will become a tiny needle."],"nghia":["If you work hard and keep at something for a long time, you will surely succeed."],"vidu":["I practise writing every day: keep grinding the iron and one day it becomes a needle!"]},
       words: w('Có:have công:effort mài:grind sắt:iron có:have ngày:day nên:becomes kim:needle'),
       den: 'Một thanh sắt to, nếu chịu khó mài mãi, mài mãi, thì sẽ có ngày thành chiếc kim nhỏ xíu.',
       nghia: 'Kiên trì, chăm chỉ làm một việc thật lâu thì nhất định sẽ thành công.',
@@ -247,6 +271,7 @@ window.KHO = (function () {
       tags: ['kien-tri'], blank: { at: [0, 7], opts: ['dao', 'búa'] }, halves: ['Có công mài sắt,', 'có ngày nên kim'] },
 
     { id: 'tg04', type: 'tuc-ngu', text: 'Kiến tha lâu cũng đầy tổ',
+      cauEn: {"den":["Each time, an ant can carry only one small grain.","But it keeps carrying and carrying, and the ant nest becomes full."],"nghia":["Add a little each day, and over time you will have a lot."],"vidu":["Every day I put one coin in my piggy bank: little by little the ant fills its nest."]},
       words: w('Kiến:ant tha:carries lâu:long cũng:also đầy:full tổ:nest'),
       den: 'Mỗi lần, chú kiến chỉ tha được một hạt nhỏ. Nhưng tha mãi, tha mãi, tổ kiến cũng đầy ắp.',
       nghia: 'Mỗi ngày góp một chút, lâu dần sẽ được rất nhiều.',
@@ -256,6 +281,7 @@ window.KHO = (function () {
       tags: ['kien-tri'], blank: { at: [0, 5], opts: ['bát', 'túi'] }, halves: ['Kiến tha lâu', 'cũng đầy tổ'] },
 
     { id: 'tg05', type: 'tuc-ngu', text: 'Nước chảy đá mòn', sort: false,
+      cauEn: {"den":["Small drops of water keep falling on a hard stone, and over time the stone wears away into a hollow."],"nghia":["With patience and persistence, you can do even the hardest things."],"vidu":["Five new words a day: dripping water wears away stone, and I will speak Vietnamese well."]},
       words: w('Nước:water chảy:flows đá:stone mòn:wears_away'),
       den: 'Từng giọt nước nhỏ chảy mãi lên hòn đá cứng, lâu ngày đá cũng bị mòn thành vết lõm.',
       nghia: 'Kiên trì, bền bỉ thì việc khó đến đâu cũng làm được.',
@@ -265,6 +291,7 @@ window.KHO = (function () {
       tags: ['kien-tri'], blank: { at: [0, 2], opts: ['cây', 'cát'] }, halves: ['Nước chảy', 'đá mòn'] },
 
     { id: 'tg06', type: 'tuc-ngu', text: 'Lá lành đùm lá rách', sort: false,
+      cauEn: {"den":["When wrapping cakes, people put a whole leaf around the outside of a torn leaf."],"nghia":["Those who are better off help and protect those who have a harder life."],"vidu":["My class collected warm clothes for children in the mountains: the whole leaf wraps the torn leaf."]},
       words: w('Lá:leaf lành:whole đùm:wraps lá:leaf rách:torn'),
       den: 'Khi gói bánh, người ta lấy chiếc lá lành bọc ra ngoài chiếc lá bị rách.',
       nghia: 'Người có điều kiện hơn thì giúp đỡ, đùm bọc người khó khăn hơn.',
@@ -274,6 +301,7 @@ window.KHO = (function () {
       tags: ['doan-ket'], blank: { at: [0, 4], opts: ['xanh', 'vàng'] }, halves: ['Lá lành', 'đùm lá rách'] },
 
     { id: 'tg07', type: 'tuc-ngu', text: 'Tre già măng mọc', sort: false,
+      cauEn: {"den":["As old bamboo grows old, young shoots come up and grow into new bamboo.","So the bamboo hedge stays green for ever."],"nghia":["When the older generation grows old, the younger generation takes over and carries on."],"vidu":["Old bamboo, new shoots: children will carry on the work of their grandparents and parents."]},
       words: w('Tre:bamboo già:old măng:shoot mọc:grows'),
       den: 'Cây tre già đi thì những mầm măng non lại mọc lên, lớn thành tre mới. Luỹ tre cứ thế xanh mãi.',
       nghia: 'Lớp người trước già đi thì có lớp người sau thay thế, tiếp nối.',
@@ -283,6 +311,7 @@ window.KHO = (function () {
       tags: ['tiep-noi'], blank: { at: [0, 2], opts: ['lá', 'hoa'] }, halves: ['Tre già', 'măng mọc'] },
 
     { id: 'tg08', type: 'tuc-ngu', text: 'Có chí thì nên',
+      cauEn: {"den":["If you have will and determination, you will get things done."],"nghia":["Anyone who is determined and does not give up will succeed."],"vidu":["This maths problem is very hard, but where there's a will there's a way, so I'll try once more."]},
       words: w('Có:have chí:willpower thì:then nên:succeed'),
       den: 'Có ý chí, có quyết tâm thì sẽ làm nên việc.',
       nghia: 'Ai có quyết tâm, không bỏ cuộc thì sẽ thành công.',
@@ -292,6 +321,7 @@ window.KHO = (function () {
       tags: ['kien-tri'], blank: { at: [0, 1], opts: ['quà', 'kẹo'] }, halves: ['Có chí', 'thì nên'] },
 
     { id: 'tg09', type: 'tuc-ngu', text: 'Đi một ngày đàng, học một sàng khôn',
+      cauEn: {"den":["Travel a long road for one day and you learn a whole basketful of good things."],"nghia":["Going to many places and meeting many people, you learn many new things."],"vidu":["This summer in Vietnam I learnt so much: travel one day, learn a basketful of wisdom."]},
       words: w('Đi:go một:one ngày:day đàng:road học:learn một:one sàng:sieve khôn:wisdom'),
       den: 'Đi đường xa một ngày, mình học thêm được cả một cái sàng đầy điều hay.',
       nghia: 'Đi nhiều nơi, gặp nhiều người thì học được nhiều điều mới.',
@@ -303,6 +333,7 @@ window.KHO = (function () {
       tags: ['hoc', 'di-xa'], blank: { at: [0, 6], opts: ['túi', 'hộp'] }, halves: ['Đi một ngày đàng,', 'học một sàng khôn'] },
 
     { id: 'tg10', type: 'tuc-ngu', text: 'Không thầy đố mày làm nên',
+      cauEn: {"den":["Without a teacher, it is hard to achieve anything."],"nghia":["Teachers do a very great deal for us.","We must respect them and be grateful to them."],"vidu":["Without a teacher you can't succeed, so on 20 November I made a card for my teacher."]},
       words: w('Không:without thầy:teacher đố:I_dare mày:you làm:make nên:success'),
       den: 'Không có thầy dạy thì khó mà làm nên việc gì.',
       nghia: 'Thầy cô có công lao rất lớn. Mình phải biết kính trọng, biết ơn thầy cô.',
@@ -314,6 +345,7 @@ window.KHO = (function () {
       tags: ['thay', 'biet-on'], blank: { at: [0, 1], opts: ['tiền', 'nhà'] }, halves: ['Không thầy', 'đố mày làm nên'] },
 
     { id: 'tg11', type: 'tuc-ngu', text: 'Tốt gỗ hơn tốt nước sơn',
+      cauEn: {"den":["Things made of good wood are worth more than things that only have shiny paint on the outside."],"nghia":["A good character and a kind heart inside are worth more than looks outside."],"vidu":["She doesn't wear fancy clothes but she is very kind: good wood is better than good paint."]},
       words: w('Tốt:good gỗ:wood hơn:better_than tốt:good nước:coat sơn:paint'),
       den: 'Đồ vật làm bằng gỗ tốt thì quý hơn đồ vật chỉ có lớp sơn bóng đẹp bên ngoài.',
       nghia: 'Tính nết tốt, tấm lòng tốt bên trong quý hơn vẻ đẹp bên ngoài.',
@@ -323,6 +355,7 @@ window.KHO = (function () {
       tags: ['ben-trong'], blank: { at: [0, 1], opts: ['sắt', 'giấy'] }, halves: ['Tốt gỗ', 'hơn tốt nước sơn'] },
 
     { id: 'tg12', type: 'tuc-ngu', text: 'Học ăn, học nói, học gói, học mở', xep: false,
+      cauEn: {"den":["Learn how to eat, how to speak, how to wrap things and how to open things carefully and politely."],"nghia":["Every small thing in life should be learnt with good manners and care."],"vidu":["Not talking loudly at meals and inviting grandparents to eat first: that is learning to eat, speak, wrap and open."]},
       words: w('Học:learn ăn:eat học:learn nói:speak học:learn gói:wrap học:learn mở:open'),
       den: 'Phải học cách ăn, cách nói, cách gói đồ, cách mở đồ sao cho khéo léo, lịch sự.',
       nghia: 'Việc nhỏ nào trong cuộc sống cũng cần học cho đúng phép lịch sự, khéo léo.',
@@ -332,6 +365,7 @@ window.KHO = (function () {
       tags: ['le-phep'], blank: { at: [0, 5], opts: ['chạy', 'ngủ'] }, halves: ['Học ăn, học nói,', 'học gói, học mở'] },
 
     { id: 'tg13', type: 'tuc-ngu', text: 'Lời chào cao hơn mâm cỗ',
+      cauEn: {"den":["A polite greeting is worth more than a whole tray of delicious food."],"nghia":["Being polite and greeting people is very precious, and everyone loves it."],"vidu":["I always greet grown-ups when I meet them, because a greeting is worth more than a feast."]},
       words: w('Lời:words chào:greeting cao:high hơn:more_than mâm:tray cỗ:feast'),
       den: 'Một lời chào hỏi lễ phép còn quý hơn cả một mâm cỗ đầy món ngon.',
       nghia: 'Lễ phép, biết chào hỏi mọi người là điều rất quý, ai cũng yêu mến.',
@@ -341,6 +375,7 @@ window.KHO = (function () {
       tags: ['le-phep', 'loi-noi'], blank: { at: [0, 1], opts: ['hát', 'kể'] }, halves: ['Lời chào', 'cao hơn mâm cỗ'] },
 
     { id: 'tg14', type: 'tuc-ngu', text: 'Gần mực thì đen, gần đèn thì sáng',
+      cauEn: {"den":["Stand near an ink pot and you easily get stained black; stand near a lamp and you get light."],"nghia":["Good friends teach you good things; bad friends can lead you into bad habits."],"vidu":["Mum tells me to choose my friends, because near ink you get black, near a lamp you get light."]},
       words: w('Gần:near mực:ink thì:then đen:black gần:near đèn:lamp thì:then sáng:bright'),
       den: 'Đứng gần lọ mực thì dễ bị dây đen, đứng gần ngọn đèn thì được sáng.',
       nghia: 'Chơi với bạn tốt thì học được điều tốt, chơi với bạn xấu thì dễ học theo điều xấu.',
@@ -350,6 +385,7 @@ window.KHO = (function () {
       tags: ['ban-be'], blank: { at: [0, 5], opts: ['cây', 'nhà'] }, halves: ['Gần mực thì đen,', 'gần đèn thì sáng'] },
 
     { id: 'tg15', type: 'tuc-ngu', text: 'Một con ngựa đau, cả tàu bỏ cỏ',
+      cauEn: {"den":["In a stable, when one horse is ill, the whole herd is sad and stops eating grass."],"nghia":["When one person has a sad time, the whole group worries and shares it."],"vidu":["Mai was ill and the whole class was sad: one horse is ill, the whole stable stops eating."]},
       words: w('Một:one con:(animal) ngựa:horse đau:sick cả:whole tàu:stable bỏ:skip cỏ:grass'),
       den: 'Trong chuồng (tàu) ngựa, khi một con ngựa bị ốm, cả đàn buồn rầu, không ăn cỏ.',
       nghia: 'Khi một người gặp chuyện buồn, cả tập thể cùng lo lắng, chia sẻ.',
@@ -361,6 +397,7 @@ window.KHO = (function () {
       tags: ['doan-ket'], blank: { at: [0, 2], opts: ['mèo', 'gà'] }, halves: ['Một con ngựa đau,', 'cả tàu bỏ cỏ'] },
 
     { id: 'tg16', type: 'tuc-ngu', text: 'Thua keo này, bày keo khác',
+      cauEn: {"den":["Lose this round, set up another round and keep playing, without losing heart."],"nghia":["If you fail this time, try again next time and don't give up."],"vidu":["Our team lost the first match, but lose one round, set up another: we all practised harder."]},
       words: w('Thua:lose keo:round này:this bày:set_up keo:round khác:another'),
       den: 'Thua ván (keo) này thì bày ra ván khác chơi tiếp, không nản lòng.',
       nghia: 'Thất bại lần này thì cố gắng thử lại lần sau, không bỏ cuộc.',
@@ -372,6 +409,7 @@ window.KHO = (function () {
       tags: ['kien-tri'], blank: { at: [0, 5], opts: ['xưa', 'trước'] }, halves: ['Thua keo này,', 'bày keo khác'] },
 
     { id: 'tg17', type: 'tuc-ngu', text: 'Muốn biết phải hỏi, muốn giỏi phải học',
+      cauEn: {"den":["If you want to know something, ask; if you want to be good at something, study hard."],"nghia":["Don't be shy to ask when you don't know, and study hard to become good."],"vidu":["When I meet a hard word, I ask my teacher straight away: to know, ask; to be good, study."]},
       words: w('Muốn:want biết:know phải:must hỏi:ask muốn:want giỏi:good phải:must học:study'),
       den: 'Muốn biết điều gì thì phải hỏi, muốn giỏi thì phải chăm học.',
       nghia: 'Đừng ngại hỏi khi chưa biết, và phải chăm học thì mới giỏi.',
@@ -381,6 +419,7 @@ window.KHO = (function () {
       tags: ['hoc'], blank: { at: [0, 3], opts: ['chơi', 'ngủ'] }, halves: ['Muốn biết phải hỏi,', 'muốn giỏi phải học'] },
 
     { id: 'tg18', type: 'tuc-ngu', text: 'Chuồn chuồn bay thấp thì mưa, bay cao thì nắng, bay vừa thì râm', xep: false,
+      cauEn: {"den":["Our grandparents watched dragonflies to guess the weather: flying low means rain is coming, flying high means sunshine, flying in between means cool, cloudy weather."],"nghia":["This is how our grandparents read the weather long ago, before there were weather forecasts."],"vidu":["Seeing dragonflies flying close to the pond, Grandma told me to take my raincoat: \"Dragonflies flying low means rain!\""]},
       words: w('Chuồn:dragon- chuồn:-fly bay:fly thấp:low thì:then mưa:rain bay:fly cao:high thì:then nắng:sunny bay:fly vừa:medium thì:then râm:cloudy'),
       den: 'Ông bà ta nhìn chuồn chuồn để đoán thời tiết: bay thấp là sắp mưa, bay cao là trời nắng, bay vừa là trời râm mát.',
       nghia: 'Đây là kinh nghiệm xem thời tiết của ông bà ta ngày xưa, khi chưa có bản tin dự báo.',
@@ -392,6 +431,7 @@ window.KHO = (function () {
       tags: ['thoi-tiet'], blank: { at: [0, 5], opts: ['nắng', 'gió'] }, halves: ['Chuồn chuồn bay thấp thì mưa,', 'bay cao thì nắng, bay vừa thì râm'] },
 
     { id: 'tg19', type: 'tuc-ngu', text: 'Chó treo mèo đậy', sort: false,
+      cauEn: {"den":["Hang food up high so the dog can't reach it, and cover it so the cat can't steal it."],"nghia":["Advice for keeping food and things: store them carefully in the right way and they won't be lost or spoiled."],"vidu":["After the meal, Grandma told me to put the fish in the cupboard: \"Hang it from the dog, cover it from the cat!\""]},
       words: w('Chó:dog treo:hang mèo:cat đậy:cover'),
       den: 'Thức ăn phải treo lên cao để chó không với tới, phải đậy lại để mèo không ăn vụng.',
       nghia: 'Kinh nghiệm cất giữ thức ăn, đồ đạc: cẩn thận cất đúng cách thì không bị mất, bị hỏng.',
@@ -401,6 +441,7 @@ window.KHO = (function () {
       tags: ['cat-giu'], blank: { at: [0, 3], opts: ['chạy', 'ngủ'] }, halves: ['Chó treo', 'mèo đậy'] },
 
     { id: 'tg20', type: 'tuc-ngu', text: 'Một điều nhịn, chín điều lành',
+      cauEn: {"den":["Hold back once and you get nine times of peace."],"nghia":["If you give way, stay calm and don't argue, everything will go well."],"vidu":["I let my little sister have the chair: hold back once, nine things go well."]},
       words: w('Một:one điều:thing nhịn:hold_back chín:nine điều:things lành:good'),
       den: 'Nhịn đi một điều thì được chín điều yên lành.',
       nghia: 'Biết nhường nhịn, bình tĩnh, không cãi nhau thì mọi chuyện sẽ êm đẹp.',
@@ -411,6 +452,7 @@ window.KHO = (function () {
 
     /* ───────────── CA DAO ───────────── */
     { id: 'cd01', type: 'ca-dao',
+      cauEn: {"nghia":["A father's hard work for his children is as great as the towering Mount Tai.","A mother's love overflows like water flowing endlessly from a spring.","Children must love and respect their parents with all their heart; that is what a good, loving child does."],"vidu":["Whenever Mum is tired, I remember the line \"Công cha như núi Thái Sơn\" and help her with the housework."]},
       lines: ['Công cha như núi Thái Sơn', 'Nghĩa mẹ như nước trong nguồn chảy ra', 'Một lòng thờ mẹ kính cha', 'Cho tròn chữ hiếu mới là đạo con.'],
       nghia: 'Công lao của cha to lớn như ngọn núi Thái Sơn cao ngất. Tình thương của mẹ dạt dào như dòng nước chảy mãi từ nguồn. Con phải hết lòng kính yêu cha mẹ, như vậy mới là người con hiếu thảo.',
       hard: [['Thái Sơn', 'tên một ngọn núi rất cao, dùng để nói điều gì đó rất to lớn'], ['thờ', 'kính yêu, chăm sóc'], ['chữ hiếu', 'lòng kính yêu, biết ơn cha mẹ'], ['đạo con', 'bổn phận của người con']],
@@ -421,6 +463,7 @@ window.KHO = (function () {
       tags: ['cha-me', 'biet-on'], blank: { at: [1, 5], opts: ['sông', 'biển'] }, rhyme: { hide: [2, 5], with: [1, 7], opts: ['ông', 'thầy'] } },
 
     { id: 'cd02', type: 'ca-dao',
+      cauEn: {"nghia":["The gourd plant and the squash plant are different, but they climb the same trellis.","People may be different, but living in the same country, they should love and help each other."],"vidu":["My class has friends from many places.","Our teacher taught us \"Bầu ơi thương lấy bí cùng\" so we would care for each other."]},
       lines: ['Bầu ơi thương lấy bí cùng', 'Tuy rằng khác giống nhưng chung một giàn.'],
       nghia: 'Cây bầu và cây bí là hai loại cây khác nhau nhưng cùng leo chung một giàn. Mọi người dù khác nhau, nhưng cùng sống chung một đất nước, thì phải thương yêu, giúp đỡ nhau.',
       hard: [['giàn', 'khung bằng tre, gỗ để cây leo lên'], ['khác giống', 'khác loại cây']],
@@ -431,6 +474,7 @@ window.KHO = (function () {
       tags: ['doan-ket'], blank: { at: [0, 4], opts: ['cà', 'hoa'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['ở', 'trên'] } },
 
     { id: 'cd03', type: 'ca-dao',
+      cauEn: {"nghia":["A red cloth is placed over the mirror stand to keep the mirror free of dust.","In the same way, people of one country should love and protect each other."],"vidu":["When storms and floods hit our homeland, Vietnamese people everywhere remind each other: \"Nhiễu điều phủ lấy giá gương\"."]},
       lines: ['Nhiễu điều phủ lấy giá gương', 'Người trong một nước phải thương nhau cùng.'],
       nghia: 'Tấm vải đỏ (nhiễu điều) phủ lên giá gương để giữ cho gương không bị bụi bẩn. Người trong cùng một nước cũng phải thương yêu, che chở cho nhau như vậy.',
       hard: [['nhiễu điều', 'một loại vải lụa màu đỏ'], ['giá gương', 'cái khung đỡ chiếc gương soi'], ['phủ', 'che lên trên']],
@@ -441,6 +485,7 @@ window.KHO = (function () {
       tags: ['doan-ket', 'que-huong'], blank: { at: [1, 3], opts: ['nhà', 'lớp'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['giúp', 'gần'] } },
 
     { id: 'cd04', type: 'ca-dao',
+      cauEn: {"nghia":["One tree standing alone does not make a mountain forest.","Many trees standing together make a high mountain.","Unity creates great strength."],"vidu":["The whole class cleaned the schoolyard together: one tree can't make a hill, three trees together make a high mountain."]},
       lines: ['Một cây làm chẳng nên non', 'Ba cây chụm lại nên hòn núi cao.'],
       nghia: 'Một cái cây đứng riêng thì không thành núi rừng. Nhiều cây chụm lại với nhau thì thành hòn núi cao. Đoàn kết thì tạo nên sức mạnh lớn.',
       hard: [['non', 'núi'], ['chụm lại', 'dồn lại sát nhau'], ['hòn núi', 'ngọn núi']],
@@ -451,6 +496,7 @@ window.KHO = (function () {
       tags: ['doan-ket'], blank: { at: [1, 0], opts: ['Một', 'Hai'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['ngọn', 'đồi'] } },
 
     { id: 'cd05', type: 'ca-dao',
+      cauEn: {"nghia":["Words do not cost money.","So choose kind, gentle words when you speak, so that everyone who hears them is happy."],"vidu":["Before I speak to a friend, I remember to \"choose my words so we both feel happy\"."]},
       lines: ['Lời nói chẳng mất tiền mua', 'Lựa lời mà nói cho vừa lòng nhau.'],
       nghia: 'Lời nói không phải trả tiền mới có. Vì vậy mình hãy chọn những lời hay, lời dịu dàng mà nói, để ai nghe cũng vui lòng.',
       hard: [['lựa lời', 'chọn lời'], ['vừa lòng', 'vui lòng, dễ chịu']],
@@ -461,6 +507,7 @@ window.KHO = (function () {
       tags: ['loi-noi'], blank: { at: [0, 4], opts: ['quà', 'bánh'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['mình', 'thương'] } },
 
     { id: 'cd06', type: 'ca-dao',
+      cauEn: {"nghia":["Farmers plough the fields in the midday sun, and their sweat falls like rain.","Every soft, fragrant grain of rice in your bowl holds so much hard work by the people who grew it.","Value every grain of rice and don't waste food."],"vidu":["Dad reminds me to finish my rice, because \"one soft, fragrant grain holds a thousand hardships\"."]},
       lines: ['Cày đồng đang buổi ban trưa', 'Mồ hôi thánh thót như mưa ruộng cày', 'Ai ơi bưng bát cơm đầy', 'Dẻo thơm một hạt, đắng cay muôn phần.'],
       nghia: 'Người nông dân cày ruộng giữa trưa nắng, mồ hôi rơi xuống như mưa. Mỗi hạt cơm dẻo thơm trong bát là bao nhiêu vất vả của người làm ra. Hãy quý hạt gạo, đừng bỏ phí cơm.',
       hard: [['ban trưa', 'buổi trưa'], ['thánh thót', '(giọt) rơi đều, từng giọt'], ['bưng', 'cầm bằng hai tay'], ['muôn phần', 'rất nhiều phần']],
@@ -471,6 +518,7 @@ window.KHO = (function () {
       tags: ['lao-dong'], blank: { at: [3, 3], opts: ['bát', 'nồi'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['sương', 'hoa'] } },
 
     { id: 'cd07', type: 'ca-dao',
+      cauEn: {"nghia":["Brothers and sisters are as close as the hands and feet of one body.","In hard times and good times, they must love, protect and help each other."],"vidu":["My sister and I always help each other, because siblings are like hands and feet."]},
       lines: ['Anh em như thể chân tay', 'Rách lành đùm bọc, dở hay đỡ đần.'],
       nghia: 'Anh chị em trong nhà gắn bó với nhau như tay với chân trên một cơ thể. Dù lúc khó khăn hay lúc thuận lợi, anh chị em cũng phải thương yêu, che chở, giúp đỡ nhau.',
       hard: [['như thể', 'giống như'], ['rách lành', 'lúc khó khăn hay lúc đủ đầy'], ['đùm bọc', 'che chở'], ['dở hay', 'lúc gặp chuyện không may hay chuyện tốt'], ['đỡ đần', 'giúp đỡ']],
@@ -481,6 +529,7 @@ window.KHO = (function () {
       tags: ['anh-em'], blank: { at: [0, 4], opts: ['đầu', 'mắt'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['vui', 'buồn'] } },
 
     { id: 'cd08', type: 'ca-dao',
+      cauEn: {"nghia":["If you are clever, save it for answering people outside the family.","Brothers and sisters are like chicks of the same mother hen, so don't quarrel or fight."],"vidu":["Grandma often reminds my brother and me: \"Chicks of the same mother shouldn't peck each other.\""]},
       lines: ['Khôn ngoan đối đáp người ngoài', 'Gà cùng một mẹ chớ hoài đá nhau.'],
       nghia: 'Có khôn ngoan thì để dành mà đối đáp với người ngoài. Anh chị em trong nhà như những chú gà con cùng một mẹ, đừng cãi nhau, đánh nhau.',
       hard: [['đối đáp', 'nói qua nói lại, trả lời'], ['chớ', 'đừng'], ['hoài', 'mãi, hay'], ['đá nhau', '(gà) đánh nhau']],
@@ -491,6 +540,7 @@ window.KHO = (function () {
       tags: ['anh-em', 'cai-nhau'], blank: { at: [1, 0], opts: ['Mèo', 'Vịt'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['luôn', 'cứ'] } },
 
     { id: 'cd09', type: 'ca-dao',
+      cauEn: {"nghia":["Trees have roots and rivers have springs, and people have ancestors and grandparents.","We must remember our roots and be grateful to our ancestors."],"vidu":["Dad showed me our family tree and read the line \"Con người có tổ có tông\"."]},
       lines: ['Con người có tổ có tông', 'Như cây có cội, như sông có nguồn.'],
       nghia: 'Cây có gốc rễ, sông có nơi bắt nguồn, con người cũng có tổ tiên, ông bà. Mình phải nhớ cội nguồn, biết ơn tổ tiên.',
       hard: [['tổ, tông', 'tổ tiên, ông bà các đời trước'], ['cội', 'gốc cây']],
@@ -501,6 +551,7 @@ window.KHO = (function () {
       tags: ['biet-on', 'coi-nguon'], blank: { at: [1, 3], opts: ['lá', 'hoa'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['suối', 'biển'] } },
 
     { id: 'cd10', type: 'ca-dao',
+      cauEn: {"nghia":["Wherever they go and wherever they live, Vietnamese people remember the Hùng Kings' Day, the 10th day of the 3rd lunar month, to honour the Hùng Kings who founded the country."],"vidu":["Before the Hùng Kings' Day, our teacher taught the class the poem \"Dù ai đi ngược về xuôi\"."]},
       lines: ['Dù ai đi ngược về xuôi', 'Nhớ ngày giỗ Tổ mùng mười tháng ba.'],
       nghia: 'Dù đi đâu, ở đâu, người Việt cũng nhớ ngày giỗ Tổ Hùng Vương, mùng 10 tháng 3 âm lịch, để tưởng nhớ các Vua Hùng đã dựng nước.',
       hard: [['đi ngược về xuôi', 'đi khắp nơi, lên miền núi hay về miền xuôi'], ['giỗ Tổ', 'ngày tưởng nhớ các Vua Hùng'], ['mùng mười tháng ba', 'ngày 10 tháng 3 âm lịch']],
@@ -511,6 +562,7 @@ window.KHO = (function () {
       tags: ['coi-nguon', 'biet-on'], blank: { at: [1, 3], opts: ['Tết', 'Rằm'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['hai', 'năm'] } },
 
     { id: 'cd11', type: 'ca-dao',
+      cauEn: {"nghia":["The road into the land of Nghệ An and Hà Tĩnh winds round and round.","On both sides are green mountains and blue water, as beautiful as a painting."],"vidu":["Driving over the mountain pass, Mum recited the line \"Đường vô xứ Nghệ quanh quanh\"."]},
       lines: ['Đường vô xứ Nghệ quanh quanh', 'Non xanh nước biếc như tranh họa đồ.'],
       nghia: 'Con đường vào vùng đất Nghệ An, Hà Tĩnh uốn lượn quanh co. Hai bên là núi xanh, nước biếc, đẹp như một bức tranh.',
       hard: [['vô', 'vào (cách nói miền Trung, miền Nam)'], ['xứ Nghệ', 'vùng đất Nghệ An và Hà Tĩnh'], ['non xanh nước biếc', 'núi xanh, nước trong xanh'], ['họa đồ', 'bức tranh vẽ']],
@@ -521,6 +573,7 @@ window.KHO = (function () {
       tags: ['que-huong'], blank: { at: [0, 3], opts: ['Huế', 'Lạng'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['hình', 'phim'] } },
 
     { id: 'cd12', type: 'ca-dao',
+      cauEn: {"nghia":["This poem invites everyone to visit Sword Lake (Hoàn Kiếm Lake) in Hà Nội to see the red Thê Húc Bridge, Ngọc Sơn Temple, the Ink-Slab Tower and the Pen Tower.","The question at the end reminds us of our ancestors' work in building the country."],"vidu":["In Hà Nội, Dad took me to exactly the places in the poem \"Rủ nhau xem cảnh Kiếm Hồ\"."]},
       lines: ['Rủ nhau xem cảnh Kiếm Hồ', 'Xem cầu Thê Húc, xem chùa Ngọc Sơn', 'Đài Nghiên, Tháp Bút chưa mòn', 'Hỏi ai gây dựng nên non nước này?'],
       nghia: 'Bài ca dao rủ mọi người đến thăm Hồ Gươm (Hồ Hoàn Kiếm) ở Hà Nội, ngắm cầu Thê Húc màu đỏ, đền Ngọc Sơn, Đài Nghiên, Tháp Bút. Câu hỏi cuối nhắc chúng ta nhớ công lao ông cha đã xây dựng đất nước.',
       hard: [['Kiếm Hồ', 'Hồ Hoàn Kiếm (Hồ Gươm) ở Hà Nội'], ['Thê Húc', 'cây cầu gỗ sơn đỏ dẫn vào đền Ngọc Sơn'], ['chùa Ngọc Sơn', 'đền Ngọc Sơn trên hồ, ca dao gọi là chùa'], ['Đài Nghiên, Tháp Bút', 'cổng hình nghiên mực và tháp hình cây bút'], ['gây dựng', 'xây dựng nên']],
@@ -531,6 +584,7 @@ window.KHO = (function () {
       tags: ['que-huong'], blank: { at: [0, 4], opts: ['Tây', 'Trúc'] } },
 
     { id: 'cd13', type: 'ca-dao',
+      cauEn: {"nghia":["This poem introduces the famous sights of Lạng Sơn: Đồng Đăng town, Kỳ Lừa market street, the Tô Thị rock and Tam Thanh Pagoda."],"vidu":["On the way up to Lạng Sơn, the whole family recited \"Đồng Đăng có phố Kỳ Lừa\" together."]},
       lines: ['Đồng Đăng có phố Kỳ Lừa', 'Có nàng Tô Thị, có chùa Tam Thanh.'],
       nghia: 'Bài ca dao giới thiệu những cảnh đẹp nổi tiếng của xứ Lạng (Lạng Sơn): thị trấn Đồng Đăng, phố chợ Kỳ Lừa, núi đá nàng Tô Thị và chùa Tam Thanh.',
       hard: [['Đồng Đăng', 'thị trấn ở Lạng Sơn, gần biên giới phía Bắc'], ['Kỳ Lừa', 'tên một phố chợ nổi tiếng'], ['nàng Tô Thị', 'tảng đá trên núi có hình người mẹ bế con'], ['Tam Thanh', 'tên ngôi chùa nằm trong hang núi']],
@@ -541,6 +595,7 @@ window.KHO = (function () {
       tags: ['que-huong'], blank: { at: [1, 7], opts: ['Sơn', 'Hoa'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['đền', 'nhà'] } },
 
     { id: 'cd14', type: 'ca-dao',
+      cauEn: {"nghia":["The farmer talks to the buffalo like a close friend and invites it to go and plough the field together.","Ploughing and planting is the farmer's work; people and buffaloes work side by side and nobody minds the hard work."],"vidu":["Trâu Con loves \"Trâu ơi ta bảo trâu này\" best of all, because it is a song about the buffalo family!"]},
       lines: ['Trâu ơi ta bảo trâu này', 'Trâu ra ngoài ruộng trâu cày với ta', 'Cấy cày vốn nghiệp nông gia', 'Ta đây trâu đấy ai mà quản công.'],
       nghia: 'Người nông dân trò chuyện với con trâu như với một người bạn thân, rủ trâu cùng ra đồng cày ruộng. Cày cấy là nghề của nhà nông, người và trâu cùng làm, không ai ngại vất vả.',
       hard: [['bảo', 'nói, dặn'], ['nghiệp nông gia', 'nghề làm ruộng của nhà nông'], ['quản công', 'ngại vất vả, tính toán công sức']],
@@ -551,6 +606,7 @@ window.KHO = (function () {
       tags: ['lao-dong'], blank: { at: [1, 3], opts: ['phố', 'chợ'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['đi', 'chơi'] } },
 
     { id: 'cd15', type: 'ca-dao',
+      cauEn: {"nghia":["In the pond, no flower is as beautiful as the lotus: green leaves, white petals, yellow stamens.","The lotus grows out of mud yet stays fragrant and never smells of mud.","A good person keeps a pure heart even in a bad place."],"vidu":["The lotus is Vietnam's national flower, and many people know \"Trong đầm gì đẹp bằng sen\" by heart."]},
       lines: ['Trong đầm gì đẹp bằng sen', 'Lá xanh bông trắng lại chen nhị vàng', 'Nhị vàng bông trắng lá xanh', 'Gần bùn mà chẳng hôi tanh mùi bùn.'],
       nghia: 'Trong đầm, không hoa nào đẹp bằng hoa sen: lá xanh, cánh trắng, nhị vàng. Hoa sen mọc lên từ bùn mà vẫn thơm, không hôi mùi bùn. Người tốt dù sống ở nơi không tốt vẫn giữ được tấm lòng trong sạch.',
       hard: [['đầm', 'vùng nước rộng và nông'], ['chen', 'xen vào giữa'], ['nhị', 'những sợi nhỏ màu vàng giữa bông hoa'], ['hôi tanh', 'có mùi khó chịu']],
@@ -561,6 +617,7 @@ window.KHO = (function () {
       tags: ['ben-trong', 'ban-be'], blank: { at: [3, 0], opts: ['Xa', 'Trên'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['có', 'thêm'] } },
 
     { id: 'cd16', type: 'ca-dao',
+      cauEn: {"nghia":["This is a lullaby sung by mothers in the South of Vietnam.","The bamboo bridge is wobbly and bumpy and hard to cross, so the mother holds her child's hand to lead them across.","She hopes her child can go to school and learn, while she works hard to bring them up."],"vidu":["Grandma still sings the baby to sleep with \"Ví dầu cầu ván đóng đinh\"."]},
       lines: ['Ví dầu cầu ván đóng đinh', 'Cầu tre lắt lẻo gập ghềnh khó đi', 'Khó đi mẹ dắt con đi', 'Con đi trường học, mẹ đi trường đời.'],
       nghia: 'Đây là lời ru của các mẹ miền Nam. Cây cầu tre lắt lẻo, gập ghềnh rất khó đi, nên mẹ nắm tay dắt con qua. Mẹ mong con được đến trường học hành, còn mẹ thì làm lụng vất vả ngoài đời để nuôi con.',
       hard: [['ví dầu', 'ví như, giả sử (tiếng mở đầu câu hát ru miền Nam)'], ['cầu ván', 'cầu làm bằng tấm gỗ'], ['lắt lẻo', 'chông chênh, lung lay'], ['gập ghềnh', 'lồi lõm, không bằng phẳng'], ['trường đời', 'cuộc sống, công việc ngoài xã hội']],
@@ -571,6 +628,7 @@ window.KHO = (function () {
       tags: ['cha-me'], blank: { at: [1, 0], opts: ['Nhà', 'Rổ'] } },
 
     { id: 'cd17', type: 'ca-dao',
+      cauEn: {"nghia":["A funny poem: a cat climbs an areca palm looking for a mouse and pretends to ask after it.","The clever mouse is out, and even \"buying fish sauce and salt for the cat's father's memorial\" to tease the cat.","If the weak are clever, they need not fear the strong or bullies."],"vidu":["The whole class laughed at the line \"Mua mắm mua muối giỗ cha con mèo\"."]},
       lines: ['Con mèo mà trèo cây cau', 'Hỏi thăm chú chuột đi đâu vắng nhà', 'Chú chuột đi chợ đằng xa', 'Mua mắm mua muối giỗ cha con mèo.'],
       nghia: 'Bài ca dao vui: mèo trèo lên cây cau tìm chuột, giả vờ hỏi thăm. Chuột khôn ngoan đã đi vắng, lại còn "mua mắm muối giỗ cha con mèo" để trêu mèo. Kẻ yếu mà khôn ngoan thì không sợ kẻ mạnh hay bắt nạt.',
       hard: [['cây cau', 'cây thân thẳng, cao vút, quả nhỏ'], ['mắm', 'món ăn mặn làm từ cá, tôm'], ['giỗ', 'ngày tưởng nhớ người đã mất']],
@@ -581,6 +639,7 @@ window.KHO = (function () {
       tags: ['vui-nhon', 'khon-ngoan'], blank: { at: [0, 5], opts: ['dừa', 'tre'] }, rhyme: { hide: [2, 5], with: [1, 7], opts: ['kia', 'sau'] } },
 
     { id: 'cd18', type: 'ca-dao',
+      cauEn: {"nghia":["A wise bird sings clearly and calmly.","A wise person speaks softly and gently, and everyone finds it pleasant to listen."],"vidu":["When I am angry, I remember \"Người khôn nói tiếng dịu dàng dễ nghe\" and speak more slowly."]},
       lines: ['Chim khôn kêu tiếng rảnh rang', 'Người khôn nói tiếng dịu dàng dễ nghe.'],
       nghia: 'Con chim khôn hót tiếng trong trẻo, thong thả. Người khôn ngoan thì nói năng nhẹ nhàng, dịu dàng, ai nghe cũng thấy dễ chịu.',
       hard: [['rảnh rang', 'thong thả, trong trẻo'], ['dịu dàng', 'nhẹ nhàng, êm ái']],
@@ -591,6 +650,7 @@ window.KHO = (function () {
       tags: ['loi-noi'], blank: { at: [0, 0], opts: ['Gà', 'Mèo'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['nhẹ', 'êm'] } },
 
     { id: 'cd19', type: 'ca-dao',
+      cauEn: {"nghia":["To cross a river, you must build a bridge.","If you want your children to learn well, you must love and respect their teachers.","The poem reminds everyone to respect teachers."],"vidu":["On Vietnamese Teachers' Day, 20 November, our teacher told the class the poem \"Muốn sang thì bắc cầu kiều\"."]},
       lines: ['Muốn sang thì bắc cầu kiều', 'Muốn con hay chữ thì yêu lấy thầy.'],
       nghia: 'Muốn qua sông thì phải bắc cầu. Muốn con học giỏi thì phải yêu quý, kính trọng thầy cô. Bài ca dao nhắc mọi người tôn trọng thầy cô giáo.',
       hard: [['sang', 'qua (sông)'], ['bắc cầu', 'làm cầu'], ['cầu kiều', 'cây cầu (cách nói văn chương)'], ['hay chữ', 'học giỏi']],
@@ -601,6 +661,7 @@ window.KHO = (function () {
       tags: ['thay', 'biet-on'], blank: { at: [1, 3], opts: ['hát', 'chơi'] }, rhyme: { hide: [1, 5], with: [0, 5], opts: ['thương', 'nghe'] } },
 
     { id: 'cd20', type: 'ca-dao',
+      cauEn: {"nghia":["Whatever others say, however they pull or push you, stay firm in what is right, steady as a three-legged pot stand that never falls."],"vidu":["When a friend asked me to do something wrong, I remembered \"Lòng ta vẫn vững như kiềng ba chân\"."]},
       lines: ['Dù ai nói ngả nói nghiêng', 'Lòng ta vẫn vững như kiềng ba chân.'],
       nghia: 'Dù người khác nói thế này thế kia, lôi kéo, xúi giục, mình vẫn giữ vững điều đúng đắn, vững vàng như cái kiềng ba chân không bao giờ đổ.',
       hard: [['nói ngả nói nghiêng', 'nói lung tung, lôi kéo về nhiều phía'], ['kiềng ba chân', 'vòng sắt có ba chân để đặt nồi lên bếp, đứng rất vững']],
