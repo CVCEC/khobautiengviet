@@ -406,3 +406,54 @@ Nạp VieNeu 3.8.7: 11.3 giây; backend=onnx
 401/453 Ngọc Huyền 1.44s -18dB | quản công
 402/453 Ngọc Huyền 8.56s -18dB | Người nông dân trò chuyện với con trâu như với một người bạn thân, rủ trâu cùng ra đồng cà
 403/453 Ngọc Huyền 4.47s -18dB | Trâu Con thích nhất câu "Trâu ơi ta bảo trâu này", vì đó là bài ca về họ hàng nhà trâu!
+404/453 Ngọc Huyền 1.53s -18dB | Trong đầm gì đẹp bằng sen
+405/453 Ngọc Huyền 1.78s -18dB | Lá xanh bông trắng lại chen nhị vàng
+406/453 Ngọc Huyền 1.43s -18dB | Nhị vàng bông trắng lá xanh
+407/453 Ngọc Huyền 1.72s -18dB | Gần bùn mà chẳng hôi tanh mùi bùn.
+408/453 Ngọc Huyền 0.48s -18dB | đầm
+409/453 Ngọc Huyền 0.45s -18dB | chen
+410/453 Ngọc Huyền 0.39s -13dB | nhị
+411/453 Ngọc Huyền 0.57s -19dB | hôi tanh
+412/453 Ngọc Huyền 10.09s -18dB | Trong đầm, không hoa nào đẹp bằng hoa sen: lá xanh, cánh trắng, nhị vàng. Hoa sen mọc lên 
+413/453 Ngọc Huyền 4.48s -18dB | Hoa sen là quốc hoa của Việt Nam, và câu "Trong đầm gì đẹp bằng sen" được nhiều người thuộ
+414/453 Ngọc Huyền 1.37s -18dB | Ví dầu cầu ván đóng đinh
+415/453 Ngọc Huyền 1.80s -18dB | Cầu tre lắt lẻo gập ghềnh khó đi
+416/453 Ngọc Huyền 1.31s -18dB | Khó đi mẹ dắt con đi
+417/453 Ngọc Huyền 1.97s -18dB | Con đi trường học, mẹ đi trường đời.
+418/453 Ngọc Huyền 0.57s -19dB | ví dầu
+419/453 Ngọc Huyền 0.66s -19dB | cầu ván
+420/453 Ngọc Huyền 0.64s -19dB | lắt lẻo
+421/453 Ngọc Huyền 1.44s -18dB | gập ghềnh
+422/453 Ngọc Huyền 0.61s -19dB | trường đời
+423/453 Ngọc Huyền 10.71s -18dB | Đây là lời ru của các mẹ miền Nam. Cây cầu tre lắt lẻo, gập ghềnh rất khó đi, nên mẹ nắm t
+424/453 Ngọc Huyền 2.82s -18dB | Bà nội vẫn ru em bé bằng câu "Ví dầu cầu ván đóng đinh".
+425/453 Ngọc Huyền 1.37s -18dB | Con mèo mà trèo cây cau
+426/453 Ngọc Huyền 1.74s -18dB | Hỏi thăm chú chuột đi đâu vắng nhà
+427/453 Ngọc Huyền 1.44s -18dB | Chú chuột đi chợ đằng xa
+428/453 Ngọc Huyền 1.75s -18dB | Mua mắm mua muối giỗ cha con mèo.
+429/453 Ngọc Huyền 0.61s -19dB | cây cau
+430/453 Ngọc Huyền 0.49s -19dB | mắm
+431/453 Ngọc Huyền 0.47s -18dB | giỗ
+432/453 Ngọc Huyền 10.30s -18dB | Bài ca dao vui: mèo trèo lên cây cau tìm chuột, giả vờ hỏi thăm. Chuột khôn ngoan đã đi vắ
+433/453 Ngọc Huyền 2.82s -18dB | Cả lớp cười ồ khi nghe câu "Mua mắm mua muối giỗ cha con mèo".
+434/453 Ngọc Huyền 1.48s -18dB | Chim khôn kêu tiếng rảnh rang
+435/453 Ngọc Huyền 1.87s -18dB | Người khôn nói tiếng dịu dàng dễ nghe.
+436/453 Ngọc Huyền 0.67s -20dB | rảnh rang
+437/453 Ngọc Huyền 0.67s -19dB | dịu dàng
+438/453 Ngọc Huyền 6.14s -18dB | Con chim khôn hót tiếng trong trẻo, thong thả. Người khôn ngoan thì nói năng nhẹ nhàng, dị
+439/453 Ngọc Huyền 3.90s -18dB | Khi tức giận, em nhớ "Người khôn nói tiếng dịu dàng dễ nghe" để nói chậm lại.
+440/453 Ngọc Huyền 1.39s -18dB | Muốn sang thì bắc cầu kiều
+441/453 Ngọc Huyền 1.76s -18dB | Muốn con hay chữ thì yêu lấy thầy.
+442/453 Ngọc Huyền 0.49s -19dB | sang
+443/453 Ngọc Huyền 0.66s -19dB | bắc cầu
+444/453 Ngọc Huyền 0.63s -19dB | cầu kiều
+445/453 Ngọc Huyền 0.59s -19dB | hay chữ
+446/453 Ngọc Huyền 7.42s -18dB | Muốn qua sông thì phải bắc cầu. Muốn con học giỏi thì phải yêu quý, kính trọng thầy cô. Bà
+447/453 Ngọc Huyền 4.43s -18dB | Ngày Nhà giáo Việt Nam 20 tháng 11, cô kể cho lớp nghe câu "Muốn sang thì bắc cầu kiều".
+448/453 Ngọc Huyền 1.41s -18dB | Dù ai nói ngả nói nghiêng
+449/453 Ngọc Huyền 1.79s -18dB | Lòng ta vẫn vững như kiềng ba chân.
+450/453 Ngọc Huyền 0.99s -18dB | nói ngả nói nghiêng
+451/453 Ngọc Huyền 0.83s -18dB | kiềng ba chân
+452/453 Ngọc Huyền 6.94s -18dB | Dù người khác nói thế này thế kia, lôi kéo, xúi giục, mình vẫn giữ vững điều đúng đắn, vữn
+453/453 Ngọc Huyền 3.83s -18dB | Bạn rủ em làm điều sai, em nhớ câu "Lòng ta vẫn vững như kiềng ba chân".
+Lần này: Hải Đăng 0, Ngọc Huyền 453.
