@@ -1,59 +1,34 @@
-Kho báu lời ông bà: 566 câu · cần tạo 53 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
-Nạp VieNeu 3.8.7: 1.5 giây; backend=onnx
+Kho báu lời ông bà: 594 câu · cần tạo 28 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Nạp VieNeu 3.8.7: 1.6 giây; backend=onnx
   pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
   OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
   OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae
-1/53 Ngọc Huyền 1.54s -18dB | Chú ếch ngồi dưới đáy giếng sâu.
-2/53 Ngọc Huyền 4.74s -18dB | Ngước lên, ếch chỉ thấy một khoảng trời nhỏ bằng miệng giếng, nên tưởng bầu trời chỉ to có
-3/53 Ngọc Huyền 2.30s -18dB | Có người ngồi gảy đàn thật hay bên tai con trâu.
-4/53 Ngọc Huyền 2.14s -18dB | Nhưng trâu chẳng hiểu gì, cứ mải gặm cỏ.
-5/53 Ngọc Huyền 2.39s -18dB | Mỗi lần, chú kiến chỉ tha được một hạt nhỏ.
-6/53 Ngọc Huyền 2.59s -18dB | Nhưng tha mãi, tha mãi, tổ kiến cũng đầy ắp.
-7/53 Ngọc Huyền 3.56s -18dB | Cây tre già đi thì những mầm măng non lại mọc lên, lớn thành tre mới.
-8/53 Ngọc Huyền 1.41s -18dB | Luỹ tre cứ thế xanh mãi.
-9/53 Ngọc Huyền 1.60s -18dB | Thầy cô có công lao rất lớn.
-10/53 Ngọc Huyền 2.19s -18dB | Mình phải biết kính trọng, biết ơn thầy cô.
-11/53 Ngọc Huyền 2.97s -18dB | Công lao của cha to lớn như ngọn núi Thái Sơn cao ngất.
-12/53 Ngọc Huyền 2.77s -18dB | Tình thương của mẹ dạt dào như dòng nước chảy mãi từ nguồn.
-13/53 Ngọc Huyền 3.59s -18dB | Con phải hết lòng kính yêu cha mẹ, như vậy mới là người con hiếu thảo.
-14/53 Ngọc Huyền 3.64s -18dB | Cây bầu và cây bí là hai loại cây khác nhau nhưng cùng leo chung một giàn.
-15/53 Ngọc Huyền 4.49s -18dB | Mọi người dù khác nhau, nhưng cùng sống chung một đất nước, thì phải thương yêu, giúp đỡ n
-16/53 Ngọc Huyền 1.67s -18dB | Lớp em có bạn từ nhiều nơi đến.
-17/53 Ngọc Huyền 2.68s -18dB | Cô dạy câu "Bầu ơi thương lấy bí cùng" để các bạn thương nhau.
-18/53 Ngọc Huyền 3.87s -18dB | Tấm vải đỏ (nhiễu điều) phủ lên giá gương để giữ cho gương không bị bụi bẩn.
-19/53 Ngọc Huyền 3.22s -18dB | Người trong cùng một nước cũng phải thương yêu, che chở cho nhau như vậy.
-20/53 Ngọc Huyền 2.12s -18dB | Một cái cây đứng riêng thì không thành núi rừng.
-21/53 Ngọc Huyền 2.36s -18dB | Nhiều cây chụm lại với nhau thì thành hòn núi cao.
-22/53 Ngọc Huyền 1.80s -18dB | Đoàn kết thì tạo nên sức mạnh lớn.
-23/53 Ngọc Huyền 1.77s -18dB | Lời nói không phải trả tiền mới có.
-24/53 Ngọc Huyền 4.61s -18dB | Vì vậy mình hãy chọn những lời hay, lời dịu dàng mà nói, để ai nghe cũng vui lòng.
-25/53 Ngọc Huyền 3.22s -18dB | Người nông dân cày ruộng giữa trưa nắng, mồ hôi rơi xuống như mưa.
-26/53 Ngọc Huyền 3.34s -18dB | Mỗi hạt cơm dẻo thơm trong bát là bao nhiêu vất vả của người làm ra.
-27/53 Ngọc Huyền 2.03s -18dB | Hãy quý hạt gạo, đừng bỏ phí cơm.
-28/53 Ngọc Huyền 3.15s -18dB | Anh chị em trong nhà gắn bó với nhau như tay với chân trên một cơ thể.
-29/53 Ngọc Huyền 4.61s -18dB | Dù lúc khó khăn hay lúc thuận lợi, anh chị em cũng phải thương yêu, che chở, giúp đỡ nhau.
-30/53 Ngọc Huyền 2.39s -18dB | Có khôn ngoan thì để dành mà đối đáp với người ngoài.
-31/53 Ngọc Huyền 4.99s -18dB | Anh chị em trong nhà như những chú gà con cùng một mẹ, đừng cãi nhau, đánh nhau.
-32/53 Ngọc Huyền 4.08s -18dB | Cây có gốc rễ, sông có nơi bắt nguồn, con người cũng có tổ tiên, ông bà.
-33/53 Ngọc Huyền 2.25s -18dB | Mình phải nhớ cội nguồn, biết ơn tổ tiên.
-34/53 Ngọc Huyền 2.90s -18dB | Con đường vào vùng đất Nghệ An, Hà Tĩnh uốn lượn quanh co.
-35/53 Ngọc Huyền 2.91s -18dB | Hai bên là núi xanh, nước biếc, đẹp như một bức tranh.
-36/53 Ngọc Huyền 6.51s -18dB | Bài ca dao rủ mọi người đến thăm Hồ Gươm (Hồ Hoàn Kiếm) ở Hà Nội, ngắm cầu Thê Húc màu đỏ,
-37/53 Ngọc Huyền 3.40s -18dB | Câu hỏi cuối nhắc chúng ta nhớ công lao ông cha đã xây dựng đất nước.
-38/53 Ngọc Huyền 4.68s -18dB | Người nông dân trò chuyện với con trâu như với một người bạn thân, rủ trâu cùng ra đồng cà
-39/53 Ngọc Huyền 3.86s -18dB | Cày cấy là nghề của nhà nông, người và trâu cùng làm, không ai ngại vất vả.
-40/53 Ngọc Huyền 3.78s -18dB | Trong đầm, không hoa nào đẹp bằng hoa sen: lá xanh, cánh trắng, nhị vàng.
-41/53 Ngọc Huyền 2.94s -18dB | Hoa sen mọc lên từ bùn mà vẫn thơm, không hôi mùi bùn.
-42/53 Ngọc Huyền 3.21s -18dB | Người tốt dù sống ở nơi không tốt vẫn giữ được tấm lòng trong sạch.
-43/53 Ngọc Huyền 1.88s -18dB | Đây là lời ru của các mẹ miền Nam.
-44/53 Ngọc Huyền 4.19s -18dB | Cây cầu tre lắt lẻo, gập ghềnh rất khó đi, nên mẹ nắm tay dắt con qua.
-45/53 Ngọc Huyền 4.31s -18dB | Mẹ mong con được đến trường học hành, còn mẹ thì làm lụng vất vả ngoài đời để nuôi con.
-46/53 Ngọc Huyền 3.80s -18dB | Bài ca dao vui: mèo trèo lên cây cau tìm chuột, giả vờ hỏi thăm.
-47/53 Ngọc Huyền 3.93s -18dB | Chuột khôn ngoan đã đi vắng, lại còn "mua mắm muối giỗ cha con mèo" để trêu mèo.
-48/53 Ngọc Huyền 2.69s -18dB | Kẻ yếu mà khôn ngoan thì không sợ kẻ mạnh hay bắt nạt.
-49/53 Ngọc Huyền 2.53s -18dB | Con chim khôn hót tiếng trong trẻo, thong thả.
-50/53 Ngọc Huyền 4.03s -18dB | Người khôn ngoan thì nói năng nhẹ nhàng, dịu dàng, ai nghe cũng thấy dễ chịu.
-51/53 Ngọc Huyền 1.64s -18dB | Muốn qua sông thì phải bắc cầu.
-52/53 Ngọc Huyền 2.91s -18dB | Muốn con học giỏi thì phải yêu quý, kính trọng thầy cô.
-53/53 Ngọc Huyền 2.31s -18dB | Bài ca dao nhắc mọi người tôn trọng thầy cô giáo.
-Lần này: Hải Đăng 0, Ngọc Huyền 53.
+1/28 Ngọc Huyền 0.37s -14dB | Một
+2/28 Ngọc Huyền 0.43s -18dB | con
+3/28 Ngọc Huyền 0.42s -18dB | ngựa
+4/28 Ngọc Huyền 0.46s -18dB | đau
+5/28 Ngọc Huyền 0.39s -19dB | cả
+6/28 Ngọc Huyền 0.46s -19dB | tàu
+7/28 Ngọc Huyền 0.41s -18dB | bỏ
+8/28 Ngọc Huyền 0.46s -19dB | cỏ
+9/28 Ngọc Huyền 0.42s -18dB | Thua
+10/28 Ngọc Huyền 0.39s -14dB | keo
+11/28 Ngọc Huyền 0.47s -19dB | này
+12/28 Ngọc Huyền 0.44s -18dB | bày
+13/28 Ngọc Huyền 0.43s -18dB | keo
+14/28 Ngọc Huyền 0.40s -18dB | khác
+15/28 Ngọc Huyền 0.45s -18dB | Chuồn
+16/28 Ngọc Huyền 0.46s -18dB | chuồn
+17/28 Ngọc Huyền 0.43s -18dB | bay
+18/28 Ngọc Huyền 0.51s -19dB | thấp
+19/28 Ngọc Huyền 0.41s -18dB | thì
+20/28 Ngọc Huyền 0.44s -18dB | mưa
+21/28 Ngọc Huyền 0.45s -18dB | bay
+22/28 Ngọc Huyền 0.43s -19dB | cao
+23/28 Ngọc Huyền 0.39s -16dB | thì
+24/28 Ngọc Huyền 0.44s -18dB | nắng
+25/28 Ngọc Huyền 0.44s -18dB | bay
+26/28 Ngọc Huyền 0.44s -18dB | vừa
+27/28 Ngọc Huyền 0.41s -18dB | thì
+28/28 Ngọc Huyền 0.46s -18dB | râm
+Lần này: Hải Đăng 0, Ngọc Huyền 28.
