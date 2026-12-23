@@ -1,34 +1,81 @@
-Kho báu lời ông bà: 594 câu · cần tạo 28 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
-Nạp VieNeu 3.8.7: 1.6 giây; backend=onnx
+Kho báu lời ông bà: 669 câu · cần tạo 75 · bỏ qua (bo.txt) 0 · bỏ cách đọc [] 0 · tệp có sẵn chưa ghi sổ giữ nguyên 0
+Nạp VieNeu 3.8.7: 1.4 giây; backend=onnx
   pnnbao-ump/VieNeu-TTS-v3-Turbo: bản đang có trên Hugging Face b5daee790bf7f94da74232259b4d8388dd2b80a7 · ghim b5daee790bf7f94da74232259b4d8388dd2b80a7
   OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano: bản đang có trên Hugging Face 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68 · ghim 6aa02b01e445cc585582cf0ba480bc3ea6c8dd68
   OpenMOSS-Team/MOSS-Audio-Tokenizer-Nano-ONNX: bản đang có trên Hugging Face ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae · ghim ceff0d0749bfb3fa2d61149794ec6feef0d1e1ae
-1/28 Ngọc Huyền 0.37s -14dB | Một
-2/28 Ngọc Huyền 0.43s -18dB | con
-3/28 Ngọc Huyền 0.42s -18dB | ngựa
-4/28 Ngọc Huyền 0.46s -18dB | đau
-5/28 Ngọc Huyền 0.39s -19dB | cả
-6/28 Ngọc Huyền 0.46s -19dB | tàu
-7/28 Ngọc Huyền 0.41s -18dB | bỏ
-8/28 Ngọc Huyền 0.46s -19dB | cỏ
-9/28 Ngọc Huyền 0.42s -18dB | Thua
-10/28 Ngọc Huyền 0.39s -14dB | keo
-11/28 Ngọc Huyền 0.47s -19dB | này
-12/28 Ngọc Huyền 0.44s -18dB | bày
-13/28 Ngọc Huyền 0.43s -18dB | keo
-14/28 Ngọc Huyền 0.40s -18dB | khác
-15/28 Ngọc Huyền 0.45s -18dB | Chuồn
-16/28 Ngọc Huyền 0.46s -18dB | chuồn
-17/28 Ngọc Huyền 0.43s -18dB | bay
-18/28 Ngọc Huyền 0.51s -19dB | thấp
-19/28 Ngọc Huyền 0.41s -18dB | thì
-20/28 Ngọc Huyền 0.44s -18dB | mưa
-21/28 Ngọc Huyền 0.45s -18dB | bay
-22/28 Ngọc Huyền 0.43s -19dB | cao
-23/28 Ngọc Huyền 0.39s -16dB | thì
-24/28 Ngọc Huyền 0.44s -18dB | nắng
-25/28 Ngọc Huyền 0.44s -18dB | bay
-26/28 Ngọc Huyền 0.44s -18dB | vừa
-27/28 Ngọc Huyền 0.41s -18dB | thì
-28/28 Ngọc Huyền 0.46s -18dB | râm
-Lần này: Hải Đăng 0, Ngọc Huyền 28.
+1/75 Ngọc Huyền 1.27s -18dB | đường (cách nói xưa)
+2/75 Ngọc Huyền 2.83s -18dB | đồ đan bằng tre, hình tròn, mặt thưa, dùng để sàng gạo
+3/75 Ngọc Huyền 1.47s -19dB | thách (xem ai làm được)
+4/75 Ngọc Huyền 1.74s -18dB | cách gọi "bạn" rất thân mật thời xưa
+5/75 Ngọc Huyền 0.78s -19dB | chuồng nuôi ngựa
+6/75 Ngọc Huyền 2.08s -18dB | một ván, một trận (cách nói xưa)
+7/75 Ngọc Huyền 1.65s -18dB | trời có mây, không nắng gắt
+8/75 Ngọc Huyền 3.49s -18dB | tên một ngọn núi rất cao, dùng để nói điều gì đó rất to lớn
+9/75 Ngọc Huyền 1.35s -18dB | kính yêu, chăm sóc
+10/75 Ngọc Huyền 1.85s -18dB | lòng kính yêu, biết ơn cha mẹ
+11/75 Ngọc Huyền 1.21s -18dB | bổn phận của người con
+12/75 Ngọc Huyền 1.93s -18dB | khung bằng tre, gỗ để cây leo lên
+13/75 Ngọc Huyền 0.82s -19dB | khác loại cây
+14/75 Ngọc Huyền 1.31s -18dB | một loại vải lụa màu đỏ
+15/75 Ngọc Huyền 1.33s -18dB | cái khung đỡ chiếc gương soi
+16/75 Ngọc Huyền 0.84s -19dB | che lên trên
+17/75 Ngọc Huyền 0.48s -18dB | núi
+18/75 Ngọc Huyền 1.01s -18dB | dồn lại sát nhau
+19/75 Ngọc Huyền 0.67s -19dB | ngọn núi
+20/75 Ngọc Huyền 0.62s -19dB | chọn lời
+21/75 Ngọc Huyền 1.35s -18dB | vui lòng, dễ chịu
+22/75 Ngọc Huyền 0.65s -19dB | buổi trưa
+23/75 Ngọc Huyền 1.74s -18dB | (giọt) rơi đều, từng giọt
+24/75 Ngọc Huyền 0.95s -18dB | cầm bằng hai tay
+25/75 Ngọc Huyền 0.83s -19dB | rất nhiều phần
+26/75 Ngọc Huyền 0.68s -19dB | giống như
+27/75 Ngọc Huyền 1.48s -18dB | lúc khó khăn hay lúc đủ đầy
+28/75 Ngọc Huyền 0.60s -19dB | che chở
+29/75 Ngọc Huyền 1.71s -18dB | lúc gặp chuyện không may hay chuyện tốt
+30/75 Ngọc Huyền 0.62s -19dB | giúp đỡ
+31/75 Ngọc Huyền 1.63s -18dB | nói qua nói lại, trả lời
+32/75 Ngọc Huyền 0.45s -18dB | đừng
+33/75 Ngọc Huyền 1.40s -20dB | mãi, hay
+34/75 Ngọc Huyền 0.99s -18dB | (gà) đánh nhau
+35/75 Ngọc Huyền 1.74s -18dB | tổ tiên, ông bà các đời trước
+36/75 Ngọc Huyền 0.63s -19dB | gốc cây
+37/75 Ngọc Huyền 2.44s -18dB | đi khắp nơi, lên miền núi hay về miền xuôi
+38/75 Ngọc Huyền 1.40s -18dB | ngày tưởng nhớ các Vua Hùng
+39/75 Ngọc Huyền 1.17s -18dB | ngày 10 tháng 3 âm lịch
+40/75 Ngọc Huyền 1.99s -18dB | vào (cách nói miền Trung, miền Nam)
+41/75 Ngọc Huyền 1.46s -18dB | vùng đất Nghệ An và Hà Tĩnh
+42/75 Ngọc Huyền 1.55s -18dB | núi xanh, nước trong xanh
+43/75 Ngọc Huyền 0.87s -19dB | bức tranh vẽ
+44/75 Ngọc Huyền 2.08s -18dB | Hồ Hoàn Kiếm (Hồ Gươm) ở Hà Nội
+45/75 Ngọc Huyền 2.43s -18dB | cây cầu gỗ sơn đỏ dẫn vào đền Ngọc Sơn
+46/75 Ngọc Huyền 2.49s -18dB | đền Ngọc Sơn trên hồ, ca dao gọi là chùa
+47/75 Ngọc Huyền 1.85s -18dB | cổng hình nghiên mực và tháp hình cây bút
+48/75 Ngọc Huyền 0.79s -19dB | xây dựng nên
+49/75 Ngọc Huyền 2.34s -18dB | thị trấn ở Lạng Sơn, gần biên giới phía Bắc
+50/75 Ngọc Huyền 1.30s -18dB | tên một phố chợ nổi tiếng
+51/75 Ngọc Huyền 1.94s -18dB | tảng đá trên núi có hình người mẹ bế con
+52/75 Ngọc Huyền 1.57s -18dB | tên ngôi chùa nằm trong hang núi
+53/75 Ngọc Huyền 0.91s -18dB | nói, dặn
+54/75 Ngọc Huyền 1.32s -18dB | nghề làm ruộng của nhà nông
+55/75 Ngọc Huyền 1.96s -18dB | ngại vất vả, tính toán công sức
+56/75 Ngọc Huyền 1.13s -18dB | vùng nước rộng và nông
+57/75 Ngọc Huyền 0.82s -18dB | xen vào giữa
+58/75 Ngọc Huyền 1.81s -18dB | những sợi nhỏ màu vàng giữa bông hoa
+59/75 Ngọc Huyền 0.97s -18dB | có mùi khó chịu
+60/75 Ngọc Huyền 2.98s -18dB | ví như, giả sử (tiếng mở đầu câu hát ru miền Nam)
+61/75 Ngọc Huyền 1.13s -18dB | cầu làm bằng tấm gỗ
+62/75 Ngọc Huyền 1.29s -18dB | chông chênh, lung lay
+63/75 Ngọc Huyền 1.51s -18dB | lồi lõm, không bằng phẳng
+64/75 Ngọc Huyền 1.73s -18dB | cuộc sống, công việc ngoài xã hội
+65/75 Ngọc Huyền 1.81s -18dB | cây thân thẳng, cao vút, quả nhỏ
+66/75 Ngọc Huyền 1.86s -18dB | món ăn mặn làm từ cá, tôm
+67/75 Ngọc Huyền 1.28s -18dB | ngày tưởng nhớ người đã mất
+68/75 Ngọc Huyền 1.30s -18dB | thong thả, trong trẻo
+69/75 Ngọc Huyền 1.33s -18dB | nhẹ nhàng, êm ái
+70/75 Ngọc Huyền 0.86s -18dB | qua (sông)
+71/75 Ngọc Huyền 1.44s -18dB | làm cầu
+72/75 Ngọc Huyền 1.72s -18dB | cây cầu (cách nói văn chương)
+73/75 Ngọc Huyền 0.66s -20dB | học giỏi
+74/75 Ngọc Huyền 2.09s -18dB | nói lung tung, lôi kéo về nhiều phía
+75/75 Ngọc Huyền 2.99s -18dB | vòng sắt có ba chân để đặt nồi lên bếp, đứng rất vững
+Lần này: Hải Đăng 0, Ngọc Huyền 75.
